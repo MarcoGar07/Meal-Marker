@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<StackPane xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.UserGuideController">
+<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.UserGuideController">
    <children>
       <BorderPane>
          <bottom>
@@ -51,7 +51,7 @@
             </BorderPane>
          </top>
          <center>
-            <VBox alignment="CENTER" prefWidth="1671.0" spacing="80.0" BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER" maxWidth="1437.0" prefWidth="1437.0" spacing="80.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="gettingStartedButton" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" onMouseEntered="#onGettingStartedButtonHover" onMouseExited="#onGettingStartedButtonExit" prefHeight="294.0" prefWidth="1437.0" style="-fx-background-color: #032044; -fx-background-radius: 27; -fx-border-radius: 23; -fx-border-color: #F15A22; -fx-border-width: 0;" text="Getting Started" textFill="WHITE" VBox.vgrow="ALWAYS">
                      <font>
