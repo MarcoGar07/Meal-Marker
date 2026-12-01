@@ -69,7 +69,25 @@ public class SideBarController {
         this.user = user;
         refreshUserDisplay(user);
         viewCache.clear();
+        budgetController = null;
+        homeController = null;
+        profileController = null;
+        preloadBudgetView();
         loadView(HOME_VIEW);
+    }
+
+    private void preloadBudgetView() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(BUDGET_NUTRITION_VIEW));
+            if (loader.getLocation() != null) {
+                Parent budgetView = loader.load();
+                budgetController = loader.getController();
+                budgetController.initData(user);
+                viewCache.put(BUDGET_NUTRITION_VIEW, budgetView);
+            }
+        } catch (IOException e) {
+            System.err.println("Error preloading budget view: " + e.getMessage());
+        }
     }
 
     public void refreshUserDisplay(User updatedUser) {
@@ -84,6 +102,9 @@ public class SideBarController {
         }
         if (budgetController != null) {
             budgetController.setUser(updatedUser);
+        }
+        if (homeController != null) {
+            homeController.syncFromBudgetController();
         }
     }
 
@@ -185,6 +206,7 @@ public class SideBarController {
                 if (HOME_VIEW.equals(fxmlPath)) {
                     homeController = loader.getController();
                     homeController.setSideBarController(this);
+                    homeController.setBudgetController(budgetController);
                 }
 
                 if (BUDGET_NUTRITION_VIEW.equals(fxmlPath)) {
@@ -210,17 +232,8 @@ public class SideBarController {
             }
 
             if (HOME_VIEW.equals(fxmlPath) && homeController != null) {
-                double limit = (user != null && user.getBudget() > 0) ? user.getBudget() : 75.0;
-                double spent = 0.0;
-                double remaining = limit;
-
-                if (budgetController != null && budgetController.getBudget() != null) {
-                    limit = budgetController.getBudget().getWeeklyLimit();
-                    spent = budgetController.getBudget().getSpentAmount();
-                    remaining = budgetController.getBudget().getRemainingBudget();
-                }
-
-                homeController.setBudgetSummary(remaining, spent, limit);
+                homeController.setBudgetController(budgetController);
+                homeController.syncFromBudgetController();
             }
 
         } catch (IOException e) {

@@ -1,10 +1,14 @@
 package edu.utsa.cs3443.mealmarker;
 
 import java.io.File;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -27,12 +31,12 @@ import model.User;
  * filtering, and macronutrient summaries.
  */
 public class BudgetController {
-    // Human recommended daily upper limits (FDA Daily Values & National Academies AMDR ceilings)
-    private static final int CALORIES_GOAL = 2500;
-    private static final double PROTEIN_GOAL = 175.0;
-    private static final double CARBS_GOAL = 325.0;
-    private static final double FAT_GOAL = 78.0;
-    private static final double SUGAR_GOAL = 50.0;
+    // Human recommended weekly upper limits (7 x FDA Daily Values & National Academies AMDR ceilings)
+    private static final int WEEKLY_CALORIES_LIMIT = 2500 * 7;   // 17,500 kcal
+    private static final double WEEKLY_PROTEIN_LIMIT = 175.0 * 7; // 1,225 g
+    private static final double WEEKLY_CARBS_LIMIT = 325.0 * 7;   // 2,275 g
+    private static final double WEEKLY_FAT_LIMIT = 78.0 * 7;      // 546 g
+    private static final double WEEKLY_SUGAR_LIMIT = 50.0 * 7;    // 350 g
 
     private static final Pattern EGG_PATTERN = Pattern.compile("\\beggs?\\b");
     private static final Pattern PEANUT_PATTERN = Pattern.compile("\\bpeanuts?\\b");
@@ -62,6 +66,7 @@ public class BudgetController {
     private List<Meal> allMeals = new ArrayList<>();
     private ArrayList<Meal> selectableMeals = new ArrayList<>();
     private ArrayList<Meal> selectedMeals = new ArrayList<>();
+    private final Map<Meal, String> mealSlots = new IdentityHashMap<>();
 
     // FXML UI references
     @FXML
@@ -128,7 +133,11 @@ public class BudgetController {
     @FXML
     private void initialize() {
         if (nutritionDateLabel != null) {
-            nutritionDateLabel.setText("Today · " + LocalDate.now().format(DateTimeFormatter.ofPattern("EEE, MMM d")));
+            LocalDate today = LocalDate.now();
+            LocalDate weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+            LocalDate weekEnd = weekStart.plusDays(6);
+            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMM d");
+            nutritionDateLabel.setText("Week of " + weekStart.format(fmt) + " – " + weekEnd.format(fmt));
         }
 
         // 1. Initialize user with baseline preferences and budget if not provided
@@ -355,11 +364,7 @@ public class BudgetController {
         if (selectableMealsListView != null) {
             Meal selected = selectableMealsListView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                selectedMeals.add(selected);
-                budget.addExpense(getMealPrice(selected));
-                refreshListViews();
-                calculateDailyNutrition();
-                updateBudgetDisplay();
+                addMealToPlan(selected, null);
             }
         }
     }
@@ -367,15 +372,107 @@ public class BudgetController {
     @FXML
     public void onFoodListDeselection(ActionEvent event) {
         if (selectedMealsListView != null) {
-            Meal selected = selectedMealsListView.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                selectedMeals.remove(selected);
-                budget.removeExpense(getMealPrice(selected));
-                refreshListViews();
-                calculateDailyNutrition();
-                updateBudgetDisplay();
+            int idx = selectedMealsListView.getSelectionModel().getSelectedIndex();
+            if (idx >= 0) {
+                removeMealFromPlanAt(idx);
             }
         }
+    }
+
+    /**
+     * Adds a meal to the selected plan with an explicit or inferred meal slot
+     * (BREAKFAST, LUNCH, DINNER, or SNACK) and updates budget and nutrition totals.
+     */
+    public void addMealToPlan(Meal meal, String preferredSlot) {
+        if (meal == null) {
+            return;
+        }
+        Meal entry = copyMealForPlan(meal);
+        String slot = (preferredSlot != null && !preferredSlot.isBlank())
+                ? preferredSlot.trim().toUpperCase()
+                : inferDefaultSlot(entry);
+        selectedMeals.add(entry);
+        mealSlots.put(entry, slot);
+        budget.addExpense(getMealPrice(entry));
+        refreshListViews();
+        calculateDailyNutrition();
+        updateBudgetDisplay();
+    }
+
+    /**
+     * Removes a meal from the selected plan by index and updates budget and nutrition totals.
+     */
+    public void removeMealFromPlanAt(int index) {
+        if (index < 0 || index >= selectedMeals.size()) {
+            return;
+        }
+        Meal removed = selectedMeals.remove(index);
+        mealSlots.remove(removed);
+        budget.removeExpense(getMealPrice(removed));
+        refreshListViews();
+        calculateDailyNutrition();
+        updateBudgetDisplay();
+    }
+
+    public String getMealSlot(Meal meal) {
+        if (meal == null) {
+            return "LUNCH";
+        }
+        return mealSlots.getOrDefault(meal, inferDefaultSlot(meal));
+    }
+
+    public double resolveMealPrice(Meal meal) {
+        return getMealPrice(meal);
+    }
+
+    private Meal copyMealForPlan(Meal src) {
+        Meal copy = new Meal();
+        copy.setMealId(src.getMealId());
+        copy.setRestaurantId(src.getRestaurantId());
+        copy.setRestaurantName(src.getRestaurantName());
+        copy.setName(src.getName());
+        copy.setCategory(src.getCategory());
+        copy.setServingSize(src.getServingSize());
+        copy.setCalories(src.getCalories());
+        copy.setProtein(src.getProtein());
+        copy.setCarbs(src.getCarbs());
+        copy.setFat(src.getFat());
+        copy.setSugar(src.getSugar());
+        copy.setPrice(src.getPrice());
+        copy.setHistoricalPrice(src.getHistoricalPrice());
+        copy.setAllergens(src.getAllergens());
+        copy.setDietaryTags(src.getDietaryTags());
+        return copy;
+    }
+
+    private String inferDefaultSlot(Meal meal) {
+        String cat = meal.getCategory() != null ? meal.getCategory().toLowerCase() : "";
+        String name = meal.getName() != null ? meal.getName().toLowerCase() : "";
+
+        if (cat.contains("breakfast") || cat.contains("bagel") || cat.contains("acai")
+                || cat.contains("smoothie bowl") || cat.contains("coffee") || cat.contains("latte")
+                || cat.contains("bakery") || name.contains("breakfast") || name.contains("egg")
+                || name.contains("oat") || name.contains("bagel") || name.contains("muffin")
+                || name.contains("croissant") || name.contains("pancake") || name.contains("waffle")) {
+            return "BREAKFAST";
+        }
+        if (cat.contains("smoothie") || cat.contains("boba") || cat.contains("tea")
+                || cat.contains("lemonade") || cat.contains("matcha") || cat.contains("drink")
+                || cat.contains("yogurt") || cat.contains("dessert") || cat.contains("side")) {
+            return "SNACK";
+        }
+
+        boolean hasLunch = mealSlots.values().stream().anyMatch("LUNCH"::equals);
+        boolean hasDinner = mealSlots.values().stream().anyMatch("DINNER"::equals);
+        if (!hasLunch) {
+            return "LUNCH";
+        }
+        if (!hasDinner) {
+            return "DINNER";
+        }
+        long lunchCount = mealSlots.values().stream().filter("LUNCH"::equals).count();
+        long dinnerCount = mealSlots.values().stream().filter("DINNER"::equals).count();
+        return lunchCount <= dinnerCount ? "LUNCH" : "DINNER";
     }
 
     public ArrayList<Meal> filterSelectableMeals(ArrayList<String> preferences) {
@@ -498,24 +595,24 @@ public class BudgetController {
         }
 
         updateNutrientMetric(totalCaloriesLabel, caloriesProgressBar,
-                String.format("%,d / %,d kcal", totalCalories, CALORIES_GOAL),
-                (double) totalCalories / CALORIES_GOAL, totalCalories > CALORIES_GOAL);
+                String.format("%,d / %,d kcal", totalCalories, WEEKLY_CALORIES_LIMIT),
+                (double) totalCalories / WEEKLY_CALORIES_LIMIT, totalCalories > WEEKLY_CALORIES_LIMIT);
 
         updateNutrientMetric(totalProteinLabel, proteinProgressBar,
-                String.format("%.1f / %.0f g", totalProtein, PROTEIN_GOAL),
-                totalProtein / PROTEIN_GOAL, totalProtein > PROTEIN_GOAL);
+                String.format("%.1f / %,.0f g", totalProtein, WEEKLY_PROTEIN_LIMIT),
+                totalProtein / WEEKLY_PROTEIN_LIMIT, totalProtein > WEEKLY_PROTEIN_LIMIT);
 
         updateNutrientMetric(totalCarbsLabel, carbsProgressBar,
-                String.format("%.1f / %.0f g", totalCarbs, CARBS_GOAL),
-                totalCarbs / CARBS_GOAL, totalCarbs > CARBS_GOAL);
+                String.format("%.1f / %,.0f g", totalCarbs, WEEKLY_CARBS_LIMIT),
+                totalCarbs / WEEKLY_CARBS_LIMIT, totalCarbs > WEEKLY_CARBS_LIMIT);
 
         updateNutrientMetric(totalFatLabel, fatProgressBar,
-                String.format("%.1f / %.0f g", totalFat, FAT_GOAL),
-                totalFat / FAT_GOAL, totalFat > FAT_GOAL);
+                String.format("%.1f / %,.0f g", totalFat, WEEKLY_FAT_LIMIT),
+                totalFat / WEEKLY_FAT_LIMIT, totalFat > WEEKLY_FAT_LIMIT);
 
         updateNutrientMetric(totalSugarLabel, sugarProgressBar,
-                String.format("%.1f / %.0f g", totalSugar, SUGAR_GOAL),
-                totalSugar / SUGAR_GOAL, totalSugar > SUGAR_GOAL);
+                String.format("%.1f / %,.0f g", totalSugar, WEEKLY_SUGAR_LIMIT),
+                totalSugar / WEEKLY_SUGAR_LIMIT, totalSugar > WEEKLY_SUGAR_LIMIT);
     }
 
     private void updateNutrientMetric(Label label, ProgressBar bar, String text, double ratio, boolean overLimit) {
