@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import model.WindowInfo;
 
 public class UserGuideController {
     private WindowInfo[] windows;
@@ -234,7 +235,6 @@ public class UserGuideController {
         );
     }
 
-    // TODO: Ensure window is scaled to fit text
     @FXML
     public void displayWindow(WindowInfo windowInfo){
         titleLabel.setText(windowInfo.getTitle() + ":");

@@ -1,4 +1,4 @@
-package edu.utsa.cs3443.mealmarker;
+package model;
 
 public class WindowInfo {
     private final String title;
