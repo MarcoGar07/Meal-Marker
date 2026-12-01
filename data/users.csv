@@ -1,3 +1,5 @@
 username,studentID,studentEmail,password,budget,preferences
 Test,abc123,test@my.utsa.edu,1234,0.0,Gluten-free,Vegetarian,Vegan,Pescatarian,High protein,Eggs,Peanuts
 Test2,abc456,test2@my.utsa.edu,1234,0.0,Gluten-free,Vegetarian,Vegan
+Testy,abc567,abc576@gmail.com,4321,0.0
+Hello,abc458,abc578@gmail.com,4321,0.0
