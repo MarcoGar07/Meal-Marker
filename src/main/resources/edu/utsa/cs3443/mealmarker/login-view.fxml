@@ -13,7 +13,7 @@
                 <Insets bottom="30" left="35" right="35" top="30" />
             </padding>
 
-            <Label style="-fx-font-size: 30px; -fx-font-weight: bold;" text="MEAL MAKER" />
+            <Label style="-fx-font-size: 30px; -fx-font-weight: bold;" text="MEAL MARKER" />
 
             <Label style="-fx-font-size: 14px;" text="Your meals. Your budget. Your plan." />
 
