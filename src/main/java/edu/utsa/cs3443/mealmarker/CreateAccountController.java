@@ -98,10 +98,10 @@ public class CreateAccountController {
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/mealmarker/login-view.fxml"));
-            Scene scene = new Scene(loader.load());
+            javafx.scene.Parent root = loader.load();
 
             Stage stage = (Stage) createAccountButton.getScene().getWindow();
-            stage.setScene(scene);
+            stage.getScene().setRoot(root);
         }catch(IOException e){
             System.out.println(e.getMessage());
         }
@@ -117,10 +117,7 @@ public class CreateAccountController {
             );
 
             Stage stage = (Stage) usernameTextField.getScene().getWindow();
-
-            Scene scene = new Scene(loader.load(), 900, 600);
-
-            stage.setScene(scene);
+            stage.getScene().setRoot(loader.load());
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Navigation Error",

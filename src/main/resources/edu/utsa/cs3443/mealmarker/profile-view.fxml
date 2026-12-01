@@ -5,88 +5,145 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<BorderPane style="-fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.ProfileController">
+<BorderPane styleClass="white-bg" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.ProfileController">
     <top>
-        <HBox alignment="CENTER" prefHeight="131.0" prefWidth="748.0" style="-fx-background-color: #FF5722;">
+        <HBox alignment="CENTER" prefHeight="96.0" styleClass="utsa-orange-banner" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="10" left="24" right="24" top="10" />
+                <Insets bottom="8.0" left="24.0" right="24.0" top="8.0" />
             </padding>
-         <ImageView fitHeight="118.0" fitWidth="83.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-               <Image url="@../../../../images/white-utensils.png" />
-            </image>
-         </ImageView>
-            <Region HBox.hgrow="ALWAYS" />
-            <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 42px; -fx-font-weight: bold;" text="Profile" />
-            <Region HBox.hgrow="ALWAYS" />
-         <ImageView fitHeight="118.0" fitWidth="83.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true">
-            <image>
-               <Image url="@../../../../images/white-utensils.png" />
-            </image>
-         </ImageView>
+            <children>
+                <ImageView fitHeight="82.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../../images/white-utensils.png" />
+                    </image>
+                </ImageView>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 48px;" styleClass="utsa-heading" text="Profile" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ImageView fitHeight="82.0" fitWidth="56.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true" rotate="180.0">
+                    <image>
+                        <Image url="@../../../../images/white-utensils.png" />
+                    </image>
+                </ImageView>
+            </children>
         </HBox>
     </top>
+
     <center>
-        <HBox alignment="CENTER" maxWidth="820" spacing="40">
+        <HBox alignment="TOP_CENTER" spacing="48.0" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="20" left="24" right="24" top="28" />
+                <Insets bottom="20.0" left="40.0" right="40.0" top="36.0" />
             </padding>
-            <VBox prefWidth="340" spacing="18">
-                <VBox alignment="CENTER" spacing="8" style="-fx-background-color: #061E3C; -fx-padding: 10 14 10 14;">
-                    <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px;" text="Username" />
-                    <TextField fx:id="usernameTextField" promptText="Create/Edit Username" style="-fx-background-color: #D9D9D9; -fx-text-fill: #111111; -fx-prompt-text-fill: #555555; -fx-background-radius: 0; -fx-alignment: CENTER;" />
-                    <Label fx:id="usernameIsTaken" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
+            <children>
+                <!-- Left Column: Rounded Account Fields -->
+                <VBox prefWidth="380.0" spacing="18.0">
+                    <children>
+                        <VBox alignment="CENTER" spacing="6.0" styleClass="profile-field-box">
+                            <children>
+                                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 18px;" text="Username" />
+                                <TextField fx:id="usernameTextField" promptText="Create/Edit Username" styleClass="profile-rounded-input" />
+                                <Label fx:id="usernameIsTaken" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="6.0" styleClass="profile-field-box">
+                            <children>
+                                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 18px;" text="Student ID" />
+                                <TextField fx:id="studentIDTextField" promptText="Enter Student ID" styleClass="profile-rounded-input" />
+                                <Label fx:id="idTakenLabel" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="6.0" styleClass="profile-field-box">
+                            <children>
+                                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 18px;" text="Student Email" />
+                                <TextField fx:id="studentEmailTextField" promptText="Enter Student Email" styleClass="profile-rounded-input" />
+                                <Label fx:id="emailTakenLabel" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="6.0" styleClass="profile-field-box">
+                            <children>
+                                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 18px;" text="Password" />
+                                <PasswordField fx:id="studentPassword" promptText="Create/Edit password" styleClass="profile-rounded-input" />
+                            </children>
+                        </VBox>
+                    </children>
                 </VBox>
 
-                <VBox alignment="CENTER" spacing="8" style="-fx-background-color: #061E3C; -fx-padding: 10 14 10 14;">
-                    <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px;" text="Student ID" />
-                    <TextField fx:id="studentIDTextField" promptText="Enter Student ID" style="-fx-background-color: #D9D9D9; -fx-text-fill: #111111; -fx-prompt-text-fill: #555555; -fx-background-radius: 0; -fx-alignment: CENTER;" />
-                    <Label fx:id="idTakenLabel" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
-                </VBox>
+                <!-- Right Column: Diet Preferences Accordion Dropdown -->
+                <VBox alignment="TOP_CENTER" prefWidth="380.0">
+                    <children>
+                        <VBox fx:id="dietDropdownBox" styleClass="diet-dropdown-box">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" onMouseClicked="#onToggleDietDropdown" styleClass="diet-dropdown-header">
+                                    <children>
+                                        <Label style="-fx-text-fill: #F8F4F1; -fx-font-size: 17px; -fx-font-weight: bold;" text="Diet Preferences" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <SVGPath fx:id="dietChevronIcon" content="M4 7L10 13L16 7" fill="TRANSPARENT" stroke="#F8F4F1" strokeLineCap="ROUND" strokeWidth="1.75" />
+                                    </children>
+                                </HBox>
 
-                <VBox alignment="CENTER" spacing="8" style="-fx-background-color: #061E3C; -fx-padding: 10 14 10 14;">
-                    <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px;" text="Student Email" />
-                    <TextField fx:id="studentEmailTextField" promptText="Enter Student Email" style="-fx-background-color: #D9D9D9; -fx-text-fill: #111111; -fx-prompt-text-fill: #555555; -fx-background-radius: 0; -fx-alignment: CENTER;" />
-                    <Label fx:id="emailTakenLabel" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
-                </VBox>
+                                <VBox fx:id="dietDropdownContent" managed="false" visible="false">
+                                    <children>
+                                        <Region prefHeight="1.0" style="-fx-background-color: #304964; -fx-max-height: 1px;" />
+                                        <ScrollPane fitToWidth="true" maxHeight="360.0" styleClass="edge-to-edge-scroll">
+                                            <content>
+                                                <VBox spacing="8.0" style="-fx-background-color: #032044; -fx-background-radius: 0 0 10 10;">
+                                                    <padding>
+                                                        <Insets bottom="14.0" left="20.0" right="20.0" top="12.0" />
+                                                    </padding>
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #C8DCFF; -fx-font-size: 11px; -fx-font-weight: bold;" text="DIET PREFERENCES" />
+                                                        <CheckBox fx:id="glutenFreeCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Gluten-free" />
+                                                        <CheckBox fx:id="vegetarianCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Vegetarian" />
+                                                        <CheckBox fx:id="veganCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Vegan" />
+                                                        <CheckBox fx:id="pescatarianCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Pescatarian" />
+                                                        <CheckBox fx:id="highProteinCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="High protein" />
 
-                <VBox alignment="CENTER" spacing="8" style="-fx-background-color: #061E3C; -fx-padding: 10 14 10 14;">
-                    <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px;" text="Password" />
-                    <PasswordField fx:id="studentPassword" promptText="Create/Edit password" style="-fx-background-color: #D9D9D9; -fx-text-fill: #111111; -fx-prompt-text-fill: #555555; -fx-background-radius: 0; -fx-alignment: CENTER;" />
+                                                        <Region prefHeight="1.0" style="-fx-background-color: #304964; -fx-max-height: 1px;">
+                                                            <VBox.margin>
+                                                                <Insets bottom="4.0" top="4.0" />
+                                                            </VBox.margin>
+                                                        </Region>
+
+                                                        <Label style="-fx-text-fill: #C8DCFF; -fx-font-size: 11px; -fx-font-weight: bold;" text="ALLERGIES" />
+                                                        <CheckBox fx:id="eggsCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Eggs" />
+                                                        <CheckBox fx:id="peanutsCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Peanuts" />
+                                                        <CheckBox fx:id="soyCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Soy" />
+                                                        <CheckBox fx:id="wheatCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Wheat" />
+                                                        <CheckBox fx:id="fishCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Fish" />
+                                                        <CheckBox fx:id="shellfishCheck" onAction="#onCheckBoxButtonClicked" styleClass="diet-checkbox" text="Shellfish" />
+                                                    </children>
+                                                </VBox>
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
                 </VBox>
-            </VBox>
-            <VBox alignment="TOP_CENTER" prefWidth="320" spacing="12">
-                <TitledPane expanded="false" maxWidth="320" style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Diet Preferences">
-                    <VBox spacing="8" style="-fx-font-weight: normal; -fx-font-size: 13px;">
-                        <CheckBox fx:id="glutenFreeCheck" onAction="#onCheckBoxButtonClicked" text="Gluten-free" />
-                        <CheckBox fx:id="vegetarianCheck" onAction="#onCheckBoxButtonClicked" text="Vegetarian" />
-                        <CheckBox fx:id="veganCheck" onAction="#onCheckBoxButtonClicked" text="Vegan" />
-                        <CheckBox fx:id="pescatarianCheck" onAction="#onCheckBoxButtonClicked" text="Pescatarian" />
-                        <CheckBox fx:id="highProteinCheck" onAction="#onCheckBoxButtonClicked" text="High protein" />
-                        <CheckBox fx:id="eggsCheck" onAction="#onCheckBoxButtonClicked" text="Eggs" />
-                        <CheckBox fx:id="peanutsCheck" onAction="#onCheckBoxButtonClicked" text="Peanuts" />
-                        <CheckBox fx:id="soyCheck" onAction="#onCheckBoxButtonClicked" text="Soy" />
-                        <CheckBox fx:id="wheatCheck" onAction="#onCheckBoxButtonClicked" text="Wheat" />
-                        <CheckBox fx:id="fishCheck" onAction="#onCheckBoxButtonClicked" text="Fish" />
-                        <CheckBox fx:id="shellfishCheck" onAction="#onCheckBoxButtonClicked" text="Shellfish" />
-                    </VBox>
-                </TitledPane>
-            </VBox>
+            </children>
         </HBox>
     </center>
+
     <bottom>
-        <VBox alignment="CENTER" spacing="18">
-            <Button fx:id="confirmChangesButton" onAction="#onConfirmChangesButtonClick" style="-fx-background-color: #FF5722; -fx-text-fill: #FFFFFF; -fx-font-size: 20px; -fx-padding: 12 36 12 36; -fx-background-radius: 0; -fx-cursor: hand;" text="Confirm Changes" />
-            <Region prefHeight="14" style="-fx-background-color: #FF5722;" />
+        <VBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
+            <children>
+                <Button fx:id="confirmChangesButton" onAction="#onConfirmChangesButtonClick" prefHeight="58.0" prefWidth="360.0" styleClass="btn-confirm-changes" text="Confirm Changes" />
+                <Region maxWidth="Infinity" prefHeight="16.0" styleClass="utsa-orange-banner" />
+            </children>
         </VBox>
     </bottom>
 </BorderPane>
