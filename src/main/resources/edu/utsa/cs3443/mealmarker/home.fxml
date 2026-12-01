@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.HomeController">
+
+
+    <top>
+      <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #FAF8F6; -fx-border-color: transparent transparent #E1E5EB transparent; -fx-border-width: 0 0 1 0; -fx-padding: 12 16 12 16;">
+         <children>
+            <Label style="-fx-font-size: 15px; -fx-text-fill: #75849B;" text="🗓">
+               <font>
+                  <Font size="1.0" />
+               </font>
+            </Label>
+              <Label fx:id="dateLabel" style="-fx-text-fill: #75849B; -fx-font-size: 12px;" text="Today's date" />
+         </children>
+      </HBox>
+    </top>
+   <center>
+      <VBox prefHeight="230.0" prefWidth="100.0" spacing="6.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox prefWidth="100.0" spacing="6.0" VBox.vgrow="NEVER">
+               <children>
+                  <Label text="Home">
+                     <font>
+                        <Font name="System Bold" size="28.0" />
+                     </font>
+                  </Label>
+                  <Label text="Your budget, nutrition, and today's meals at a glance." textFill="#718096" wrapText="true">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+               <children>
+                  <VBox layoutX="260.0" layoutY="10.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #DCE3EC; -fx-border-width: 1; -fx-border-radius: 12;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label text="Remaining Food Budget" />
+                              <Region minWidth="0.0" prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                              <SVGPath content="M2 6 L18 6 L18 17 L2 17 Z M2 6 L2 4 Q2 2 4 2 L16 2 Q18 2 18 4 L18 6 M12 9 L20 9 L20 14 L12 14 Q10 14 10 12 L10 11 Q10 9 12 9 Z" style="-fx-fill: transparent; -fx-stroke: #FF5124; -fx-stroke-width: 1.8;" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="weeklyBudgetLabel" text="\$0.00">
+                           <font>
+                              <Font size="28.0" />
+                           </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #75849B; -fx-font-size: 11px;" text="Weekly budget" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
+                  <VBox prefWidth="230.0" spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #DCE3EC; -fx-border-width: 1; -fx-border-radius: 12;">
+                     <children>
+                        <Label text="Calories Today" />
+                        <Label fx:id="caloriesLabel" text="0 kcal">
+                           <font>
+                              <Font size="28.0" />
+                           </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #75849B; -fx-font-size: 11px;" text="Daily intake" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
+                  <VBox layoutX="10.0" layoutY="10.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #DCE3EC; -fx-border-width: 1; -fx-border-radius: 12;">
+                     <children>
+                        <Label text="Protein Today" />
+                        <Label fx:id="proteinLabel" text="0 g">
+                           <font>
+                              <Font size="28.0" />
+                           </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #75849B; -fx-font-size: 11px;" text="Daily inatke" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label text="What would you like to do?" textFill="#192f37">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="160.0" prefWidth="200.0" spacing="16.0">
+               <children>
+                  <VBox minHeight="145.0" prefHeight="145.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #071F40; -fx-background-radius: 12;">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../../images/meal-marker-figma-icon.png" />
+                                 </image></ImageView>
+                              <Label text="User Guide" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <Label text="Need Help? Our Guide has got you covered." textFill="#cbd5e1" wrapText="true" />
+                        <Hyperlink style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold;" text="Browse Guide →" textFill="WHITE" />
+                     </children>
+                  </VBox>
+                  <VBox minHeight="145.0" prefHeight="145.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #DCE3EC; -fx-border-width: 1; -fx-border-radius: 12;">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <children>
+                        <Label text="View Budget &amp; Nutrition" wrapText="true">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Check your spending and daily balance." wrapText="true" />
+                        <Hyperlink style="-fx-text-fill: #FF5124; -fx-padding: 0; -fx-font-weight: bold;" text="View overview →" />
+                     </children>
+                  </VBox>
+                  <VBox minHeight="145.0" prefHeight="145.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #DCE3EC; -fx-border-width: 1; -fx-border-radius: 12;">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label text="Edit Preferences">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Make every meal feel more like you." wrapText="true" />
+                        <Hyperlink style="-fx-text-fill: #FF5124; -fx-padding: 0; -fx-font-weight: bold;" text="Manage preferences →" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefWidth="100.0" spacing="10.0" VBox.vgrow="NEVER">
+               <children>
+                  <HBox>
+                     <children>
+                        <Label text="Today's Meals">
+                           <font>
+                              <Font name="System Bold" size="22.0" />
+                           </font>
+                        </Label>
+                        <Region prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleRemoveMeal" text="Remove Selected" />
+                        <Button mnemonicParsing="false" onAction="#handleAddMeal" style="-fx-background-color: #FF5124; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 16 10 16; -fx-cursor: hand;" text="+ Add Meal" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="todaysMealsListView" orientation="HORIZONTAL" prefHeight="140.0" prefWidth="690.0" />
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding></VBox>
+   </center>
+
+</BorderPane>

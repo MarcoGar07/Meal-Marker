@@ -8,7 +8,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.SideBarController">
     <left>
         <VBox spacing="8" style="-fx-padding: 10;">
-            <Button maxWidth="Infinity" prefHeight="80.0" prefWidth="145.0" text="Home" />
+            <Button maxWidth="Infinity" onAction="#onHomeButtonClick" prefHeight="80.0" prefWidth="145.0" text="Home" />
             <Button maxWidth="Infinity" onAction="#onBudgetAndNutritionButtonClick" prefHeight="80.0" prefWidth="145.0" text="Budget &amp; Nutrition" />
             <Button maxWidth="Infinity" onAction="#onProfileAndPreferencesButtonClick" prefHeight="80.0" prefWidth="145.0" text="Profile &amp; Preferences" />
             <Button maxWidth="Infinity" onAction="#onUserGuideButtonClick" prefHeight="80.0" prefWidth="145.0" text="User Guide" />

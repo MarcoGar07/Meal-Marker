@@ -16,12 +16,15 @@ import java.util.Map;
 
 public class SideBarController {
 
-    //private static final String HOME_VIEW = "/edu/utsa/cs3443/mealmarker/home-view.fxml";
+
+    private static final String HOME_VIEW = "/edu/utsa/cs3443/mealmarker/home.fxml";
     private static final String BUDGET_NUTRITION_VIEW = "/edu/utsa/cs3443/mealmarker/budget-view.fxml";
     private static final String PROFILE_VIEW = "/edu/utsa/cs3443/mealmarker/profile-view.fxml";
     private static final String USER_GUIDE_VIEW = "/edu/utsa/cs3443/mealmarker/userguide.fxml";
 
     private User user;
+    private HomeController homeController;
+    private BudgetController budgetController;
 
     @FXML
     private Label userNameLabel;
@@ -38,13 +41,15 @@ public class SideBarController {
         this.user = user;
         userNameLabel .setText(user.getUsername());
         viewCache.clear();
-        loadView(PROFILE_VIEW);
+        loadView(HOME_VIEW);
     }
 
-//    @FXML
-//    private void onHomeButtonClick() {
-//        loadView(HOME_VIEW);
-//    }
+    @FXML
+   private void onHomeButtonClick() {
+       loadView(HOME_VIEW);
+    }
+
+
 
     @FXML
     private void onBudgetAndNutritionButtonClick() {
@@ -86,6 +91,15 @@ public class SideBarController {
 
                 view = loader.load();
 
+                if (HOME_VIEW.equals(fxmlPath)) {
+                    homeController = loader.getController();
+                }
+
+                if (BUDGET_NUTRITION_VIEW.equals(fxmlPath)) {
+                    budgetController = loader.getController();
+                    budgetController.initData(user);
+                }
+
                 if (PROFILE_VIEW.equals(fxmlPath)) {
                     ProfileController profileController = loader.getController();
                     if (profileController != null) {
@@ -96,6 +110,17 @@ public class SideBarController {
                 viewCache.put(fxmlPath, view);
             }
             contentPane.getChildren().setAll(view);
+            if (HOME_VIEW.equals(fxmlPath) && homeController != null) {
+                double remaining = user.getBudget() > 0
+                        ? user.getBudget() : 75.0;
+
+                if (budgetController != null && budgetController.getBudget() != null) {
+                    remaining = budgetController.getBudget().getRemainingBudget();
+                }
+
+                homeController.setRemainingBudget(remaining);
+            }
+
         } catch (IOException e) {
             System.err.println("Error loading view: " + fxmlPath);
             e.printStackTrace();
