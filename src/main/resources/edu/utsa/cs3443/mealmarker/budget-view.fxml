@@ -1,259 +1,266 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="720.0" minWidth="1280.0" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.BudgetController">
+<BorderPane styleClass="limestone-bg" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.BudgetController">
+    <!-- Orange UTSA Banner Header -->
+    <top>
+        <HBox alignment="CENTER" prefHeight="84.0" styleClass="utsa-orange-banner" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="6.0" left="24.0" right="24.0" top="6.0" />
+            </padding>
+            <children>
+                <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../../images/white-utensils.png" />
+                    </image>
+                </ImageView>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 38px;" styleClass="utsa-heading" text="Budget &amp; Nutrition" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ImageView fitHeight="72.0" fitWidth="48.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true" rotate="180.0">
+                    <image>
+                        <Image url="@../../../../images/white-utensils.png" />
+                    </image>
+                </ImageView>
+            </children>
+        </HBox>
+    </top>
 
-    <!-- Main Content Area -->
+    <!-- Main Dashboard Content -->
     <center>
-        <BorderPane BorderPane.alignment="CENTER">
-            <!-- Orange UTSA Banner Header -->
-            <top>
-                <HBox alignment="CENTER_LEFT" prefHeight="85.0" style="-fx-background-color: #f15a22;" BorderPane.alignment="CENTER">
-                    <padding>
-                        <Insets left="35.0" right="35.0" />
-                    </padding>
+        <VBox spacing="18.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="18.0" left="26.0" right="26.0" top="18.0" />
+            </padding>
+            <children>
+                <!-- Top Row: Weekly Food Budget + Daily Nutrition -->
+                <HBox spacing="18.0">
                     <children>
-                        <VBox alignment="CENTER_LEFT" spacing="2.0">
+                        <!-- Weekly Food Budget Card -->
+                        <VBox prefWidth="390.0" spacing="12.0" styleClass="dashboard-card" HBox.hgrow="SOMETIMES">
+                            <padding>
+                                <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
+                            </padding>
                             <children>
-                                <Label text="Weekly Budget &amp; Nutrition Planner" textFill="WHITE">
-                                    <font>
-                                        <Font name="System Bold" size="26.0" />
-                                    </font>
-                                </Label>
-                                <Label text="Manage campus meal expenses and monitor macronutrient totals" textFill="#ffe0b2">
-                                    <font>
-                                        <Font size="14.0" />
-                                    </font>
-                                </Label>
+                                <HBox alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 18px; -fx-font-weight: bold;" text="Weekly food budget" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <StackPane prefHeight="22.0" prefWidth="22.0">
+                                            <children>
+                                                <SVGPath content="M14.25 5.25V3C14.25 2.80109 14.171 2.61032 14.0303 2.46967C13.8897 2.32902 13.6989 2.25 13.5 2.25H3.75C3.35218 2.25 2.97064 2.40804 2.68934 2.68934C2.40804 2.97064 2.25 3.35218 2.25 3.75M14.25 5.25H3.75C3.35218 5.25 2.97064 5.09196 2.68934 4.81066C2.40804 4.52936 2.25 4.14782 2.25 3.75M14.25 5.25H15C15.1989 5.25 15.3897 5.32902 15.5303 5.46967C15.671 5.61032 15.75 5.80109 15.75 6V9M2.25 3.75V14.25C2.25 14.6478 2.40804 15.0294 2.68934 15.3107C2.97064 15.592 3.35218 15.75 3.75 15.75H15C15.1989 15.75 15.3897 15.671 15.5303 15.5303C15.671 15.3897 15.75 15.1989 15.75 15V12M15.75 9H13.5C13.1022 9 12.7206 9.15804 12.4393 9.43934C12.158 9.72064 12 10.1022 12 10.5C12 10.8978 12.158 11.2794 12.4393 11.5607C12.7206 11.842 13.1022 12 13.5 12H15.75M15.75 9C15.9489 9 16.1397 9.07902 16.2803 9.21967C16.421 9.36032 16.5 9.55109 16.5 9.75V11.25C16.5 11.4489 16.421 11.6397 16.2803 11.7803C16.1397 11.921 15.9489 12 15.75 12" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="Weekly limit:" />
+                                        <Label fx:id="weeklyLimitLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px; -fx-font-weight: bold;" text="\$75.00" />
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="BASELINE_LEFT" spacing="8.0">
+                                    <children>
+                                        <Label fx:id="spentAmountLabel" style="-fx-text-fill: #182C43; -fx-font-size: 34px; -fx-font-weight: bold;" text="\$0.00" />
+                                        <Label fx:id="usedOfLimitLabel" style="-fx-text-fill: #748091; -fx-font-size: 14px;" text="of $75.00 used" />
+                                    </children>
+                                </HBox>
+
+                                <ProgressBar fx:id="budgetProgressBar" maxWidth="Infinity" progress="0.0" styleClass="mm-progress-orange" />
+
+                                <HBox alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label style="-fx-text-fill: #748091; -fx-font-size: 14px;" text="Remaining this week" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="remainingBudgetLabel" style="-fx-text-fill: #34775C; -fx-font-size: 18px; -fx-font-weight: bold;" text="\$75.00" />
+                                    </children>
+                                </HBox>
+
+                                <Region prefHeight="1.0" style="-fx-background-color: #E3E8EE; -fx-max-height: 1px;" />
+
+                                <Label fx:id="budgetStatusLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="You're comfortably within your budget." wrapText="true" />
+                            </children>
+                        </VBox>
+
+                        <!-- Weekly Nutrition Card -->
+                        <VBox spacing="12.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                            <padding>
+                                <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 18px; -fx-font-weight: bold;" text="Weekly nutrition" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="nutritionDateLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="This week" />
+                                    </children>
+                                </HBox>
+
+                                <VBox spacing="10.0">
+                                    <children>
+                                        <!-- Calories -->
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 13px; -fx-font-weight: bold;" text="Calories" />
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <Label fx:id="totalCaloriesLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="0 kcal" />
+                                                    </children>
+                                                </HBox>
+                                                <ProgressBar fx:id="caloriesProgressBar" maxWidth="Infinity" progress="0.0" styleClass="mm-progress-orange" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Protein -->
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 13px; -fx-font-weight: bold;" text="Protein" />
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <Label fx:id="totalProteinLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="0.0 g" />
+                                                    </children>
+                                                </HBox>
+                                                <ProgressBar fx:id="proteinProgressBar" maxWidth="Infinity" progress="0.0" styleClass="mm-progress-navy" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Carbohydrates -->
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 13px; -fx-font-weight: bold;" text="Carbohydrates" />
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <Label fx:id="totalCarbsLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="0.0 g" />
+                                                    </children>
+                                                </HBox>
+                                                <ProgressBar fx:id="carbsProgressBar" maxWidth="Infinity" progress="0.0" styleClass="mm-progress-orange" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Fat -->
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 13px; -fx-font-weight: bold;" text="Fat" />
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <Label fx:id="totalFatLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="0.0 g" />
+                                                    </children>
+                                                </HBox>
+                                                <ProgressBar fx:id="fatProgressBar" maxWidth="Infinity" progress="0.0" styleClass="mm-progress-orange" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Sugar -->
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 13px; -fx-font-weight: bold;" text="Sugar" />
+                                                        <Region HBox.hgrow="ALWAYS" />
+                                                        <Label fx:id="totalSugarLabel" style="-fx-text-fill: #748091; -fx-font-size: 13px;" text="0.0 g" />
+                                                    </children>
+                                                </HBox>
+                                                <ProgressBar fx:id="sugarProgressBar" maxWidth="Infinity" progress="0.0" styleClass="mm-progress-orange" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
                             </children>
                         </VBox>
                     </children>
                 </HBox>
-            </top>
 
-            <!-- Dashboard Content Panels -->
-            <center>
-                <VBox spacing="25.0" style="-fx-background-color: #f8f9fa;">
-                    <padding>
-                        <Insets bottom="30.0" left="35.0" right="35.0" top="25.0" />
-                    </padding>
+                <!-- Bottom Row: Meal Selection Panels -->
+                <HBox spacing="18.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <!-- Top Row: Overview Cards (Budget + Nutrition) -->
-                        <HBox prefHeight="220.0" spacing="25.0">
+                        <!-- Available Campus Meals -->
+                        <VBox styleClass="budget-dropdown-card" HBox.hgrow="ALWAYS">
                             <children>
-                                <!-- Weekly Budget Overview Card -->
-                                <VBox spacing="14.0" style="-fx-background-color: #ffffff; -fx-border-color: #cfd8dc; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
-                                    <padding>
-                                        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
-                                    </padding>
+                                <HBox alignment="CENTER_LEFT" styleClass="budget-dropdown-header">
                                     <children>
-                                        <Label text="Weekly Budget Overview" textFill="#032044">
-                                            <font>
-                                                <Font name="System Bold" size="18.0" />
-                                            </font>
-                                        </Label>
-                                        <GridPane hgap="16.0" vgap="10.0">
-                                            <columnConstraints>
-                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="130.0" />
-                                                <ColumnConstraints hgrow="ALWAYS" />
-                                            </columnConstraints>
-                                            <rowConstraints>
-                                                <RowConstraints minHeight="24.0" />
-                                                <RowConstraints minHeight="24.0" />
-                                                <RowConstraints minHeight="36.0" />
-                                                <RowConstraints minHeight="20.0" />
-                                            </rowConstraints>
+                                        <VBox spacing="1.0">
                                             <children>
-                                                <Label text="Weekly Limit:" textFill="#546e7a">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="weeklyLimitLabel" text="\$0.00" textFill="#263238" GridPane.columnIndex="1">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Spent Amount:" textFill="#546e7a" GridPane.rowIndex="1">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="spentAmountLabel" text="\$0.00" textFill="#263238" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Remaining:" textFill="#546e7a" GridPane.rowIndex="2">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="remainingBudgetLabel" text="\$0.00" textFill="#2e7d32" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                                    <font>
-                                                        <Font name="System Bold" size="24.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="budgetStatusLabel" text="Within Weekly Budget" textFill="#2e7d32" GridPane.columnSpan="2" GridPane.rowIndex="3">
-                                                    <font>
-                                                        <Font size="13.0" />
-                                                    </font>
-                                                </Label>
-                                            </children>
-                                        </GridPane>
-                                    </children>
-                                </VBox>
-
-                                <!-- Total Nutrition Summary Card -->
-                                <VBox spacing="14.0" style="-fx-background-color: #ffffff; -fx-border-color: #cfd8dc; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
-                                    <padding>
-                                        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
-                                    </padding>
-                                    <children>
-                                        <Label text="Total Nutrition (Selected Meals)" textFill="#032044">
-                                            <font>
-                                                <Font name="System Bold" size="18.0" />
-                                            </font>
-                                        </Label>
-                                        <GridPane hgap="20.0" vgap="10.0">
-                                            <columnConstraints>
-                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="90.0" />
-                                                <ColumnConstraints hgrow="ALWAYS" minWidth="90.0" />
-                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="90.0" />
-                                                <ColumnConstraints hgrow="ALWAYS" minWidth="90.0" />
-                                            </columnConstraints>
-                                            <rowConstraints>
-                                                <RowConstraints minHeight="26.0" />
-                                                <RowConstraints minHeight="26.0" />
-                                                <RowConstraints minHeight="26.0" />
-                                            </rowConstraints>
-                                            <children>
-                                                <Label text="Total Calories:" textFill="#546e7a">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="totalCaloriesLabel" text="0 kcal" textFill="#263238" GridPane.columnIndex="1">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Total Protein:" textFill="#546e7a" GridPane.rowIndex="1">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="totalProteinLabel" text="0.0 g" textFill="#263238" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Total Carbs:" textFill="#546e7a" GridPane.rowIndex="2">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="totalCarbsLabel" text="0.0 g" textFill="#263238" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Total Fat:" textFill="#546e7a" GridPane.columnIndex="2">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="totalFatLabel" text="0.0 g" textFill="#263238" GridPane.columnIndex="3">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Sugar:" textFill="#546e7a" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                                                    <font>
-                                                        <Font size="15.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label fx:id="totalSugarLabel" text="0.0 g" textFill="#263238" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                                                    <font>
-                                                        <Font name="System Bold" size="16.0" />
-                                                    </font>
-                                                </Label>
-                                            </children>
-                                        </GridPane>
-                                    </children>
-                                </VBox>
-                            </children>
-                        </HBox>
-
-                        <!-- Bottom Row: Food Selection Lists (Side by Side) -->
-                        <HBox spacing="25.0" VBox.vgrow="ALWAYS">
-                            <children>
-                                <!-- Available Campus Meals List Panel -->
-                                <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #cfd8dc; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
-                                    <padding>
-                                        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
-                                    </padding>
-                                    <children>
-                                        <VBox spacing="2.0">
-                                            <children>
-                                                <Label text="Available Campus Meals" textFill="#032044">
-                                                    <font>
-                                                        <Font name="System Bold" size="17.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Filtered according to your dietary preferences and allergens" textFill="#78909c">
-                                                    <font>
-                                                        <Font size="12.0" />
-                                                    </font>
-                                                </Label>
+                                                <Label style="-fx-text-fill: #313144; -fx-font-size: 15px; -fx-font-weight: bold;" text="Available Campus Meals" />
+                                                <Label style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="Filtered by your dietary preferences and allergens" />
                                             </children>
                                         </VBox>
-                                        <ListView fx:id="selectableMealsListView" style="-fx-font-size: 14px;" VBox.vgrow="ALWAYS" />
-                                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#onFoodListSelection" prefHeight="46.0" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Add to Selected Meals (+)">
-                                            <font>
-                                                <Font size="15.0" />
-                                            </font>
-                                        </Button>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <SVGPath content="M4 13L10 7L16 13" fill="TRANSPARENT" stroke="#313144" strokeLineCap="ROUND" strokeWidth="1.75" />
                                     </children>
-                                </VBox>
-
-                                <!-- Selected Meals (Plan) List Panel -->
-                                <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #cfd8dc; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                                </HBox>
+                                <ListView fx:id="selectableMealsListView" styleClass="clean-list-view" VBox.vgrow="ALWAYS">
+                                    <VBox.margin>
+                                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                                    </VBox.margin>
+                                </ListView>
+                                <HBox>
                                     <padding>
-                                        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+                                        <Insets bottom="12.0" left="14.0" right="14.0" top="4.0" />
                                     </padding>
                                     <children>
-                                        <VBox spacing="2.0">
+                                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#onFoodListSelection" prefHeight="38.0" styleClass="btn-orange-primary" text="Add to Weekly Plan (+)" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Selected Meals (Weekly Plan) -->
+                        <VBox prefWidth="340.0" styleClass="budget-dropdown-card" HBox.hgrow="SOMETIMES">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" styleClass="budget-dropdown-header">
+                                    <children>
+                                        <VBox spacing="1.0">
                                             <children>
-                                                <Label text="Selected Meals (Your Weekly Plan)" textFill="#032044">
-                                                    <font>
-                                                        <Font name="System Bold" size="17.0" />
-                                                    </font>
-                                                </Label>
-                                                <Label text="Items currently contributing to budget expenditure and nutrition totals" textFill="#78909c">
-                                                    <font>
-                                                        <Font size="12.0" />
-                                                    </font>
-                                                </Label>
+                                                <Label style="-fx-text-fill: #313144; -fx-font-size: 15px; -fx-font-weight: bold;" text="Selected Meals" />
+                                                <Label style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="Meals selected for your weekly plan" />
                                             </children>
                                         </VBox>
-                                        <ListView fx:id="selectedMealsListView" style="-fx-font-size: 14px;" VBox.vgrow="ALWAYS" />
-                                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#onFoodListDeselection" prefHeight="46.0" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Remove Selected Meal (-)">
-                                            <font>
-                                                <Font size="15.0" />
-                                            </font>
-                                        </Button>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <SVGPath content="M4 13L10 7L16 13" fill="TRANSPARENT" stroke="#313144" strokeLineCap="ROUND" strokeWidth="1.75" />
                                     </children>
-                                </VBox>
+                                </HBox>
+                                <ListView fx:id="selectedMealsListView" styleClass="clean-list-view" VBox.vgrow="ALWAYS">
+                                    <VBox.margin>
+                                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                                    </VBox.margin>
+                                </ListView>
+                                <HBox>
+                                    <padding>
+                                        <Insets bottom="12.0" left="14.0" right="14.0" top="4.0" />
+                                    </padding>
+                                    <children>
+                                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#onFoodListDeselection" prefHeight="38.0" styleClass="btn-secondary-outline" text="Remove Selected (-)" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
                             </children>
-                        </HBox>
+                        </VBox>
                     </children>
-                </VBox>
-            </center>
-        </BorderPane>
+                </HBox>
+            </children>
+        </VBox>
     </center>
+
+    <!-- Bottom Orange Footer Accent -->
+    <bottom>
+        <Region prefHeight="16.0" styleClass="utsa-orange-banner" BorderPane.alignment="CENTER" />
+    </bottom>
 </BorderPane>

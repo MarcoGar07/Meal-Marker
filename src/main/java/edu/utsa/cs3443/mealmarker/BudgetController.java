@@ -1,19 +1,26 @@
 package edu.utsa.cs3443.mealmarker;
 
 import java.io.File;
-import java.io.IOException;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.stage.Stage;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 
 import model.Budget;
 import model.Meal;
@@ -21,10 +28,32 @@ import model.User;
 
 /**
  * BudgetController coordinates weekly expense tracking, meal selection, dietary
- * filtering,
- * and macronutrient summaries.
+ * filtering, and macronutrient summaries.
  */
 public class BudgetController {
+    // Human recommended weekly upper limits (7 x FDA Daily Values & National Academies AMDR ceilings)
+    private static final int WEEKLY_CALORIES_LIMIT = 2500 * 7;   // 17,500 kcal
+    private static final double WEEKLY_PROTEIN_LIMIT = 175.0 * 7; // 1,225 g
+    private static final double WEEKLY_CARBS_LIMIT = 325.0 * 7;   // 2,275 g
+    private static final double WEEKLY_FAT_LIMIT = 78.0 * 7;      // 546 g
+    private static final double WEEKLY_SUGAR_LIMIT = 50.0 * 7;    // 350 g
+
+    private static final Pattern EGG_PATTERN = Pattern.compile("\\beggs?\\b");
+    private static final Pattern PEANUT_PATTERN = Pattern.compile("\\bpeanuts?\\b");
+    private static final Pattern SOY_NAME_PATTERN = Pattern.compile("\\b(soy|tofu|edamame|teriyaki|miso)\\b");
+    private static final Pattern WHEAT_GLUTEN_NAME_PATTERN = Pattern.compile(
+            "\\b(wheat|gluten|bread|bagel|bun|toast|muffin|croissant|cookie|cake|brownie|pasta|noodle|noodles|lo mein|chow mein|pizza|sandwich|wrap|burrito|tortilla|pancake|waffle|biscuit|tempura|quesadilla|pretzel|scone|sub|teriyaki)\\b");
+    private static final Pattern FISH_NAME_PATTERN = Pattern.compile(
+            "\\b(fish|salmon|tuna|tilapia|cod|catfish|mahi|anchovy)\\b");
+    private static final Pattern SHELLFISH_PATTERN = Pattern.compile(
+            "\\b(shellfish|crustacean|shrimp|crab|lobster|prawn|clam|mussel|oyster|scallop|calamari)\\b");
+    private static final Pattern LAND_MEAT_PATTERN = Pattern.compile(
+            "\\b(chicken|beef|pork|bacon|turkey|sausage|steak|ham|pepperoni|meatball|brisket|carnitas|barbacoa|chorizo|nuggets|wings|tender|blt|club)\\b");
+    private static final Pattern SEAFOOD_PATTERN = Pattern.compile(
+            "\\b(fish|salmon|tuna|tilapia|cod|catfish|mahi|anchovy|shrimp|crab|lobster|prawn|clam|mussel|oyster|scallop|calamari|shellfish)\\b");
+    private static final Pattern DAIRY_EGG_NAME_PATTERN = Pattern.compile(
+            "\\b(eggs?|cheese|milk|latte|cappuccino|macchiato|mocha|cream|butter|yogurt|whey|queso|alfredo|ranch|mayo)\\b");
+
     private User user;
     private Budget budget;
 
@@ -37,6 +66,7 @@ public class BudgetController {
     private List<Meal> allMeals = new ArrayList<>();
     private ArrayList<Meal> selectableMeals = new ArrayList<>();
     private ArrayList<Meal> selectedMeals = new ArrayList<>();
+    private final Map<Meal, String> mealSlots = new IdentityHashMap<>();
 
     // FXML UI references
     @FXML
@@ -46,10 +76,19 @@ public class BudgetController {
     private Label spentAmountLabel;
 
     @FXML
+    private Label usedOfLimitLabel;
+
+    @FXML
     private Label remainingBudgetLabel;
 
     @FXML
     private Label budgetStatusLabel;
+
+    @FXML
+    private ProgressBar budgetProgressBar;
+
+    @FXML
+    private Label nutritionDateLabel;
 
     @FXML
     private Label totalCaloriesLabel;
@@ -67,6 +106,21 @@ public class BudgetController {
     private Label totalSugarLabel;
 
     @FXML
+    private ProgressBar caloriesProgressBar;
+
+    @FXML
+    private ProgressBar proteinProgressBar;
+
+    @FXML
+    private ProgressBar carbsProgressBar;
+
+    @FXML
+    private ProgressBar fatProgressBar;
+
+    @FXML
+    private ProgressBar sugarProgressBar;
+
+    @FXML
     private ListView<Meal> selectableMealsListView;
 
     @FXML
@@ -78,6 +132,14 @@ public class BudgetController {
      */
     @FXML
     private void initialize() {
+        if (nutritionDateLabel != null) {
+            LocalDate today = LocalDate.now();
+            LocalDate weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+            LocalDate weekEnd = weekStart.plusDays(6);
+            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMM d");
+            nutritionDateLabel.setText("Week of " + weekStart.format(fmt) + " – " + weekEnd.format(fmt));
+        }
+
         // 1. Initialize user with baseline preferences and budget if not provided
         if (user == null) {
             ArrayList<String> initialPreferences = new ArrayList<>();
@@ -89,8 +151,8 @@ public class BudgetController {
         budget = new Budget(initialLimit);
 
         // 3. Setup readable cell format for meal list views
-        setupListViewCellFactory(selectableMealsListView);
-        setupListViewCellFactory(selectedMealsListView);
+        setupSelectableMealCellFactory(selectableMealsListView);
+        setupSelectedMealCellFactory(selectedMealsListView);
 
         // 4. Load meal dataset from data folder
         File mealsFile = new File("data/meals.csv");
@@ -100,7 +162,6 @@ public class BudgetController {
                 List<Meal> meals = Meal.loadMeals(mealsFile);
                 if (meals != null) {
                     for (Meal m : meals) {
-                        // Ensure prices and nutrition are not null
                         if (m.getPrice() == null) {
                             if (m.getHistoricalPrice() != null) {
                                 m.setPrice(m.getHistoricalPrice());
@@ -126,8 +187,7 @@ public class BudgetController {
             System.err.println("Warning: Unable to load data/meals.csv - " + e.getMessage());
         }
 
-        // If dataset file not found or empty, fallback to representative campus sample
-        // items
+        // Fallback sample items if dataset not found
         if (loadedMeals.isEmpty()) {
             loadedMeals.add(createSampleMeal("1", "Chick-fil-A Chicken Sandwich", "Chick-fil-A", 5.49, 420, 29.0, 41.0,
                     16.0, 6.0));
@@ -162,36 +222,128 @@ public class BudgetController {
         initialize();
     }
 
-    /**
-     * Configures a custom ListCell renderer for meal ListView items.
-     */
-    private void setupListViewCellFactory(ListView<Meal> listView) {
+    private void setupSelectableMealCellFactory(ListView<Meal> listView) {
         if (listView == null)
             return;
         listView.setCellFactory(lv -> new ListCell<Meal>() {
+            {
+                selectedProperty().addListener((obs, oldVal, newVal) -> updateStyle());
+            }
+
+            private void updateStyle() {
+                if (isEmpty() || getItem() == null) {
+                    setStyle("-fx-background-color: transparent;");
+                } else if (isSelected()) {
+                    setStyle("-fx-background-color: #FFF4EE; -fx-background-radius: 8; -fx-border-color: #F15A22; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 8 12 8 12;");
+                } else {
+                    setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: transparent; -fx-padding: 8 12 8 12;");
+                }
+            }
+
             @Override
             protected void updateItem(Meal meal, boolean empty) {
                 super.updateItem(meal, empty);
                 if (empty || meal == null) {
                     setText(null);
-                } else {
-                    String rest = (meal.getRestaurantName() != null && !meal.getRestaurantName().isBlank())
-                            ? meal.getRestaurantName() + " - "
-                            : "";
-                    double price = meal.getPrice() != null ? meal.getPrice()
-                            : (meal.getHistoricalPrice() != null ? meal.getHistoricalPrice() : 0.0);
-                    int calories = meal.getCalories() != null ? meal.getCalories() : 0;
-                    double protein = meal.getProtein() != null ? meal.getProtein() : 0.0;
-                    setText(String.format("%s%s  |  $%.2f  (%d cal, %.1fg protein)",
-                            rest, meal.getName() != null ? meal.getName() : "Meal", price, calories, protein));
+                    setGraphic(null);
+                    updateStyle();
+                    return;
                 }
+
+                String rest = (meal.getRestaurantName() != null && !meal.getRestaurantName().isBlank())
+                        ? meal.getRestaurantName() + " — "
+                        : "";
+                String name = meal.getName() != null ? meal.getName() : "Meal";
+                double price = getMealPrice(meal);
+                int calories = meal.getCalories() != null ? meal.getCalories() : 0;
+                double protein = meal.getProtein() != null ? meal.getProtein() : 0.0;
+
+                Label nameLabel = new Label(rest + name);
+                nameLabel.setStyle("-fx-text-fill: #313144; -fx-font-size: 13px; -fx-font-weight: bold;");
+
+                Region spacer = new Region();
+                HBox.setHgrow(spacer, Priority.ALWAYS);
+
+                Label priceLabel = new Label(String.format("$%.2f", price));
+                priceLabel.setStyle("-fx-text-fill: #313144; -fx-font-size: 13px; -fx-min-width: 60;");
+                priceLabel.setAlignment(Pos.CENTER_RIGHT);
+
+                Label calLabel = new Label(calories + " kcal");
+                calLabel.setStyle("-fx-text-fill: #748091; -fx-font-size: 12px; -fx-min-width: 75;");
+                calLabel.setAlignment(Pos.CENTER_RIGHT);
+
+                Label protLabel = new Label(String.format("%.0f g protein", protein));
+                protLabel.setStyle("-fx-text-fill: #748091; -fx-font-size: 12px; -fx-min-width: 85;");
+                protLabel.setAlignment(Pos.CENTER_RIGHT);
+
+                HBox row = new HBox(12, nameLabel, spacer, priceLabel, calLabel, protLabel);
+                row.setAlignment(Pos.CENTER_LEFT);
+                setGraphic(row);
+                setText(null);
+                updateStyle();
             }
         });
     }
 
-    /**
-     * Helper to construct a Meal object using default constructor and setters.
-     */
+    private void setupSelectedMealCellFactory(ListView<Meal> listView) {
+        if (listView == null)
+            return;
+        listView.setCellFactory(lv -> new ListCell<Meal>() {
+            {
+                selectedProperty().addListener((obs, oldVal, newVal) -> updateStyle());
+            }
+
+            private void updateStyle() {
+                if (isEmpty() || getItem() == null) {
+                    setStyle("-fx-background-color: transparent;");
+                } else if (isSelected()) {
+                    setStyle("-fx-background-color: #FFF4EE; -fx-background-radius: 8; -fx-border-color: #F15A22; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 8 12 8 12;");
+                } else {
+                    setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: transparent; -fx-padding: 8 12 8 12;");
+                }
+            }
+
+            @Override
+            protected void updateItem(Meal meal, boolean empty) {
+                super.updateItem(meal, empty);
+                if (empty || meal == null) {
+                    setText(null);
+                    setGraphic(null);
+                    updateStyle();
+                    return;
+                }
+
+                String name = meal.getName() != null ? meal.getName() : "Meal";
+                double price = getMealPrice(meal);
+
+                Label nameLabel = new Label(name);
+                nameLabel.setStyle("-fx-text-fill: #313144; -fx-font-size: 13px; -fx-font-weight: bold;");
+
+                Region spacer = new Region();
+                HBox.setHgrow(spacer, Priority.ALWAYS);
+
+                Label priceLabel = new Label(String.format("$%.2f", price));
+                priceLabel.setStyle("-fx-text-fill: #313144; -fx-font-size: 13px;");
+
+                HBox row = new HBox(10, nameLabel, spacer, priceLabel);
+                row.setAlignment(Pos.CENTER_LEFT);
+                setGraphic(row);
+                setText(null);
+                updateStyle();
+            }
+        });
+    }
+
+    private double getMealPrice(Meal meal) {
+        if (meal.getPrice() != null) {
+            return meal.getPrice();
+        }
+        if (meal.getHistoricalPrice() != null) {
+            return meal.getHistoricalPrice();
+        }
+        return 0.0;
+    }
+
     private Meal createSampleMeal(String id, String name, String restaurant, double price, int calories, double protein,
             double carbs, double fat, double sugar) {
         Meal meal = new Meal();
@@ -207,54 +359,122 @@ public class BudgetController {
         return meal;
     }
 
-    /**
-     * Handles adding a selected meal from the selectable list to the user's
-     * selected meals.
-     * Updates budget and daily nutrition.
-     */
     @FXML
     public void onFoodListSelection(ActionEvent event) {
         if (selectableMealsListView != null) {
             Meal selected = selectableMealsListView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                selectedMeals.add(selected);
-                double price = selected.getPrice() != null ? selected.getPrice()
-                        : (selected.getHistoricalPrice() != null ? selected.getHistoricalPrice() : 0.0);
-                budget.addExpense(price);
-                refreshListViews();
-                calculateDailyNutrition();
-                updateBudgetDisplay();
+                addMealToPlan(selected, null);
             }
         }
     }
 
-    /**
-     * Handles removing a meal from the user's selected meals.
-     * Deducts cost from spent amount and recalculates daily nutrition.
-     */
     @FXML
     public void onFoodListDeselection(ActionEvent event) {
         if (selectedMealsListView != null) {
-            Meal selected = selectedMealsListView.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                selectedMeals.remove(selected);
-                double price = selected.getPrice() != null ? selected.getPrice()
-                        : (selected.getHistoricalPrice() != null ? selected.getHistoricalPrice() : 0.0);
-                budget.removeExpense(price);
-                refreshListViews();
-                calculateDailyNutrition();
-                updateBudgetDisplay();
+            int idx = selectedMealsListView.getSelectionModel().getSelectedIndex();
+            if (idx >= 0) {
+                removeMealFromPlanAt(idx);
             }
         }
     }
 
     /**
-     * Filters available meals against dietary preferences and restrictions from the
-     * User model.
-     *
-     * @param preferences list of dietary preferences/allergens
-     * @return filtered list of selectable meals
+     * Adds a meal to the selected plan with an explicit or inferred meal slot
+     * (BREAKFAST, LUNCH, DINNER, or SNACK) and updates budget and nutrition totals.
      */
+    public void addMealToPlan(Meal meal, String preferredSlot) {
+        if (meal == null) {
+            return;
+        }
+        Meal entry = copyMealForPlan(meal);
+        String slot = (preferredSlot != null && !preferredSlot.isBlank())
+                ? preferredSlot.trim().toUpperCase()
+                : inferDefaultSlot(entry);
+        selectedMeals.add(entry);
+        mealSlots.put(entry, slot);
+        budget.addExpense(getMealPrice(entry));
+        refreshListViews();
+        calculateDailyNutrition();
+        updateBudgetDisplay();
+    }
+
+    /**
+     * Removes a meal from the selected plan by index and updates budget and nutrition totals.
+     */
+    public void removeMealFromPlanAt(int index) {
+        if (index < 0 || index >= selectedMeals.size()) {
+            return;
+        }
+        Meal removed = selectedMeals.remove(index);
+        mealSlots.remove(removed);
+        budget.removeExpense(getMealPrice(removed));
+        refreshListViews();
+        calculateDailyNutrition();
+        updateBudgetDisplay();
+    }
+
+    public String getMealSlot(Meal meal) {
+        if (meal == null) {
+            return "LUNCH";
+        }
+        return mealSlots.getOrDefault(meal, inferDefaultSlot(meal));
+    }
+
+    public double resolveMealPrice(Meal meal) {
+        return getMealPrice(meal);
+    }
+
+    private Meal copyMealForPlan(Meal src) {
+        Meal copy = new Meal();
+        copy.setMealId(src.getMealId());
+        copy.setRestaurantId(src.getRestaurantId());
+        copy.setRestaurantName(src.getRestaurantName());
+        copy.setName(src.getName());
+        copy.setCategory(src.getCategory());
+        copy.setServingSize(src.getServingSize());
+        copy.setCalories(src.getCalories());
+        copy.setProtein(src.getProtein());
+        copy.setCarbs(src.getCarbs());
+        copy.setFat(src.getFat());
+        copy.setSugar(src.getSugar());
+        copy.setPrice(src.getPrice());
+        copy.setHistoricalPrice(src.getHistoricalPrice());
+        copy.setAllergens(src.getAllergens());
+        copy.setDietaryTags(src.getDietaryTags());
+        return copy;
+    }
+
+    private String inferDefaultSlot(Meal meal) {
+        String cat = meal.getCategory() != null ? meal.getCategory().toLowerCase() : "";
+        String name = meal.getName() != null ? meal.getName().toLowerCase() : "";
+
+        if (cat.contains("breakfast") || cat.contains("bagel") || cat.contains("acai")
+                || cat.contains("smoothie bowl") || cat.contains("coffee") || cat.contains("latte")
+                || cat.contains("bakery") || name.contains("breakfast") || name.contains("egg")
+                || name.contains("oat") || name.contains("bagel") || name.contains("muffin")
+                || name.contains("croissant") || name.contains("pancake") || name.contains("waffle")) {
+            return "BREAKFAST";
+        }
+        if (cat.contains("smoothie") || cat.contains("boba") || cat.contains("tea")
+                || cat.contains("lemonade") || cat.contains("matcha") || cat.contains("drink")
+                || cat.contains("yogurt") || cat.contains("dessert") || cat.contains("side")) {
+            return "SNACK";
+        }
+
+        boolean hasLunch = mealSlots.values().stream().anyMatch("LUNCH"::equals);
+        boolean hasDinner = mealSlots.values().stream().anyMatch("DINNER"::equals);
+        if (!hasLunch) {
+            return "LUNCH";
+        }
+        if (!hasDinner) {
+            return "DINNER";
+        }
+        long lunchCount = mealSlots.values().stream().filter("LUNCH"::equals).count();
+        long dinnerCount = mealSlots.values().stream().filter("DINNER"::equals).count();
+        return lunchCount <= dinnerCount ? "LUNCH" : "DINNER";
+    }
+
     public ArrayList<Meal> filterSelectableMeals(ArrayList<String> preferences) {
         if (preferences == null || preferences.isEmpty()) {
             return new ArrayList<>(this.allMeals);
@@ -272,34 +492,78 @@ public class BudgetController {
                     continue;
                 String lowerPref = pref.toLowerCase().trim();
 
-                // Check allergen matches
-                if (!allergens.isEmpty() && allergens.contains(lowerPref)) {
-                    allowed = false;
-                    break;
-                }
-                // Check name matches for allergens (e.g. peanuts, egg, soy, fish)
-                if (name.contains(lowerPref) && (lowerPref.equals("egg") || lowerPref.equals("eggs")
-                        || lowerPref.equals("peanuts") || lowerPref.equals("soy") || lowerPref.equals("fish")
-                        || lowerPref.equals("shellfish") || lowerPref.equals("wheat"))) {
-                    allowed = false;
-                    break;
+                switch (lowerPref) {
+                    case "eggs", "egg" -> {
+                        if (EGG_PATTERN.matcher(allergens).find() || EGG_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "peanuts", "peanut" -> {
+                        if (PEANUT_PATTERN.matcher(allergens).find() || PEANUT_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "soy" -> {
+                        if (allergens.contains("soy") || SOY_NAME_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "wheat" -> {
+                        if (allergens.contains("wheat") || WHEAT_GLUTEN_NAME_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "fish" -> {
+                        if (allergens.contains("fish") || FISH_NAME_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "shellfish" -> {
+                        if (SHELLFISH_PATTERN.matcher(allergens).find() || SHELLFISH_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "gluten-free" -> {
+                        if (!tags.contains("gluten-free") && (allergens.contains("wheat")
+                                || allergens.contains("gluten")
+                                || WHEAT_GLUTEN_NAME_PATTERN.matcher(name).find())) {
+                            allowed = false;
+                        }
+                    }
+                    case "vegetarian" -> {
+                        if (!tags.contains("vegetarian") && !tags.contains("vegan")
+                                && (LAND_MEAT_PATTERN.matcher(name).find() || SEAFOOD_PATTERN.matcher(name).find()
+                                || allergens.contains("fish") || SHELLFISH_PATTERN.matcher(allergens).find())) {
+                            allowed = false;
+                        }
+                    }
+                    case "vegan" -> {
+                        if (!tags.contains("vegan")
+                                && (LAND_MEAT_PATTERN.matcher(name).find() || SEAFOOD_PATTERN.matcher(name).find()
+                                || allergens.contains("milk") || EGG_PATTERN.matcher(allergens).find()
+                                || allergens.contains("fish") || SHELLFISH_PATTERN.matcher(allergens).find()
+                                || DAIRY_EGG_NAME_PATTERN.matcher(name).find())) {
+                            allowed = false;
+                        }
+                    }
+                    case "pescatarian" -> {
+                        if (LAND_MEAT_PATTERN.matcher(name).find()) {
+                            allowed = false;
+                        }
+                    }
+                    case "high protein" -> {
+                        if (meal.getProtein() == null || meal.getProtein() < 20.0) {
+                            allowed = false;
+                        }
+                    }
+                    default -> {
+                        if (!allergens.isEmpty() && allergens.contains(lowerPref)) {
+                            allowed = false;
+                        }
+                    }
                 }
 
-                // Check dietary preferences
-                if (lowerPref.equals("gluten-free") && (allergens.contains("wheat") || allergens.contains("gluten"))) {
-                    allowed = false;
-                    break;
-                }
-                if (lowerPref.equals("vegetarian") && (name.contains("chicken") || name.contains("beef")
-                        || name.contains("pork") || name.contains("bacon") || name.contains("turkey")
-                        || name.contains("sausage") || name.contains("steak"))) {
-                    allowed = false;
-                    break;
-                }
-                if (lowerPref.equals("vegan") && (name.contains("chicken") || name.contains("beef")
-                        || name.contains("pork") || name.contains("bacon") || name.contains("turkey")
-                        || name.contains("cheese") || allergens.contains("milk") || allergens.contains("egg"))) {
-                    allowed = false;
+                if (!allowed) {
                     break;
                 }
             }
@@ -310,10 +574,6 @@ public class BudgetController {
         return filtered;
     }
 
-    /**
-     * Computes total calories, protein, carbs, fat, and sugar across all currently
-     * selected meals.
-     */
     public void calculateDailyNutrition() {
         totalCalories = 0;
         totalProtein = 0.0;
@@ -334,64 +594,95 @@ public class BudgetController {
                 totalSugar += meal.getSugar();
         }
 
-        if (totalCaloriesLabel != null) {
-            totalCaloriesLabel.setText(totalCalories + " kcal");
+        updateNutrientMetric(totalCaloriesLabel, caloriesProgressBar,
+                String.format("%,d / %,d kcal", totalCalories, WEEKLY_CALORIES_LIMIT),
+                (double) totalCalories / WEEKLY_CALORIES_LIMIT, totalCalories > WEEKLY_CALORIES_LIMIT);
+
+        updateNutrientMetric(totalProteinLabel, proteinProgressBar,
+                String.format("%.1f / %,.0f g", totalProtein, WEEKLY_PROTEIN_LIMIT),
+                totalProtein / WEEKLY_PROTEIN_LIMIT, totalProtein > WEEKLY_PROTEIN_LIMIT);
+
+        updateNutrientMetric(totalCarbsLabel, carbsProgressBar,
+                String.format("%.1f / %,.0f g", totalCarbs, WEEKLY_CARBS_LIMIT),
+                totalCarbs / WEEKLY_CARBS_LIMIT, totalCarbs > WEEKLY_CARBS_LIMIT);
+
+        updateNutrientMetric(totalFatLabel, fatProgressBar,
+                String.format("%.1f / %,.0f g", totalFat, WEEKLY_FAT_LIMIT),
+                totalFat / WEEKLY_FAT_LIMIT, totalFat > WEEKLY_FAT_LIMIT);
+
+        updateNutrientMetric(totalSugarLabel, sugarProgressBar,
+                String.format("%.1f / %,.0f g", totalSugar, WEEKLY_SUGAR_LIMIT),
+                totalSugar / WEEKLY_SUGAR_LIMIT, totalSugar > WEEKLY_SUGAR_LIMIT);
+    }
+
+    private void updateNutrientMetric(Label label, ProgressBar bar, String text, double ratio, boolean overLimit) {
+        if (label != null) {
+            label.setText(text);
+            label.setStyle(overLimit
+                    ? "-fx-text-fill: #E53935; -fx-font-size: 13px; -fx-font-weight: bold;"
+                    : "-fx-text-fill: #748091; -fx-font-size: 13px;");
         }
-        if (totalProteinLabel != null) {
-            totalProteinLabel.setText(String.format("%.1f g", totalProtein));
-        }
-        if (totalCarbsLabel != null) {
-            totalCarbsLabel.setText(String.format("%.1f g", totalCarbs));
-        }
-        if (totalFatLabel != null) {
-            totalFatLabel.setText(String.format("%.1f g", totalFat));
-        }
-        if (totalSugarLabel != null) {
-            totalSugarLabel.setText(String.format("%.1f g", totalSugar));
+        if (bar != null) {
+            bar.setProgress(Math.max(0.0, Math.min(1.0, ratio)));
+            if (overLimit) {
+                if (!bar.getStyleClass().contains("mm-progress-over")) {
+                    bar.getStyleClass().add("mm-progress-over");
+                }
+            } else {
+                bar.getStyleClass().remove("mm-progress-over");
+            }
         }
     }
 
-    /**
-     * Updates the budget display UI with current weekly limit, spent amount, and
-     * remaining budget.
-     * Changes remaining balance text to red if the user is over budget.
-     */
     public void updateBudgetDisplay() {
         if (budget == null) {
             return;
         }
 
+        double limit = budget.getWeeklyLimit();
+        double spent = budget.getSpentAmount();
+        double remaining = budget.getRemainingBudget();
+
         if (weeklyLimitLabel != null) {
-            weeklyLimitLabel.setText(String.format("$%.2f", budget.getWeeklyLimit()));
+            weeklyLimitLabel.setText(String.format("$%.2f", limit));
         }
         if (spentAmountLabel != null) {
-            spentAmountLabel.setText(String.format("$%.2f", budget.getSpentAmount()));
+            spentAmountLabel.setText(String.format("$%.2f", spent));
+        }
+        if (usedOfLimitLabel != null) {
+            usedOfLimitLabel.setText(String.format("of $%.2f used", limit));
+        }
+        if (budgetProgressBar != null) {
+            double progress = limit > 0 ? Math.min(1.0, Math.max(0.0, spent / limit)) : 0.0;
+            budgetProgressBar.setProgress(progress);
+            if (remaining < 0) {
+                if (!budgetProgressBar.getStyleClass().contains("mm-progress-over")) {
+                    budgetProgressBar.getStyleClass().add("mm-progress-over");
+                }
+            } else {
+                budgetProgressBar.getStyleClass().remove("mm-progress-over");
+            }
         }
 
-        double remaining = budget.getRemainingBudget();
         if (remainingBudgetLabel != null) {
             remainingBudgetLabel.setText(String.format("$%.2f", remaining));
 
-            // Visual feedback: turns text red when over budget
             if (remaining < 0) {
-                remainingBudgetLabel.setStyle("-fx-text-fill: #e53935; -fx-font-weight: bold;");
+                remainingBudgetLabel.setStyle("-fx-text-fill: #E53935; -fx-font-size: 18px; -fx-font-weight: bold;");
                 if (budgetStatusLabel != null) {
                     budgetStatusLabel.setText(String.format("Over Budget by $%.2f", Math.abs(remaining)));
-                    budgetStatusLabel.setStyle("-fx-text-fill: #e53935; -fx-font-weight: bold;");
+                    budgetStatusLabel.setStyle("-fx-text-fill: #E53935; -fx-font-size: 13px; -fx-font-weight: bold;");
                 }
             } else {
-                remainingBudgetLabel.setStyle("-fx-text-fill: #2e7d32; -fx-font-weight: bold;");
+                remainingBudgetLabel.setStyle("-fx-text-fill: #34775C; -fx-font-size: 18px; -fx-font-weight: bold;");
                 if (budgetStatusLabel != null) {
-                    budgetStatusLabel.setText("Within Weekly Budget");
-                    budgetStatusLabel.setStyle("-fx-text-fill: #2e7d32;");
+                    budgetStatusLabel.setText("You're comfortably within your budget.");
+                    budgetStatusLabel.setStyle("-fx-text-fill: #748091; -fx-font-size: 13px;");
                 }
             }
         }
     }
 
-    /**
-     * Synchronizes ListView controls with the internal ArrayList items.
-     */
     private void refreshListViews() {
         if (selectableMealsListView != null) {
             selectableMealsListView.setItems(FXCollections.observableArrayList(selectableMeals));
@@ -401,11 +692,6 @@ public class BudgetController {
         }
     }
 
-    // Public API / Getters and Setters
-
-    /**
-     * Pass along the logged-in user when switching scenes to this controller.
-     */
     public void initData(User user) {
         setUser(user);
     }
@@ -438,7 +724,8 @@ public class BudgetController {
         this.user = user;
         if (user != null) {
             double limit = user.getBudget() > 0 ? user.getBudget() : 75.0;
-            this.budget = new Budget(limit);
+            double currentSpent = this.budget != null ? this.budget.getSpentAmount() : 0.0;
+            this.budget = new Budget(limit, currentSpent);
             this.selectableMeals = filterSelectableMeals(user.getPreferences());
             refreshListViews();
             updateBudgetDisplay();
