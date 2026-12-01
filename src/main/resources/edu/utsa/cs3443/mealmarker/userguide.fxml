@@ -6,22 +6,24 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.UserGuideController">
+<StackPane xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.UserGuideController">
    <children>
-      <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1674.0">
+      <BorderPane>
          <bottom>
-            <Pane maxWidth="1.7976931348623157E308" prefHeight="22.0" prefWidth="1671.0" style="-fx-background-color: #F15A22;" BorderPane.alignment="CENTER" />
+            <Pane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="22.0" prefWidth="1671.0" style="-fx-background-color: #F15A22;" BorderPane.alignment="BOTTOM_CENTER" />
          </bottom>
          <top>
-            <BorderPane prefHeight="114.0" prefWidth="1671.0" style="-fx-background-color: #F15A22;" BorderPane.alignment="CENTER">
+            <BorderPane prefHeight="114.0" prefWidth="1671.0" style="-fx-background-color: #F15A22;" BorderPane.alignment="TOP_CENTER">
                <left>
                   <ImageView fitHeight="103.0" fitWidth="67.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                      <image>
@@ -49,56 +51,60 @@
             </BorderPane>
          </top>
          <center>
-            <VBox alignment="CENTER" prefWidth="1671.0" BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER" prefWidth="1671.0" spacing="80.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button fx:id="gettingStartedButton" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" onMouseEntered="#onGettingStartedButtonHover" onMouseExited="#onGettingStartedButtonExit" prefHeight="294.0" prefWidth="1437.0" style="-fx-background-color: #032044; -fx-background-radius: 27; -fx-border-radius: 23; -fx-border-color: #F15A22; -fx-border-width: 0;" text="Getting Started" textFill="WHITE">
+                  <Button fx:id="gettingStartedButton" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" onMouseEntered="#onGettingStartedButtonHover" onMouseExited="#onGettingStartedButtonExit" prefHeight="294.0" prefWidth="1437.0" style="-fx-background-color: #032044; -fx-background-radius: 27; -fx-border-radius: 23; -fx-border-color: #F15A22; -fx-border-width: 0;" text="Getting Started" textFill="WHITE" VBox.vgrow="ALWAYS">
                      <font>
                         <Font name="Franklin Gothic Medium" size="48.0" />
                      </font>
                   </Button>
-                  <HBox alignment="CENTER" spacing="82.0">
+                  <GridPane alignment="TOP_CENTER" hgap="50.0" vgap="100.0" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" percentWidth="50.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints percentHeight="50.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" percentHeight="50.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
                      <children>
-                        <Button fx:id="editingPreferencesButton" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" onMouseEntered="#onEditingPreferencesButtonHover" onMouseExited="#onEditingPreferencesButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0;" text="Editing Preferences" textFill="WHITE">
+                        <Button fx:id="editingPreferencesButton" maxHeight="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" onMouseEntered="#onEditingPreferencesButtonHover" onMouseExited="#onEditingPreferencesButtonExit" prefHeight="110.0" prefWidth="660.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0;" text="Editing Preferences" textFill="WHITE" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
                            <font>
                               <Font name="Franklin Gothic Medium" size="32.0" />
                            </font>
                         </Button>
-                        <Button fx:id="understandingBudgetButton" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" onMouseEntered="#onUnderstandingBudgetButtonHover" onMouseExited="#onUnderstandingBudgetButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0;" text="Understanding Budget" textFill="WHITE">
+                        <Button fx:id="understandingBudgetButton" maxHeight="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" onMouseEntered="#onUnderstandingBudgetButtonHover" onMouseExited="#onUnderstandingBudgetButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0;" text="Understanding Budget" textFill="WHITE" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+                           <font>
+                              <Font name="Franklin Gothic Medium" size="32.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="locatingNutritionInfoButton" maxHeight="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" onMouseEntered="#onLocatingNutritionInfoButtonHover" onMouseExited="#onLocatingNutritionInfoButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0;" text="Locating Nutrition Info" textFill="WHITE" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
+                           <font>
+                              <Font name="Franklin Gothic Medium" size="32.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="featuresButton" maxHeight="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" onMouseEntered="#onFeaturesButtonHover" onMouseExited="#onFeaturesButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0   ;" text="Features" textFill="WHITE" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                            <font>
                               <Font name="Franklin Gothic Medium" size="32.0" />
                            </font>
                         </Button>
                      </children>
                      <VBox.margin>
-                        <Insets top="110.0" />
+                        <Insets />
                      </VBox.margin>
-                  </HBox>
-                  <HBox alignment="CENTER" spacing="82.0">
-                     <children>
-                        <Button fx:id="locatingNutritionInfoButton" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" onMouseEntered="#onLocatingNutritionInfoButtonHover" onMouseExited="#onLocatingNutritionInfoButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0;" text="Locating Nutrition Info" textFill="WHITE">
-                           <font>
-                              <Font name="Franklin Gothic Medium" size="32.0" />
-                           </font>
-                        </Button>
-                        <Button fx:id="featuresButton" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" onMouseEntered="#onFeaturesButtonHover" onMouseExited="#onFeaturesButtonExit" prefHeight="110.0" prefWidth="678.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #032044; -fx-border-width: 0   ;" text="Features" textFill="WHITE">
-                           <font>
-                              <Font name="Franklin Gothic Medium" size="32.0" />
-                           </font>
-                        </Button>
-                     </children>
-                     <padding>
-                        <Insets top="73.0" />
-                     </padding>
-                  </HBox>
+                  </GridPane>
                </children>
+               <padding>
+                  <Insets bottom="100.0" left="150.0" right="150.0" top="100.0" />
+               </padding>
             </VBox>
          </center>
       </BorderPane>
-      <VBox fx:id="windowVBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="516.0" prefWidth="949.0" spacing="20.0" style="-fx-background-color: White; -fx-background-radius: 50; -fx-border-style: solid; -fx-border-radius: 48; -fx-border-color: #F15A22; -fx-border-width: 4;" visible="false">
+      <VBox fx:id="windowVBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="949.0" spacing="20.0" style="-fx-background-color: White; -fx-background-radius: 50; -fx-border-style: solid; -fx-border-radius: 48; -fx-border-color: #F15A22; -fx-border-width: 4;" visible="false">
          <children>
-            <BorderPane prefHeight="200.0" prefWidth="200.0">
+            <BorderPane prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                <right>
-                  <Button mnemonicParsing="false" onAction="#onCloseWindowButtonClicked" style="-fx-background-color: 0;" text="X" textFill="#f15a22" BorderPane.alignment="CENTER">
+                  <Button mnemonicParsing="false" onAction="#onCloseWindowButtonClicked" style="-fx-background-color: transparent;" text="X" textFill="#f15a22" BorderPane.alignment="CENTER">
                      <font>
                         <Font name="Comic Sans MS" size="19.0" />
                      </font></Button>
@@ -111,7 +117,7 @@
                   </Label>
                </left>
                <bottom>
-                  <TextFlow maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="375.0" prefWidth="847.0" BorderPane.alignment="CENTER">
+                  <TextFlow maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="847.0" BorderPane.alignment="CENTER">
                      <children>
                         <Text fx:id="infoText" strokeType="OUTSIDE" strokeWidth="0.0" text="Info">
                            <font>
