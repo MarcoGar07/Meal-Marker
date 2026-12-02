@@ -61,6 +61,8 @@ public class HomeController {
     private double totalProtein = 0;
     private final List<Integer> loggedCalories = new ArrayList<>();
     private final List<Double> loggedProtein = new ArrayList<>();
+    private final List<Meal> loggedMeals = new ArrayList<>();
+    private final List<String> loggedSlots = new ArrayList<>();
     private final Map<String, Image> mealImageCache = new HashMap<>();
 
     public void setSideBarController(SideBarController sideBarController) {
@@ -221,6 +223,12 @@ public class HomeController {
         todaysMealsListView.getItems().add(newMeal);
         loggedCalories.add(mealCalories);
         loggedProtein.add(mealProtein);
+        loggedMeals.add(meal);
+        loggedSlots.add(slot);
+
+        if (budgetController != null) {
+            budgetController.assignMealSlot(meal, slot);
+        }
 
         totalCalories += mealCalories;
         totalProtein += mealProtein;
@@ -381,7 +389,22 @@ public class HomeController {
 
         totalCalories -= loggedCalories.remove(index);
         totalProtein -= loggedProtein.remove(index);
+        Meal removedMeal = loggedMeals.remove(index);
+        String removedSlot = loggedSlots.remove(index);
         todaysMealsListView.getItems().remove(index);
+
+        if (budgetController != null && removedMeal != null) {
+            boolean stillHasSlot = false;
+            for (int i = 0; i < loggedMeals.size(); i++) {
+                if (loggedMeals.get(i) == removedMeal && removedSlot.equals(loggedSlots.get(i))) {
+                    stillHasSlot = true;
+                    break;
+                }
+            }
+            if (!stillHasSlot) {
+                budgetController.unassignMealSlot(removedMeal, removedSlot);
+            }
+        }
 
         caloriesLabel.setText(totalCalories == 0 ? "0 kcal" : String.format("%,d kcal", totalCalories));
         proteinLabel.setText(new DecimalFormat("0.##").format(totalProtein) + " g");
