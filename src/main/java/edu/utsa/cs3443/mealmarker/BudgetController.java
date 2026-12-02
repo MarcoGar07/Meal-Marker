@@ -69,6 +69,11 @@ public class BudgetController {
     private ArrayList<Meal> selectableMeals = new ArrayList<>();
     private ArrayList<Meal> selectedMeals = new ArrayList<>();
     private final Map<Meal, Set<String>> mealSlots = new IdentityHashMap<>();
+    private HomeController homeController;
+
+    public void setHomeController(HomeController homeController) {
+        this.homeController = homeController;
+    }
 
     // FXML UI references
     @FXML
@@ -383,6 +388,9 @@ public class BudgetController {
     public void onFoodListDeselection(ActionEvent event) {
         if (selectedMealsListView != null) {
             int idx = selectedMealsListView.getSelectionModel().getSelectedIndex();
+            if (idx < 0 && !selectedMeals.isEmpty()) {
+                idx = 0;
+            }
             if (idx >= 0) {
                 removeMealFromPlanAt(idx);
             }
@@ -408,7 +416,8 @@ public class BudgetController {
     }
 
     /**
-     * Removes a meal from the weekly selected plan by index and updates budget and nutrition totals.
+     * Removes a meal from the weekly selected plan by index and updates budget,
+     * nutrition totals, and any matching Today's Meals entries on Home.
      */
     public void removeMealFromPlanAt(int index) {
         if (index < 0 || index >= selectedMeals.size()) {
@@ -420,6 +429,10 @@ public class BudgetController {
         refreshListViews();
         calculateDailyNutrition();
         updateBudgetDisplay();
+        if (homeController != null) {
+            homeController.removeMealFromToday(removed);
+            homeController.syncFromBudgetController();
+        }
     }
 
     public void assignMealSlot(Meal meal, String slot) {

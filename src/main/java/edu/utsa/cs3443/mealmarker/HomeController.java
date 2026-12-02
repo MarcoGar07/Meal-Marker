@@ -2,13 +2,11 @@ package edu.utsa.cs3443.mealmarker;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonBar;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -55,6 +53,36 @@ public class HomeController {
     @FXML
     private ListView<String> todaysMealsListView;
 
+    @FXML
+    private StackPane addMealOverlay;
+
+    @FXML
+    private Label addMealSubtitleLabel;
+
+    @FXML
+    private VBox addMealFormBox;
+
+    @FXML
+    private VBox addMealEmptyBox;
+
+    @FXML
+    private ComboBox<String> addMealSlotCombo;
+
+    @FXML
+    private ComboBox<Meal> addMealPickerCombo;
+
+    @FXML
+    private Label addMealPreviewTitle;
+
+    @FXML
+    private Label addMealPreviewDetails;
+
+    @FXML
+    private Button addMealConfirmButton;
+
+    @FXML
+    private Button addMealGoToBudgetButton;
+
     private SideBarController sideBarController;
     private BudgetController budgetController;
     private int totalCalories = 0;
@@ -86,6 +114,7 @@ public class HomeController {
         weeklyBudgetLabel.setText("$0.00");
 
         preloadMealImages();
+        setupAddMealModalControls();
 
         todaysMealsListView.setPlaceholder(
                 new Label("No meals logged for today yet. Add meals in Budget & Nutrition, then click '+ Add Meal'."));
@@ -188,6 +217,82 @@ public class HomeController {
         });
     }
 
+    private void setupAddMealModalControls() {
+        if (addMealSlotCombo != null) {
+            addMealSlotCombo.getItems().setAll("BREAKFAST", "LUNCH", "DINNER", "SNACK");
+            addMealSlotCombo.setValue("BREAKFAST");
+        }
+
+        if (addMealPickerCombo != null) {
+            addMealPickerCombo.setCellFactory(lv -> new ListCell<>() {
+                @Override
+                protected void updateItem(Meal item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                    } else {
+                        String rest = (item.getRestaurantName() != null && !item.getRestaurantName().isBlank())
+                                ? item.getRestaurantName() + " — " : "";
+                        double p = budgetController != null ? budgetController.resolveMealPrice(item) : 0.0;
+                        int cal = item.getCalories() != null ? item.getCalories() : 0;
+                        double prot = item.getProtein() != null ? item.getProtein() : 0.0;
+                        setText(String.format("%s%s ($%.2f · %d kcal · %s g)",
+                                rest, item.getName(), p, cal, new DecimalFormat("0.##").format(prot)));
+                    }
+                }
+            });
+            addMealPickerCombo.setButtonCell(new ListCell<>() {
+                @Override
+                protected void updateItem(Meal item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText("Select a meal from your weekly plan...");
+                    } else {
+                        String rest = (item.getRestaurantName() != null && !item.getRestaurantName().isBlank())
+                                ? item.getRestaurantName() + " — " : "";
+                        setText(rest + item.getName());
+                    }
+                }
+            });
+            addMealPickerCombo.valueProperty().addListener((obs, oldVal, newVal) -> updateAddMealPreview(newVal));
+        }
+    }
+
+    private void updateAddMealPreview(Meal m) {
+        if (addMealPreviewTitle == null || addMealPreviewDetails == null) {
+            return;
+        }
+        if (m == null) {
+            addMealPreviewTitle.setText("No meal selected");
+            addMealPreviewDetails.setText("");
+            return;
+        }
+        String rest = (m.getRestaurantName() != null && !m.getRestaurantName().isBlank())
+                ? m.getRestaurantName() + " — " : "";
+        addMealPreviewTitle.setText(rest + (m.getName() != null ? m.getName() : "Meal"));
+        double p = budgetController != null ? budgetController.resolveMealPrice(m) : 0.0;
+        int cal = m.getCalories() != null ? m.getCalories() : 0;
+        double prot = m.getProtein() != null ? m.getProtein() : 0.0;
+        addMealPreviewDetails.setText(String.format("$%.2f  ·  %d kcal  ·  %s g protein",
+                p, cal, new DecimalFormat("0.##").format(prot)));
+    }
+
+    /**
+     * Returns the next unfilled meal slot in order: BREAKFAST -> LUNCH -> DINNER -> SNACK.
+     */
+    public String getNextDefaultMealSlot() {
+        if (!loggedSlots.contains("BREAKFAST")) {
+            return "BREAKFAST";
+        }
+        if (!loggedSlots.contains("LUNCH")) {
+            return "LUNCH";
+        }
+        if (!loggedSlots.contains("DINNER")) {
+            return "DINNER";
+        }
+        return "SNACK";
+    }
+
     /**
      * Updates the Home Remaining Food Budget card from BudgetController's weekly budget.
      */
@@ -209,7 +314,7 @@ public class HomeController {
         if (meal == null) {
             return;
         }
-        String slot = (mealSlot != null && !mealSlot.isBlank()) ? mealSlot.trim().toUpperCase() : "LUNCH";
+        String slot = (mealSlot != null && !mealSlot.isBlank()) ? mealSlot.trim().toUpperCase() : getNextDefaultMealSlot();
         String name = meal.getName() != null ? meal.getName() : "Meal";
         double mealPrice = budgetController != null ? budgetController.resolveMealPrice(meal)
                 : (meal.getPrice() != null ? meal.getPrice() : 0.0);
@@ -233,6 +338,31 @@ public class HomeController {
         totalCalories += mealCalories;
         totalProtein += mealProtein;
 
+        updateDailyTotalsLabels();
+    }
+
+    /**
+     * Removes any Today's Meals entries backed by the deleted weekly meal reference.
+     */
+    public void removeMealFromToday(Meal meal) {
+        if (meal == null) {
+            return;
+        }
+        for (int i = loggedMeals.size() - 1; i >= 0; i--) {
+            if (loggedMeals.get(i) == meal) {
+                totalCalories -= loggedCalories.remove(i);
+                totalProtein -= loggedProtein.remove(i);
+                loggedMeals.remove(i);
+                loggedSlots.remove(i);
+                todaysMealsListView.getItems().remove(i);
+            }
+        }
+        if (totalCalories < 0) totalCalories = 0;
+        if (totalProtein < 0) totalProtein = 0;
+        updateDailyTotalsLabels();
+    }
+
+    private void updateDailyTotalsLabels() {
         caloriesLabel.setText(totalCalories == 0 ? "0 kcal" : String.format("%,d kcal", totalCalories));
         proteinLabel.setText(new DecimalFormat("0.##").format(totalProtein) + " g");
     }
@@ -276,108 +406,81 @@ public class HomeController {
     @FXML
     private void handleAddMeal() {
         List<Meal> weeklyMeals = budgetController != null ? budgetController.getSelectedMeals() : List.of();
-        if (weeklyMeals.isEmpty()) {
-            Alert emptyAlert = new Alert(Alert.AlertType.INFORMATION);
-            emptyAlert.setTitle("No Weekly Meals Selected");
-            emptyAlert.setHeaderText(null);
-            emptyAlert.setContentText("Please select meals for your weekly plan in Budget & Nutrition first.");
-            emptyAlert.showAndWait();
-            return;
+        boolean hasWeeklyMeals = !weeklyMeals.isEmpty();
+
+        if (addMealSlotCombo != null) {
+            addMealSlotCombo.setValue(getNextDefaultMealSlot());
         }
 
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Add Meal");
-        dialog.setHeaderText("Choose a meal from your weekly plan");
+        if (hasWeeklyMeals && addMealPickerCombo != null) {
+            addMealPickerCombo.setItems(FXCollections.observableArrayList(weeklyMeals));
+            addMealPickerCombo.getSelectionModel().selectFirst();
+            updateAddMealPreview(addMealPickerCombo.getValue());
+        }
 
-        ComboBox<String> mealType = new ComboBox<>();
-        mealType.getItems().addAll("BREAKFAST", "LUNCH", "DINNER", "SNACK");
-        mealType.setValue("LUNCH");
-        mealType.setMaxWidth(Double.MAX_VALUE);
-
-        ComboBox<Meal> weeklyMealCombo = new ComboBox<>();
-        weeklyMealCombo.setMaxWidth(Double.MAX_VALUE);
-        weeklyMealCombo.setItems(FXCollections.observableArrayList(weeklyMeals));
-        weeklyMealCombo.setCellFactory(lv -> new ListCell<>() {
-            @Override
-            protected void updateItem(Meal item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(null);
-                } else {
-                    String rest = (item.getRestaurantName() != null && !item.getRestaurantName().isBlank())
-                            ? item.getRestaurantName() + " — " : "";
-                    double p = budgetController.resolveMealPrice(item);
-                    int cal = item.getCalories() != null ? item.getCalories() : 0;
-                    double prot = item.getProtein() != null ? item.getProtein() : 0.0;
-                    setText(String.format("%s%s ($%.2f · %d kcal · %s g protein)",
-                            rest, item.getName(), p, cal, new DecimalFormat("0.##").format(prot)));
-                }
-            }
-        });
-        weeklyMealCombo.setButtonCell(new ListCell<>() {
-            @Override
-            protected void updateItem(Meal item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText("Select a meal from your weekly plan...");
-                } else {
-                    String rest = (item.getRestaurantName() != null && !item.getRestaurantName().isBlank())
-                            ? item.getRestaurantName() + " — " : "";
-                    setText(rest + item.getName());
-                }
-            }
-        });
-        weeklyMealCombo.getSelectionModel().selectFirst();
-
-        Label previewLabel = new Label();
-        previewLabel.setStyle("-fx-text-fill: #586578; -fx-font-size: 12px;");
-        previewLabel.setWrapText(true);
-        Runnable updatePreview = () -> {
-            Meal m = weeklyMealCombo.getValue();
-            if (m != null) {
-                double p = budgetController.resolveMealPrice(m);
-                int cal = m.getCalories() != null ? m.getCalories() : 0;
-                double prot = m.getProtein() != null ? m.getProtein() : 0.0;
-                previewLabel.setText(String.format("Price: $%.2f  ·  Calories: %d kcal  ·  Protein: %s g",
-                        p, cal, new DecimalFormat("0.##").format(prot)));
-            } else {
-                previewLabel.setText("");
-            }
-        };
-        updatePreview.run();
-        weeklyMealCombo.valueProperty().addListener((obs, oldVal, newVal) -> updatePreview.run());
-
-        VBox form = new VBox(10,
-                new Label("Meal Time"), mealType,
-                new Label("Meal from Weekly Plan"), weeklyMealCombo,
-                previewLabel
-        );
-        form.setPrefWidth(420);
-        form.setPadding(new Insets(15));
-        dialog.getDialogPane().setContent(form);
-
-        ButtonType saveButton = new ButtonType("Add to Today's Meals", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(saveButton, ButtonType.CANCEL);
-
-        ButtonType result = dialog.showAndWait().orElse(ButtonType.CANCEL);
-
-        if (result == saveButton) {
-            Meal picked = weeklyMealCombo.getValue();
-            if (picked == null) {
-                new Alert(Alert.AlertType.WARNING, "Please select a meal from your weekly plan.").showAndWait();
-                return;
-            }
-            addDailyMeal(mealType.getValue(), picked);
+        if (addMealFormBox != null) {
+            addMealFormBox.setVisible(hasWeeklyMeals);
+            addMealFormBox.setManaged(hasWeeklyMeals);
+        }
+        if (addMealEmptyBox != null) {
+            addMealEmptyBox.setVisible(!hasWeeklyMeals);
+            addMealEmptyBox.setManaged(!hasWeeklyMeals);
+        }
+        if (addMealConfirmButton != null) {
+            addMealConfirmButton.setVisible(hasWeeklyMeals);
+            addMealConfirmButton.setManaged(hasWeeklyMeals);
+        }
+        if (addMealGoToBudgetButton != null) {
+            addMealGoToBudgetButton.setVisible(!hasWeeklyMeals);
+            addMealGoToBudgetButton.setManaged(!hasWeeklyMeals);
+        }
+        if (addMealSubtitleLabel != null) {
+            addMealSubtitleLabel.setText(hasWeeklyMeals
+                    ? "Choose a meal from your weekly plan for today."
+                    : "Your weekly plan has no selected meals yet.");
+        }
+        if (addMealOverlay != null) {
+            addMealOverlay.setVisible(true);
         }
     }
 
     @FXML
-    private void handleRemoveMeal() {
-        int index = todaysMealsListView.getSelectionModel().getSelectedIndex();
+    private void onConfirmAddMealModal() {
+        Meal picked = addMealPickerCombo != null ? addMealPickerCombo.getValue() : null;
+        if (picked != null) {
+            String slot = addMealSlotCombo != null ? addMealSlotCombo.getValue() : getNextDefaultMealSlot();
+            addDailyMeal(slot, picked);
+        }
+        if (addMealOverlay != null) {
+            addMealOverlay.setVisible(false);
+        }
+    }
 
-        if (index == -1) {
-            new Alert(Alert.AlertType.INFORMATION, "Please select a meal first.").showAndWait();
+    @FXML
+    private void onCancelAddMealModal() {
+        if (addMealOverlay != null) {
+            addMealOverlay.setVisible(false);
+        }
+    }
+
+    @FXML
+    private void onGoToBudgetFromModal() {
+        if (addMealOverlay != null) {
+            addMealOverlay.setVisible(false);
+        }
+        onViewBudgetAction();
+    }
+
+    @FXML
+    private void handleRemoveMeal() {
+        if (todaysMealsListView.getItems().isEmpty()) {
+            new Alert(Alert.AlertType.INFORMATION, "There are no meals logged for today.").showAndWait();
             return;
+        }
+
+        int index = todaysMealsListView.getSelectionModel().getSelectedIndex();
+        if (index == -1) {
+            index = 0;
         }
 
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to remove this meal from today?");
@@ -406,8 +509,7 @@ public class HomeController {
             }
         }
 
-        caloriesLabel.setText(totalCalories == 0 ? "0 kcal" : String.format("%,d kcal", totalCalories));
-        proteinLabel.setText(new DecimalFormat("0.##").format(totalProtein) + " g");
+        updateDailyTotalsLabels();
     }
 
     public void setRemainingBudget(double amount) {

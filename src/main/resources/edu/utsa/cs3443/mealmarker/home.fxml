@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -11,208 +12,288 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<BorderPane styleClass="limestone-bg" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.HomeController">
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="top-date-bar">
-            <children>
-                <StackPane prefHeight="16.0" prefWidth="16.0">
+<StackPane styleClass="limestone-bg" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.HomeController">
+    <children>
+        <BorderPane>
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="top-date-bar">
                     <children>
-                        <SVGPath content="M5.33333 1.3328V3.99968M10.6667 1.3328V3.99968M2 6.66656H14M3.33333 2.66624H12.6667C13.403 2.66624 14 3.26324 14 3.99968V13.3338C14 14.0702 13.403 14.6672 12.6667 14.6672H3.33333C2.59695 14.6672 2 14.0702 2 13.3338V3.99968C2 3.26324 2.59695 2.66624 3.33333 2.66624Z" fill="TRANSPARENT" stroke="#748091" strokeLineCap="ROUND" strokeWidth="1.7" />
-                    </children>
-                </StackPane>
-                <Label fx:id="dateLabel" style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Today's date" />
-            </children>
-        </HBox>
-    </top>
-    <center>
-        <VBox spacing="20.0" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets bottom="24.0" left="32.0" right="32.0" top="26.0" />
-            </padding>
-            <children>
-                <!-- Page Heading -->
-                <VBox spacing="4.0">
-                    <children>
-                        <Label style="-fx-text-fill: #032044; -fx-font-size: 30px;" styleClass="utsa-heading" text="Home" />
-                        <Label style="-fx-text-fill: #586578; -fx-font-size: 14px;" text="Your budget, nutrition, and today's meals at a glance." wrapText="true" />
-                    </children>
-                </VBox>
-
-                <!-- KPI Summary Cards -->
-                <HBox spacing="14.0">
-                    <children>
-                        <VBox spacing="10.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
-                            </padding>
+                        <StackPane prefHeight="16.0" prefWidth="16.0">
                             <children>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 12px; -fx-font-weight: bold;" text="Remaining Food Budget" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <StackPane prefHeight="18.0" prefWidth="18.0">
-                                            <children>
-                                                <SVGPath content="M14.25 5.25V3C14.25 2.80109 14.171 2.61032 14.0303 2.46967C13.8897 2.32902 13.6989 2.25 13.5 2.25H3.75C3.35218 2.25 2.97064 2.40804 2.68934 2.68934C2.40804 2.97064 2.25 3.35218 2.25 3.75M14.25 5.25H3.75C3.35218 5.25 2.97064 5.09196 2.68934 4.81066C2.40804 4.52936 2.25 4.14782 2.25 3.75M14.25 5.25H15C15.1989 5.25 15.3897 5.32902 15.5303 5.46967C15.671 5.61032 15.75 5.80109 15.75 6V9M2.25 3.75V14.25C2.25 14.6478 2.40804 15.0294 2.68934 15.3107C2.97064 15.592 3.35218 15.75 3.75 15.75H15C15.1989 15.75 15.3897 15.671 15.5303 15.5303C15.671 15.3897 15.75 15.1989 15.75 15V12M15.75 9H13.5C13.1022 9 12.7206 9.15804 12.4393 9.43934C12.158 9.72064 12 10.1022 12 10.5C12 10.8978 12.158 11.2794 12.4393 11.5607C12.7206 11.842 13.1022 12 13.5 12H15.75M15.75 9C15.9489 9 16.1397 9.07902 16.2803 9.21967C16.421 9.36032 16.5 9.55109 16.5 9.75V11.25C16.5 11.4489 16.421 11.6397 16.2803 11.7803C16.1397 11.921 15.9489 12 15.75 12" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                            </children>
-                                        </StackPane>
-                                    </children>
-                                </HBox>
-                                <Label fx:id="weeklyBudgetLabel" style="-fx-text-fill: #182C43; -fx-font-size: 30px; -fx-font-weight: bold;" text="\$0.00" />
-                                <Label fx:id="weeklyBudgetSubLabel" style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="Weekly budget" />
+                                <SVGPath content="M5.33333 1.3328V3.99968M10.6667 1.3328V3.99968M2 6.66656H14M3.33333 2.66624H12.6667C13.403 2.66624 14 3.26324 14 3.99968V13.3338C14 14.0702 13.403 14.6672 12.6667 14.6672H3.33333C2.59695 14.6672 2 14.0702 2 13.3338V3.99968C2 3.26324 2.59695 2.66624 3.33333 2.66624Z" fill="TRANSPARENT" stroke="#748091" strokeLineCap="ROUND" strokeWidth="1.7" />
                             </children>
-                        </VBox>
-
-                        <VBox spacing="10.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
-                            </padding>
-                            <children>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 12px; -fx-font-weight: bold;" text="Calories Today" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <StackPane prefHeight="18.0" prefWidth="18.0">
-                                            <children>
-                                                <SVGPath content="M9 2.25C9.50006 4.25008 10.5002 5.87515 12.0003 7.1252C13.5005 8.37526 14.2506 9.75032 14.2506 11.2504C14.2506 12.6428 13.6974 13.9782 12.7127 14.9628C11.7281 15.9475 10.3925 16.5006 9 16.5006C7.60745 16.5006 6.27194 15.9475 5.28726 14.9628C4.30259 13.9782 3.7494 12.6428 3.7494 11.2504C3.7494 10.439 4.0126 9.64942 4.49949 9.00028C4.49949 9.49759 4.69705 9.97452 5.04872 10.3262C5.40039 10.6778 5.87736 10.8754 6.3747 10.8754C6.87204 10.8754 7.34901 10.6778 7.70068 10.3262C8.05235 9.97452 8.24991 9.49759 8.24991 9.00028C8.24991 7.50022 7.12479 6.75019 7.12479 5.25013C7.12479 4.25008 7.74986 3.25004 9 2.25Z" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                            </children>
-                                        </StackPane>
-                                    </children>
-                                </HBox>
-                                <Label fx:id="caloriesLabel" style="-fx-text-fill: #182C43; -fx-font-size: 30px; -fx-font-weight: bold;" text="0 kcal" />
-                                <Label style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="of 2,500 kcal daily limit" />
-                            </children>
-                        </VBox>
-
-                        <VBox spacing="10.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
-                            </padding>
-                            <children>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 12px; -fx-font-weight: bold;" text="Protein Today" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <StackPane prefHeight="18.0" prefWidth="18.0">
-                                            <children>
-                                                <SVGPath content="M16.5006 9H14.6405C14.3127 8.9993 13.9936 9.10599 13.7322 9.30375C13.4708 9.50151 13.2813 9.77946 13.1928 10.0951L11.4302 16.3656C11.4188 16.4045 11.3951 16.4388 11.3627 16.4631C11.3302 16.4874 11.2908 16.5006 11.2502 16.5006C11.2096 16.5006 11.1701 16.4874 11.1377 16.4631C11.1052 16.4388 11.0815 16.4045 11.0702 16.3656L6.92983 1.63441C6.91847 1.59546 6.89479 1.56125 6.86233 1.5369C6.82987 1.51256 6.79039 1.4994 6.74982 1.4994C6.70925 1.4994 6.66977 1.51256 6.63731 1.5369C6.60485 1.56125 6.58117 1.59546 6.56981 1.63441L4.80716 7.90491C4.71901 8.2193 4.53068 8.49635 4.27077 8.69399C4.01086 8.89162 3.69357 8.99907 3.36705 9H1.4994" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                            </children>
-                                        </StackPane>
-                                    </children>
-                                </HBox>
-                                <Label fx:id="proteinLabel" style="-fx-text-fill: #182C43; -fx-font-size: 30px; -fx-font-weight: bold;" text="0 g" />
-                                <Label style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="of 175 g daily limit" />
-                            </children>
-                        </VBox>
+                        </StackPane>
+                        <Label fx:id="dateLabel" style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Today's date" />
                     </children>
                 </HBox>
-
-                <!-- Quick Actions -->
-                <VBox spacing="12.0">
-                    <children>
-                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 16px; -fx-font-weight: bold;" text="What would you like to do?" />
-                        <HBox spacing="16.0">
-                            <children>
-                                <VBox minHeight="145.0" onMouseClicked="#onBrowseGuideAction" prefHeight="152.0" spacing="9.0" styleClass="quick-action-dark" HBox.hgrow="ALWAYS">
-                                    <padding>
-                                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
-                                    </padding>
-                                    <children>
-                                        <HBox alignment="CENTER_LEFT" spacing="9.0">
-                                            <children>
-                                                <StackPane prefHeight="20.0" prefWidth="20.0">
-                                                    <children>
-                                                        <SVGPath content="M2.5 1.666V7.4998C2.5 8.41654 3.25 9.1666 4.16667 9.1666H5.83333M5.83333 9.1666H7.5C7.94203 9.1666 8.36595 8.99099 8.67851 8.6784C8.99107 8.36582 9.16667 7.94186 9.16667 7.4998V1.666M5.83333 9.1666V1.666M5.83333 9.1666V18.334M17.5 12.5002V1.666C16.3949 1.666 15.3351 2.10502 14.5537 2.88649C13.7723 3.66795 13.3333 4.72784 13.3333 5.833V10.8334C13.3333 11.7501 14.0833 12.5002 15 12.5002H17.5ZM17.5 12.5002V18.334" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                                    </children>
-                                                </StackPane>
-                                                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold;" text="User Guide" />
-                                            </children>
-                                        </HBox>
-                                        <Label style="-fx-text-fill: #B8C5D4; -fx-font-size: 12px;" text="Need Help? Our Guide has got you covered." wrapText="true" />
-                                        <Region VBox.vgrow="ALWAYS" />
-                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                            <children>
-                                                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold;" text="Browse Guide" />
-                                                <SVGPath content="M3.1245 7.5H11.8755M7.5 11.8755L11.8755 7.5L7.5 3.1245" fill="TRANSPARENT" stroke="WHITE" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                            </children>
-                                        </HBox>
-                                    </children>
-                                </VBox>
-
-                                <VBox minHeight="145.0" onMouseClicked="#onViewBudgetAction" prefHeight="152.0" spacing="9.0" styleClass="quick-action-light" HBox.hgrow="ALWAYS">
-                                    <padding>
-                                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
-                                    </padding>
-                                    <children>
-                                        <HBox alignment="CENTER_LEFT" spacing="9.0">
-                                            <children>
-                                                <StackPane prefHeight="20.0" prefWidth="20.0">
-                                                    <children>
-                                                        <SVGPath content="M9.5 12.6667V16.625M12.6669 11.0833V16.625M15.8338 7.91667V16.625M17.4173 2.375L10.572 9.21975C10.5352 9.25661 10.4915 9.28586 10.4435 9.30581C10.3954 9.32577 10.3438 9.33604 10.2917 9.33604C10.2397 9.33604 10.1881 9.32577 10.14 9.30581C10.0919 9.28586 10.0482 9.25661 10.0115 9.21975L7.40508 6.61358C7.33085 6.53938 7.23018 6.49769 7.12521 6.49769C7.02024 6.49769 6.91957 6.53938 6.84533 6.61358L1.5827 11.875M3.16616 14.25V16.625M6.33308 11.0833V16.625" fill="TRANSPARENT" stroke="#748091" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                                    </children>
-                                                </StackPane>
-                                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 14px; -fx-font-weight: bold;" text="View Budget &amp; Nutrition" wrapText="true" />
-                                            </children>
-                                        </HBox>
-                                        <Label style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Check your spending and daily balance." wrapText="true" />
-                                        <Region VBox.vgrow="ALWAYS" />
-                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                            <children>
-                                                <Label style="-fx-text-fill: #F15A22; -fx-font-size: 12px; -fx-font-weight: bold;" text="View overview" />
-                                                <SVGPath content="M3.1245 7.5H11.8755M7.5 11.8755L11.8755 7.5L7.5 3.1245" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                            </children>
-                                        </HBox>
-                                    </children>
-                                </VBox>
-
-                                <VBox minHeight="145.0" onMouseClicked="#onEditPreferencesAction" prefHeight="152.0" spacing="9.0" styleClass="quick-action-light" HBox.hgrow="ALWAYS">
-                                    <padding>
-                                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
-                                    </padding>
-                                    <children>
-                                        <HBox alignment="CENTER_LEFT" spacing="9.0">
-                                            <children>
-                                                <StackPane prefHeight="20.0" prefWidth="20.0">
-                                                    <children>
-                                                        <SVGPath content="M7.91667 3.95833H2.375M9.5 15.0417H2.375M11.0833 2.375V5.54167M12.6667 13.4583V16.625M16.625 9.5H9.5M16.625 15.0417H12.6667M16.625 3.95833H11.0833M6.33333 7.91667V11.0833M6.33333 9.5H2.375" fill="TRANSPARENT" stroke="#748091" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                                    </children>
-                                                </StackPane>
-                                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 14px; -fx-font-weight: bold;" text="Edit Preferences" />
-                                            </children>
-                                        </HBox>
-                                        <Label style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Make every meal feel more like you." wrapText="true" />
-                                        <Region VBox.vgrow="ALWAYS" />
-                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                            <children>
-                                                <Label style="-fx-text-fill: #F15A22; -fx-font-size: 12px; -fx-font-weight: bold;" text="Manage preferences" />
-                                                <SVGPath content="M3.1245 7.5H11.8755M7.5 11.8755L11.8755 7.5L7.5 3.1245" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
-                                            </children>
-                                        </HBox>
-                                    </children>
-                                </VBox>
-                            </children>
-                        </HBox>
-                    </children>
-                </VBox>
-
-                <!-- Today's Meals Card -->
-                <VBox spacing="14.0" styleClass="dashboard-card" VBox.vgrow="ALWAYS">
+            </top>
+            <center>
+                <VBox spacing="20.0" BorderPane.alignment="CENTER">
                     <padding>
-                        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
+                        <Insets bottom="24.0" left="32.0" right="32.0" top="26.0" />
                     </padding>
                     <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- Page Heading -->
+                        <VBox spacing="4.0">
                             <children>
-                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 17px; -fx-font-weight: bold;" text="Today's Meals" />
-                                <Label fx:id="shortDateLabel" style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Today" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button mnemonicParsing="false" onAction="#handleRemoveMeal" styleClass="btn-secondary-outline" text="Remove Selected" />
-                                <Button mnemonicParsing="false" onAction="#handleAddMeal" styleClass="btn-orange-primary" text="+ Add Meal" />
+                                <Label style="-fx-text-fill: #032044; -fx-font-size: 30px;" styleClass="utsa-heading" text="Home" />
+                                <Label style="-fx-text-fill: #586578; -fx-font-size: 14px;" text="Your budget, nutrition, and today's meals at a glance." wrapText="true" />
+                            </children>
+                        </VBox>
+
+                        <!-- KPI Summary Cards -->
+                        <HBox spacing="14.0">
+                            <children>
+                                <VBox spacing="10.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                    </padding>
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 12px; -fx-font-weight: bold;" text="Remaining Food Budget" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <StackPane prefHeight="18.0" prefWidth="18.0">
+                                                    <children>
+                                                        <SVGPath content="M14.25 5.25V3C14.25 2.80109 14.171 2.61032 14.0303 2.46967C13.8897 2.32902 13.6989 2.25 13.5 2.25H3.75C3.35218 2.25 2.97064 2.40804 2.68934 2.68934C2.40804 2.97064 2.25 3.35218 2.25 3.75M14.25 5.25H3.75C3.35218 5.25 2.97064 5.09196 2.68934 4.81066C2.40804 4.52936 2.25 4.14782 2.25 3.75M14.25 5.25H15C15.1989 5.25 15.3897 5.32902 15.5303 5.46967C15.671 5.61032 15.75 5.80109 15.75 6V9M2.25 3.75V14.25C2.25 14.6478 2.40804 15.0294 2.68934 15.3107C2.97064 15.592 3.35218 15.75 3.75 15.75H15C15.1989 15.75 15.3897 15.671 15.5303 15.5303C15.671 15.3897 15.75 15.1989 15.75 15V12M15.75 9H13.5C13.1022 9 12.7206 9.15804 12.4393 9.43934C12.158 9.72064 12 10.1022 12 10.5C12 10.8978 12.158 11.2794 12.4393 11.5607C12.7206 11.842 13.1022 12 13.5 12H15.75M15.75 9C15.9489 9 16.1397 9.07902 16.2803 9.21967C16.421 9.36032 16.5 9.55109 16.5 9.75V11.25C16.5 11.4489 16.421 11.6397 16.2803 11.7803C16.1397 11.921 15.9489 12 15.75 12" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                    </children>
+                                                </StackPane>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="weeklyBudgetLabel" style="-fx-text-fill: #182C43; -fx-font-size: 30px; -fx-font-weight: bold;" text="\$0.00" />
+                                        <Label fx:id="weeklyBudgetSubLabel" style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="Weekly budget" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="10.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                    </padding>
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 12px; -fx-font-weight: bold;" text="Calories Today" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <StackPane prefHeight="18.0" prefWidth="18.0">
+                                                    <children>
+                                                        <SVGPath content="M9 2.25C9.50006 4.25008 10.5002 5.87515 12.0003 7.1252C13.5005 8.37526 14.2506 9.75032 14.2506 11.2504C14.2506 12.6428 13.6974 13.9782 12.7127 14.9628C11.7281 15.9475 10.3925 16.5006 9 16.5006C7.60745 16.5006 6.27194 15.9475 5.28726 14.9628C4.30259 13.9782 3.7494 12.6428 3.7494 11.2504C3.7494 10.439 4.0126 9.64942 4.49949 9.00028C4.49949 9.49759 4.69705 9.97452 5.04872 10.3262C5.40039 10.6778 5.87736 10.8754 6.3747 10.8754C6.87204 10.8754 7.34901 10.6778 7.70068 10.3262C8.05235 9.97452 8.24991 9.49759 8.24991 9.00028C8.24991 7.50022 7.12479 6.75019 7.12479 5.25013C7.12479 4.25008 7.74986 3.25004 9 2.25Z" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                    </children>
+                                                </StackPane>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="caloriesLabel" style="-fx-text-fill: #182C43; -fx-font-size: 30px; -fx-font-weight: bold;" text="0 kcal" />
+                                        <Label style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="of 2,500 kcal daily limit" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="10.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                    </padding>
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 12px; -fx-font-weight: bold;" text="Protein Today" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <StackPane prefHeight="18.0" prefWidth="18.0">
+                                                    <children>
+                                                        <SVGPath content="M16.5006 9H14.6405C14.3127 8.9993 13.9936 9.10599 13.7322 9.30375C13.4708 9.50151 13.2813 9.77946 13.1928 10.0951L11.4302 16.3656C11.4188 16.4045 11.3951 16.4388 11.3627 16.4631C11.3302 16.4874 11.2908 16.5006 11.2502 16.5006C11.2096 16.5006 11.1701 16.4874 11.1377 16.4631C11.1052 16.4388 11.0815 16.4045 11.0702 16.3656L6.92983 1.63441C6.91847 1.59546 6.89479 1.56125 6.86233 1.5369C6.82987 1.51256 6.79039 1.4994 6.74982 1.4994C6.70925 1.4994 6.66977 1.51256 6.63731 1.5369C6.60485 1.56125 6.58117 1.59546 6.56981 1.63441L4.80716 7.90491C4.71901 8.2193 4.53068 8.49635 4.27077 8.69399C4.01086 8.89162 3.69357 8.99907 3.36705 9H1.4994" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                    </children>
+                                                </StackPane>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="proteinLabel" style="-fx-text-fill: #182C43; -fx-font-size: 30px; -fx-font-weight: bold;" text="0 g" />
+                                        <Label style="-fx-text-fill: #748091; -fx-font-size: 11px;" text="of 175 g daily limit" />
+                                    </children>
+                                </VBox>
                             </children>
                         </HBox>
-                        <ListView fx:id="todaysMealsListView" orientation="HORIZONTAL" prefHeight="135.0" styleClass="clean-list-view" VBox.vgrow="ALWAYS" />
+
+                        <!-- Quick Actions -->
+                        <VBox spacing="12.0">
+                            <children>
+                                <Label style="-fx-text-fill: #182C43; -fx-font-size: 16px; -fx-font-weight: bold;" text="What would you like to do?" />
+                                <HBox spacing="16.0">
+                                    <children>
+                                        <VBox minHeight="145.0" onMouseClicked="#onBrowseGuideAction" prefHeight="152.0" spacing="9.0" styleClass="quick-action-dark" HBox.hgrow="ALWAYS">
+                                            <padding>
+                                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                            </padding>
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                                    <children>
+                                                        <StackPane prefHeight="20.0" prefWidth="20.0">
+                                                            <children>
+                                                                <SVGPath content="M2.5 1.666V7.4998C2.5 8.41654 3.25 9.1666 4.16667 9.1666H5.83333M5.83333 9.1666H7.5C7.94203 9.1666 8.36595 8.99099 8.67851 8.6784C8.99107 8.36582 9.16667 7.94186 9.16667 7.4998V1.666M5.83333 9.1666V1.666M5.83333 9.1666V18.334M17.5 12.5002V1.666C16.3949 1.666 15.3351 2.10502 14.5537 2.88649C13.7723 3.66795 13.3333 4.72784 13.3333 5.833V10.8334C13.3333 11.7501 14.0833 12.5002 15 12.5002H17.5ZM17.5 12.5002V18.334" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold;" text="User Guide" />
+                                                    </children>
+                                                </HBox>
+                                                <Label style="-fx-text-fill: #B8C5D4; -fx-font-size: 12px;" text="Need Help? Our Guide has got you covered." wrapText="true" />
+                                                <Region VBox.vgrow="ALWAYS" />
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold;" text="Browse Guide" />
+                                                        <SVGPath content="M3.1245 7.5H11.8755M7.5 11.8755L11.8755 7.5L7.5 3.1245" fill="TRANSPARENT" stroke="WHITE" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox minHeight="145.0" onMouseClicked="#onViewBudgetAction" prefHeight="152.0" spacing="9.0" styleClass="quick-action-light" HBox.hgrow="ALWAYS">
+                                            <padding>
+                                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                            </padding>
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                                    <children>
+                                                        <StackPane prefHeight="20.0" prefWidth="20.0">
+                                                            <children>
+                                                                <SVGPath content="M9.5 12.6667V16.625M12.6669 11.0833V16.625M15.8338 7.91667V16.625M17.4173 2.375L10.572 9.21975C10.5352 9.25661 10.4915 9.28586 10.4435 9.30581C10.3954 9.32577 10.3438 9.33604 10.2917 9.33604C10.2397 9.33604 10.1881 9.32577 10.14 9.30581C10.0919 9.28586 10.0482 9.25661 10.0115 9.21975L7.40508 6.61358C7.33085 6.53938 7.23018 6.49769 7.12521 6.49769C7.02024 6.49769 6.91957 6.53938 6.84533 6.61358L1.5827 11.875M3.16616 14.25V16.625M6.33308 11.0833V16.625" fill="TRANSPARENT" stroke="#748091" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 14px; -fx-font-weight: bold;" text="View Budget &amp; Nutrition" wrapText="true" />
+                                                    </children>
+                                                </HBox>
+                                                <Label style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Check your spending and daily balance." wrapText="true" />
+                                                <Region VBox.vgrow="ALWAYS" />
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #F15A22; -fx-font-size: 12px; -fx-font-weight: bold;" text="View overview" />
+                                                        <SVGPath content="M3.1245 7.5H11.8755M7.5 11.8755L11.8755 7.5L7.5 3.1245" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox minHeight="145.0" onMouseClicked="#onEditPreferencesAction" prefHeight="152.0" spacing="9.0" styleClass="quick-action-light" HBox.hgrow="ALWAYS">
+                                            <padding>
+                                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                            </padding>
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                                    <children>
+                                                        <StackPane prefHeight="20.0" prefWidth="20.0">
+                                                            <children>
+                                                                <SVGPath content="M7.91667 3.95833H2.375M9.5 15.0417H2.375M11.0833 2.375V5.54167M12.6667 13.4583V16.625M16.625 9.5H9.5M16.625 15.0417H12.6667M16.625 3.95833H11.0833M6.33333 7.91667V11.0833M6.33333 9.5H2.375" fill="TRANSPARENT" stroke="#748091" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 14px; -fx-font-weight: bold;" text="Edit Preferences" />
+                                                    </children>
+                                                </HBox>
+                                                <Label style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Make every meal feel more like you." wrapText="true" />
+                                                <Region VBox.vgrow="ALWAYS" />
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label style="-fx-text-fill: #F15A22; -fx-font-size: 12px; -fx-font-weight: bold;" text="Manage preferences" />
+                                                        <SVGPath content="M3.1245 7.5H11.8755M7.5 11.8755L11.8755 7.5L7.5 3.1245" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Today's Meals Card -->
+                        <VBox spacing="14.0" styleClass="dashboard-card" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #182C43; -fx-font-size: 17px; -fx-font-weight: bold;" text="Today's Meals" />
+                                        <Label fx:id="shortDateLabel" style="-fx-text-fill: #748091; -fx-font-size: 12px;" text="Today" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button mnemonicParsing="false" onAction="#handleRemoveMeal" styleClass="btn-secondary-outline" text="Remove Selected" />
+                                        <Button mnemonicParsing="false" onAction="#handleAddMeal" styleClass="btn-orange-primary" text="+ Add Meal" />
+                                    </children>
+                                </HBox>
+                                <ListView fx:id="todaysMealsListView" orientation="HORIZONTAL" prefHeight="135.0" styleClass="clean-list-view" VBox.vgrow="ALWAYS" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </center>
+        </BorderPane>
+
+        <!-- Home-styled Add Meal Pop-up Modal Overlay -->
+        <StackPane fx:id="addMealOverlay" styleClass="mm-popup-overlay" visible="false">
+            <children>
+                <VBox maxHeight="-Infinity" maxWidth="480.0" prefWidth="480.0" spacing="18.0" styleClass="dashboard-card">
+                    <padding>
+                        <Insets bottom="24.0" left="26.0" right="26.0" top="24.0" />
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <StackPane styleClass="sidebar-brand-mark">
+                                    <children>
+                                        <SVGPath content="M2.5 1.666V7.4998C2.5 8.41654 3.25 9.1666 4.16667 9.1666H5.83333M5.83333 9.1666H7.5C7.94203 9.1666 8.36595 8.99099 8.67851 8.6784C8.99107 8.36582 9.16667 7.94186 9.16667 7.4998V1.666M5.83333 9.1666V1.666M5.83333 9.1666V18.334M17.5 12.5002V1.666C16.3949 1.666 15.3351 2.10502 14.5537 2.88649C13.7723 3.66795 13.3333 4.72784 13.3333 5.833V10.8334C13.3333 11.7501 14.0833 12.5002 15 12.5002H17.5ZM17.5 12.5002V18.334" fill="TRANSPARENT" stroke="WHITE" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                    </children>
+                                </StackPane>
+                                <VBox spacing="2.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 22px;" styleClass="utsa-heading" text="Add Meal" />
+                                        <Label fx:id="addMealSubtitleLabel" style="-fx-text-fill: #586578; -fx-font-size: 12px;" text="Choose a meal from your weekly plan for today." />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <Region prefHeight="1.0" style="-fx-background-color: #D5CFC8; -fx-max-height: 1px;" />
+
+                        <!-- Populated when weekly meals exist -->
+                        <VBox fx:id="addMealFormBox" spacing="14.0">
+                            <children>
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 11px; -fx-font-weight: bold;" text="MEAL TIME" />
+                                        <ComboBox fx:id="addMealSlotCombo" maxWidth="Infinity" styleClass="mm-combo-box" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 11px; -fx-font-weight: bold;" text="MEAL FROM WEEKLY PLAN" />
+                                        <ComboBox fx:id="addMealPickerCombo" maxWidth="Infinity" styleClass="mm-combo-box" />
+                                    </children>
+                                </VBox>
+
+                                <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="mm-preview-box">
+                                    <children>
+                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label fx:id="addMealPreviewTitle" style="-fx-text-fill: #032044; -fx-font-size: 13px; -fx-font-weight: bold;" text="Meal Preview" />
+                                                <Label fx:id="addMealPreviewDetails" style="-fx-text-fill: #586578; -fx-font-size: 12px;" text="Price · Calories · Protein" wrapText="true" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Shown when no weekly meals are selected yet -->
+                        <VBox fx:id="addMealEmptyBox" managed="false" spacing="8.0" styleClass="mm-preview-box" visible="false">
+                            <children>
+                                <Label style="-fx-text-fill: #032044; -fx-font-size: 14px; -fx-font-weight: bold;" text="No weekly meals selected yet" />
+                                <Label style="-fx-text-fill: #586578; -fx-font-size: 13px;" text="Go to Budget &amp; Nutrition to select meals for your weekly plan first, then log them here for today." wrapText="true" />
+                            </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <children>
+                                <Button mnemonicParsing="false" onAction="#onCancelAddMealModal" styleClass="btn-secondary-outline" text="Cancel" />
+                                <Button fx:id="addMealConfirmButton" mnemonicParsing="false" onAction="#onConfirmAddMealModal" styleClass="btn-orange-primary" text="+ Add to Today's Meals" />
+                                <Button fx:id="addMealGoToBudgetButton" managed="false" mnemonicParsing="false" onAction="#onGoToBudgetFromModal" styleClass="btn-orange-primary" text="Go to Budget &amp; Nutrition" visible="false" />
+                            </children>
+                        </HBox>
                     </children>
                 </VBox>
             </children>
-        </VBox>
-    </center>
-</BorderPane>
+        </StackPane>
+    </children>
+</StackPane>
