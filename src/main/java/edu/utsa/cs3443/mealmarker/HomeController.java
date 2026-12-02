@@ -66,6 +66,12 @@ public class HomeController {
     private VBox addMealEmptyBox;
 
     @FXML
+    private Label addMealEmptyTitleLabel;
+
+    @FXML
+    private Label addMealEmptyBodyLabel;
+
+    @FXML
     private ComboBox<String> addMealSlotCombo;
 
     @FXML
@@ -315,6 +321,9 @@ public class HomeController {
             return;
         }
         String slot = (mealSlot != null && !mealSlot.isBlank()) ? mealSlot.trim().toUpperCase() : getNextDefaultMealSlot();
+        if (budgetController != null && !budgetController.assignMealSlot(meal, slot)) {
+            return;
+        }
         String name = meal.getName() != null ? meal.getName() : "Meal";
         double mealPrice = budgetController != null ? budgetController.resolveMealPrice(meal)
                 : (meal.getPrice() != null ? meal.getPrice() : 0.0);
@@ -330,10 +339,6 @@ public class HomeController {
         loggedProtein.add(mealProtein);
         loggedMeals.add(meal);
         loggedSlots.add(slot);
-
-        if (budgetController != null) {
-            budgetController.assignMealSlot(meal, slot);
-        }
 
         totalCalories += mealCalories;
         totalProtein += mealProtein;
@@ -405,39 +410,51 @@ public class HomeController {
 
     @FXML
     private void handleAddMeal() {
-        List<Meal> weeklyMeals = budgetController != null ? budgetController.getSelectedMeals() : List.of();
-        boolean hasWeeklyMeals = !weeklyMeals.isEmpty();
+        List<Meal> allSelectedWeekly = budgetController != null ? budgetController.getSelectedMeals() : List.of();
+        List<Meal> unassignedMeals = budgetController != null ? budgetController.getUnassignedSelectedMeals() : List.of();
+        boolean hasAvailableMeals = !unassignedMeals.isEmpty();
 
         if (addMealSlotCombo != null) {
             addMealSlotCombo.setValue(getNextDefaultMealSlot());
         }
 
-        if (hasWeeklyMeals && addMealPickerCombo != null) {
-            addMealPickerCombo.setItems(FXCollections.observableArrayList(weeklyMeals));
+        if (hasAvailableMeals && addMealPickerCombo != null) {
+            addMealPickerCombo.setItems(FXCollections.observableArrayList(unassignedMeals));
             addMealPickerCombo.getSelectionModel().selectFirst();
             updateAddMealPreview(addMealPickerCombo.getValue());
         }
 
         if (addMealFormBox != null) {
-            addMealFormBox.setVisible(hasWeeklyMeals);
-            addMealFormBox.setManaged(hasWeeklyMeals);
+            addMealFormBox.setVisible(hasAvailableMeals);
+            addMealFormBox.setManaged(hasAvailableMeals);
         }
         if (addMealEmptyBox != null) {
-            addMealEmptyBox.setVisible(!hasWeeklyMeals);
-            addMealEmptyBox.setManaged(!hasWeeklyMeals);
+            addMealEmptyBox.setVisible(!hasAvailableMeals);
+            addMealEmptyBox.setManaged(!hasAvailableMeals);
+        }
+        if (!hasAvailableMeals && addMealEmptyTitleLabel != null && addMealEmptyBodyLabel != null) {
+            if (allSelectedWeekly.isEmpty()) {
+                addMealEmptyTitleLabel.setText("No weekly meals selected yet");
+                addMealEmptyBodyLabel.setText(
+                        "Go to Budget & Nutrition to select meals for your weekly plan first, then log them here for today.");
+            } else {
+                addMealEmptyTitleLabel.setText("All weekly meals are already assigned");
+                addMealEmptyBodyLabel.setText(
+                        "Every meal in your weekly plan is already assigned to a meal time today. Remove one from Today's Meals to reassign it, or add more in Budget & Nutrition.");
+            }
         }
         if (addMealConfirmButton != null) {
-            addMealConfirmButton.setVisible(hasWeeklyMeals);
-            addMealConfirmButton.setManaged(hasWeeklyMeals);
+            addMealConfirmButton.setVisible(hasAvailableMeals);
+            addMealConfirmButton.setManaged(hasAvailableMeals);
         }
         if (addMealGoToBudgetButton != null) {
-            addMealGoToBudgetButton.setVisible(!hasWeeklyMeals);
-            addMealGoToBudgetButton.setManaged(!hasWeeklyMeals);
+            addMealGoToBudgetButton.setVisible(!hasAvailableMeals);
+            addMealGoToBudgetButton.setManaged(!hasAvailableMeals);
         }
         if (addMealSubtitleLabel != null) {
-            addMealSubtitleLabel.setText(hasWeeklyMeals
-                    ? "Choose a meal from your weekly plan for today."
-                    : "Your weekly plan has no selected meals yet.");
+            addMealSubtitleLabel.setText(hasAvailableMeals
+                    ? "Choose an unassigned meal from your weekly plan for today."
+                    : "No unassigned weekly meals available.");
         }
         if (addMealOverlay != null) {
             addMealOverlay.setVisible(true);

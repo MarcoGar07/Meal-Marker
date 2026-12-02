@@ -276,11 +276,11 @@
                             </children>
                         </VBox>
 
-                        <!-- Shown when no weekly meals are selected yet -->
+                        <!-- Shown when no unassigned weekly meals are available -->
                         <VBox fx:id="addMealEmptyBox" managed="false" spacing="8.0" styleClass="mm-preview-box" visible="false">
                             <children>
-                                <Label style="-fx-text-fill: #032044; -fx-font-size: 14px; -fx-font-weight: bold;" text="No weekly meals selected yet" />
-                                <Label style="-fx-text-fill: #586578; -fx-font-size: 13px;" text="Go to Budget &amp; Nutrition to select meals for your weekly plan first, then log them here for today." wrapText="true" />
+                                <Label fx:id="addMealEmptyTitleLabel" style="-fx-text-fill: #032044; -fx-font-size: 14px; -fx-font-weight: bold;" text="No weekly meals selected yet" />
+                                <Label fx:id="addMealEmptyBodyLabel" style="-fx-text-fill: #586578; -fx-font-size: 13px;" text="Go to Budget &amp; Nutrition to select meals for your weekly plan first, then log them here for today." wrapText="true" />
                             </children>
                         </VBox>
 

@@ -7,10 +7,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Pattern;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -68,7 +66,7 @@ public class BudgetController {
     private List<Meal> allMeals = new ArrayList<>();
     private ArrayList<Meal> selectableMeals = new ArrayList<>();
     private ArrayList<Meal> selectedMeals = new ArrayList<>();
-    private final Map<Meal, Set<String>> mealSlots = new IdentityHashMap<>();
+    private final Map<Meal, String> mealSlots = new IdentityHashMap<>();
     private HomeController homeController;
 
     public void setHomeController(HomeController homeController) {
@@ -435,41 +433,49 @@ public class BudgetController {
         }
     }
 
-    public void assignMealSlot(Meal meal, String slot) {
-        if (meal == null || slot == null || slot.isBlank()) {
+    public boolean assignMealSlot(Meal meal, String slot) {
+        if (meal == null || slot == null || slot.isBlank() || mealSlots.containsKey(meal)) {
+            return false;
+        }
+        mealSlots.put(meal, slot.trim().toUpperCase());
+        if (selectedMealsListView != null) {
+            selectedMealsListView.refresh();
+        }
+        return true;
+    }
+
+    public void unassignMealSlot(Meal meal, String slot) {
+        if (meal == null) {
             return;
         }
-        mealSlots.computeIfAbsent(meal, k -> new LinkedHashSet<>()).add(slot.trim().toUpperCase());
+        String current = mealSlots.get(meal);
+        if (current != null && (slot == null || current.equalsIgnoreCase(slot.trim()))) {
+            mealSlots.remove(meal);
+        }
         if (selectedMealsListView != null) {
             selectedMealsListView.refresh();
         }
     }
 
-    public void unassignMealSlot(Meal meal, String slot) {
-        if (meal == null || slot == null) {
-            return;
-        }
-        Set<String> slots = mealSlots.get(meal);
-        if (slots != null) {
-            slots.remove(slot.trim().toUpperCase());
-            if (slots.isEmpty()) {
-                mealSlots.remove(meal);
+    public boolean isMealAssigned(Meal meal) {
+        return meal != null && mealSlots.containsKey(meal);
+    }
+
+    public List<Meal> getUnassignedSelectedMeals() {
+        List<Meal> unassigned = new ArrayList<>();
+        for (Meal m : selectedMeals) {
+            if (!mealSlots.containsKey(m)) {
+                unassigned.add(m);
             }
         }
-        if (selectedMealsListView != null) {
-            selectedMealsListView.refresh();
-        }
+        return unassigned;
     }
 
     public String getMealSlot(Meal meal) {
         if (meal == null) {
             return "";
         }
-        Set<String> slots = mealSlots.get(meal);
-        if (slots == null || slots.isEmpty()) {
-            return "";
-        }
-        return String.join(" · ", slots);
+        return mealSlots.getOrDefault(meal, "");
     }
 
     public double resolveMealPrice(Meal meal) {
