@@ -530,3 +530,56 @@
     -fx-background-color: #D3430D;
     -fx-text-fill: #FFFFFF;
 }
+
+/* Home Add Meal Pop-up & ComboBox */
+.mm-popup-overlay {
+    -fx-background-color: rgba(3, 32, 68, 0.38);
+}
+
+.mm-preview-box {
+    -fx-background-color: #F8F4F1;
+    -fx-background-radius: 10px;
+    -fx-border-color: #D5CFC8;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 14px 12px 14px;
+}
+
+.mm-combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-border-color: #D5CFC8;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 4px 8px 4px 8px;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.mm-combo-box:focused, .mm-combo-box:showing {
+    -fx-border-color: #F15A22;
+}
+
+.mm-combo-box .list-cell {
+    -fx-text-fill: #032044;
+    -fx-background-color: transparent;
+}
+
+.mm-combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D5CFC8;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.mm-combo-box-popup .list-view .list-cell {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-text-fill: #032044;
+    -fx-background-color: #FFFFFF;
+}
+
+.mm-combo-box-popup .list-view .list-cell:hover,
+.mm-combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #FFF4EE;
+    -fx-text-fill: #032044;
+}

@@ -207,11 +207,15 @@ public class SideBarController {
                     homeController = loader.getController();
                     homeController.setSideBarController(this);
                     homeController.setBudgetController(budgetController);
+                    if (budgetController != null) {
+                        budgetController.setHomeController(homeController);
+                    }
                 }
 
                 if (BUDGET_NUTRITION_VIEW.equals(fxmlPath)) {
                     budgetController = loader.getController();
                     budgetController.initData(user);
+                    budgetController.setHomeController(homeController);
                 }
 
                 if (PROFILE_VIEW.equals(fxmlPath)) {
@@ -229,10 +233,14 @@ public class SideBarController {
 
             if (BUDGET_NUTRITION_VIEW.equals(fxmlPath) && budgetController != null) {
                 budgetController.setUser(user);
+                budgetController.setHomeController(homeController);
             }
 
             if (HOME_VIEW.equals(fxmlPath) && homeController != null) {
                 homeController.setBudgetController(budgetController);
+                if (budgetController != null) {
+                    budgetController.setHomeController(homeController);
+                }
                 homeController.syncFromBudgetController();
             }
 

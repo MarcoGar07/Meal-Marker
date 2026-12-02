@@ -67,6 +67,11 @@ public class BudgetController {
     private ArrayList<Meal> selectableMeals = new ArrayList<>();
     private ArrayList<Meal> selectedMeals = new ArrayList<>();
     private final Map<Meal, String> mealSlots = new IdentityHashMap<>();
+    private HomeController homeController;
+
+    public void setHomeController(HomeController homeController) {
+        this.homeController = homeController;
+    }
 
     // FXML UI references
     @FXML
@@ -313,6 +318,7 @@ public class BudgetController {
                     return;
                 }
 
+                String assignedSlot = getMealSlot(meal);
                 String name = meal.getName() != null ? meal.getName() : "Meal";
                 double price = getMealPrice(meal);
 
@@ -325,7 +331,14 @@ public class BudgetController {
                 Label priceLabel = new Label(String.format("$%.2f", price));
                 priceLabel.setStyle("-fx-text-fill: #313144; -fx-font-size: 13px;");
 
-                HBox row = new HBox(10, nameLabel, spacer, priceLabel);
+                HBox row;
+                if (!assignedSlot.isEmpty()) {
+                    Label slotLabel = new Label(assignedSlot);
+                    slotLabel.setStyle("-fx-text-fill: #F15A22; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-color: #FFF4EE; -fx-background-radius: 4; -fx-padding: 2 6 2 6;");
+                    row = new HBox(8, slotLabel, nameLabel, spacer, priceLabel);
+                } else {
+                    row = new HBox(10, nameLabel, spacer, priceLabel);
+                }
                 row.setAlignment(Pos.CENTER_LEFT);
                 setGraphic(row);
                 setText(null);
@@ -364,7 +377,7 @@ public class BudgetController {
         if (selectableMealsListView != null) {
             Meal selected = selectableMealsListView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                addMealToPlan(selected, null);
+                addMealToPlan(selected);
             }
         }
     }
@@ -373,6 +386,9 @@ public class BudgetController {
     public void onFoodListDeselection(ActionEvent event) {
         if (selectedMealsListView != null) {
             int idx = selectedMealsListView.getSelectionModel().getSelectedIndex();
+            if (idx < 0 && !selectedMeals.isEmpty()) {
+                idx = 0;
+            }
             if (idx >= 0) {
                 removeMealFromPlanAt(idx);
             }
@@ -380,19 +396,24 @@ public class BudgetController {
     }
 
     /**
-     * Adds a meal to the selected plan with an explicit or inferred meal slot
-     * (BREAKFAST, LUNCH, DINNER, or SNACK) and updates budget and nutrition totals.
+     * Adds a meal to the weekly selected plan without assigning a Home meal time yet.
+     */
+    public void addMealToPlan(Meal meal) {
+        addMealToPlan(meal, (String) null);
+    }
+
+    /**
+     * Adds a meal to the weekly selected plan and updates budget and nutrition totals.
      */
     public void addMealToPlan(Meal meal, String preferredSlot) {
         if (meal == null) {
             return;
         }
         Meal entry = copyMealForPlan(meal);
-        String slot = (preferredSlot != null && !preferredSlot.isBlank())
-                ? preferredSlot.trim().toUpperCase()
-                : inferDefaultSlot(entry);
         selectedMeals.add(entry);
-        mealSlots.put(entry, slot);
+        if (preferredSlot != null && !preferredSlot.isBlank()) {
+            assignMealSlot(entry, preferredSlot);
+        }
         budget.addExpense(getMealPrice(entry));
         refreshListViews();
         calculateDailyNutrition();
@@ -400,7 +421,8 @@ public class BudgetController {
     }
 
     /**
-     * Removes a meal from the selected plan by index and updates budget and nutrition totals.
+     * Removes a meal from the weekly selected plan by index and updates budget,
+     * nutrition totals, and any matching Today's Meals entries on Home.
      */
     public void removeMealFromPlanAt(int index) {
         if (index < 0 || index >= selectedMeals.size()) {
@@ -412,13 +434,55 @@ public class BudgetController {
         refreshListViews();
         calculateDailyNutrition();
         updateBudgetDisplay();
+        if (homeController != null) {
+            homeController.removeMealFromToday(removed);
+            homeController.syncFromBudgetController();
+        }
+    }
+
+    public boolean assignMealSlot(Meal meal, String slot) {
+        if (meal == null || slot == null || slot.isBlank() || mealSlots.containsKey(meal)) {
+            return false;
+        }
+        mealSlots.put(meal, slot.trim().toUpperCase());
+        if (selectedMealsListView != null) {
+            selectedMealsListView.refresh();
+        }
+        return true;
+    }
+
+    public void unassignMealSlot(Meal meal, String slot) {
+        if (meal == null) {
+            return;
+        }
+        String current = mealSlots.get(meal);
+        if (current != null && (slot == null || current.equalsIgnoreCase(slot.trim()))) {
+            mealSlots.remove(meal);
+        }
+        if (selectedMealsListView != null) {
+            selectedMealsListView.refresh();
+        }
+    }
+
+    public boolean isMealAssigned(Meal meal) {
+        return meal != null && mealSlots.containsKey(meal);
+    }
+
+    public List<Meal> getUnassignedSelectedMeals() {
+        List<Meal> unassigned = new ArrayList<>();
+        for (Meal m : selectedMeals) {
+            if (!mealSlots.containsKey(m)) {
+                unassigned.add(m);
+            }
+        }
+        return unassigned;
     }
 
     public String getMealSlot(Meal meal) {
         if (meal == null) {
-            return "LUNCH";
+            return "";
         }
-        return mealSlots.getOrDefault(meal, inferDefaultSlot(meal));
+        return mealSlots.getOrDefault(meal, "");
     }
 
     public double resolveMealPrice(Meal meal) {
@@ -443,36 +507,6 @@ public class BudgetController {
         copy.setAllergens(src.getAllergens());
         copy.setDietaryTags(src.getDietaryTags());
         return copy;
-    }
-
-    private String inferDefaultSlot(Meal meal) {
-        String cat = meal.getCategory() != null ? meal.getCategory().toLowerCase() : "";
-        String name = meal.getName() != null ? meal.getName().toLowerCase() : "";
-
-        if (cat.contains("breakfast") || cat.contains("bagel") || cat.contains("acai")
-                || cat.contains("smoothie bowl") || cat.contains("coffee") || cat.contains("latte")
-                || cat.contains("bakery") || name.contains("breakfast") || name.contains("egg")
-                || name.contains("oat") || name.contains("bagel") || name.contains("muffin")
-                || name.contains("croissant") || name.contains("pancake") || name.contains("waffle")) {
-            return "BREAKFAST";
-        }
-        if (cat.contains("smoothie") || cat.contains("boba") || cat.contains("tea")
-                || cat.contains("lemonade") || cat.contains("matcha") || cat.contains("drink")
-                || cat.contains("yogurt") || cat.contains("dessert") || cat.contains("side")) {
-            return "SNACK";
-        }
-
-        boolean hasLunch = mealSlots.values().stream().anyMatch("LUNCH"::equals);
-        boolean hasDinner = mealSlots.values().stream().anyMatch("DINNER"::equals);
-        if (!hasLunch) {
-            return "LUNCH";
-        }
-        if (!hasDinner) {
-            return "DINNER";
-        }
-        long lunchCount = mealSlots.values().stream().filter("LUNCH"::equals).count();
-        long dinnerCount = mealSlots.values().stream().filter("DINNER"::equals).count();
-        return lunchCount <= dinnerCount ? "LUNCH" : "DINNER";
     }
 
     public ArrayList<Meal> filterSelectableMeals(ArrayList<String> preferences) {
