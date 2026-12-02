@@ -1,35 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.SideBarController">
+<BorderPane prefHeight="800.0" prefWidth="1280.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.SideBarController">
     <left>
-        <VBox spacing="8" style="-fx-padding: 10;">
-            <Button maxWidth="Infinity" onAction="#onHomeButtonClick" prefHeight="80.0" prefWidth="145.0" text="Home" />
-            <Button maxWidth="Infinity" onAction="#onBudgetAndNutritionButtonClick" prefHeight="80.0" prefWidth="145.0" text="Budget &amp; Nutrition" />
-            <Button maxWidth="Infinity" onAction="#onProfileAndPreferencesButtonClick" prefHeight="80.0" prefWidth="145.0" text="Profile &amp; Preferences" />
-            <Button maxWidth="Infinity" onAction="#onUserGuideButtonClick" prefHeight="80.0" prefWidth="145.0" text="User Guide" />
-            <Region VBox.vgrow="ALWAYS" />
-         <Label fx:id="userNameLabel" prefHeight="17.0" prefWidth="171.0" text="Label">
+        <VBox spacing="28.0" styleClass="sidebar">
             <padding>
-               <Insets left="100.0" />
+                <Insets bottom="22.0" left="18.0" right="18.0" top="28.0" />
             </padding>
-            <font>
-               <Font size="16.0" />
-            </font>
-         </Label>
-         <Label text="UTSA student">
-            <padding>
-               <Insets left="100.0" />
-            </padding>
-            <font>
-               <Font size="10.0" />
-            </font>
-         </Label>
-            <Button fx:id="logoutButton" maxWidth="Infinity" onAction="#onLogoutButtonClick" text="Logout" />
+            <children>
+                <!-- Meal Marker Brand Header -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <StackPane styleClass="sidebar-brand-mark">
+                            <children>
+                                <SVGPath content="M2.5 1.666V7.4998C2.5 8.41654 3.25 9.1666 4.16667 9.1666H5.83333M5.83333 9.1666H7.5C7.94203 9.1666 8.36595 8.99099 8.67851 8.6784C8.99107 8.36582 9.16667 7.94186 9.16667 7.4998V1.666M5.83333 9.1666V1.666M5.83333 9.1666V18.334M17.5 12.5002V1.666C16.3949 1.666 15.3351 2.10502 14.5537 2.88649C13.7723 3.66795 13.3333 4.72784 13.3333 5.833V10.8334C13.3333 11.7501 14.0833 12.5002 15 12.5002H17.5ZM17.5 12.5002V18.334" fill="TRANSPARENT" stroke="WHITE" strokeLineCap="ROUND" strokeWidth="1.7" />
+                            </children>
+                        </StackPane>
+                        <Label styleClass="sidebar-brand-title" text="Meal Marker" />
+                    </children>
+                </HBox>
+
+                <!-- Navigation Buttons -->
+                <VBox spacing="7.0">
+                    <children>
+                        <Button fx:id="homeButton" maxWidth="Infinity" onAction="#onHomeButtonClick" styleClass="sidebar-nav-btn-active" text="Home">
+                            <graphic>
+                                <StackPane prefHeight="19.0" prefWidth="19.0">
+                                    <children>
+                                        <SVGPath fx:id="homeIcon" content="M11.875 16.6244V10.291C11.875 10.0811 11.7916 9.87971 11.6431 9.73124C11.4947 9.58277 11.2933 9.49937 11.0833 9.49937H7.91667C7.7067 9.49937 7.50534 9.58277 7.35687 9.73124C7.20841 9.87971 7.125 10.0811 7.125 10.291V16.6244M2.375 7.91641C2.37494 7.68609 2.42514 7.45853 2.52208 7.24961C2.61902 7.04068 2.76038 6.85542 2.93629 6.70675L8.47796 1.95675C8.76374 1.71522 9.12582 1.5827 9.5 1.5827C9.87418 1.5827 10.2363 1.71522 10.522 1.95675L16.0637 6.70675C16.2396 6.85542 16.381 7.04068 16.4779 7.24961C16.5749 7.45853 16.6251 7.68609 16.625 7.91641V15.0414C16.625 15.4613 16.4582 15.8641 16.1613 16.161C15.8643 16.4579 15.4616 16.6247 15.0417 16.6247H3.95833C3.53841 16.6247 3.13568 16.4579 2.83875 16.161C2.54181 15.8641 2.375 15.4613 2.375 15.0414V7.91641Z" fill="TRANSPARENT" stroke="#F15A22" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                    </children>
+                                </StackPane>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="budgetButton" maxWidth="Infinity" onAction="#onBudgetAndNutritionButtonClick" styleClass="sidebar-nav-btn" text="Budget &amp; Nutrition">
+                            <graphic>
+                                <StackPane prefHeight="19.0" prefWidth="19.0">
+                                    <children>
+                                        <SVGPath fx:id="budgetIcon" content="M9.5 12.6667V16.625M12.6669 11.0833V16.625M15.8338 7.91667V16.625M17.4173 2.375L10.572 9.21975C10.5352 9.25661 10.4915 9.28586 10.4435 9.30581C10.3954 9.32577 10.3438 9.33604 10.2917 9.33604C10.2397 9.33604 10.1881 9.32577 10.14 9.30581C10.0919 9.28586 10.0482 9.25661 10.0115 9.21975L7.40508 6.61358C7.33085 6.53938 7.23018 6.49769 7.12521 6.49769C7.02024 6.49769 6.91957 6.53938 6.84533 6.61358L1.5827 11.875M3.16616 14.25V16.625M6.33308 11.0833V16.625" fill="TRANSPARENT" stroke="#C8DCFF" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                    </children>
+                                </StackPane>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="profileButton" maxWidth="Infinity" onAction="#onProfileAndPreferencesButtonClick" styleClass="sidebar-nav-btn" text="Profile &amp; Preferences">
+                            <graphic>
+                                <StackPane prefHeight="19.0" prefWidth="19.0">
+                                    <children>
+                                        <SVGPath fx:id="profileIcon" content="M7.91667 3.95833H2.375M9.5 15.0417H2.375M11.0833 2.375V5.54167M12.6667 13.4583V16.625M16.625 9.5H9.5M16.625 15.0417H12.6667M16.625 3.95833H11.0833M6.33333 7.91667V11.0833M6.33333 9.5H2.375" fill="TRANSPARENT" stroke="#C8DCFF" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                    </children>
+                                </StackPane>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="userGuideButton" maxWidth="Infinity" onAction="#onUserGuideButtonClick" styleClass="sidebar-nav-btn" text="User Guide">
+                            <graphic>
+                                <StackPane prefHeight="19.0" prefWidth="19.0">
+                                    <children>
+                                        <SVGPath fx:id="userGuideIcon" content="M9.5 5.54167V16.625M9.5 5.54167C9.5 4.70181 9.16634 3.89636 8.57243 3.3025C7.97852 2.70863 7.173 2.375 6.33308 2.375H2.37443C2.16445 2.375 1.96307 2.45841 1.81459 2.60687C1.66611 2.75534 1.5827 2.9567 1.5827 3.16667V13.4583C1.5827 13.6683 1.66611 13.8697 1.81459 14.0181C1.96307 14.1666 2.16445 14.25 2.37443 14.25H7.12481C7.75475 14.25 8.35889 14.5002 8.80432 14.9456C9.24976 15.391 9.5 15.9951 9.5 16.625M9.5 5.54167C9.5 4.70181 9.83366 3.89636 10.4276 3.3025C11.0215 2.70863 11.827 2.375 12.6669 2.375H16.6256C16.8356 2.375 17.0369 2.45841 17.1854 2.60687C17.3339 2.75534 17.4173 2.9567 17.4173 3.16667V13.4583C17.4173 13.6683 17.3339 13.8697 17.1854 14.0181C17.0369 14.1666 16.8356 14.25 16.6256 14.25H11.8752C11.2453 14.25 10.6411 14.5002 10.1957 14.9456C9.75024 15.391 9.5 15.9951 9.5 16.625" fill="TRANSPARENT" stroke="#C8DCFF" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                    </children>
+                                </StackPane>
+                            </graphic>
+                        </Button>
+                    </children>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Student Account Footer -->
+                <VBox spacing="14.0">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <StackPane styleClass="sidebar-avatar">
+                                    <children>
+                                        <Label fx:id="avatarInitialsLabel" styleClass="sidebar-avatar-text" text="MM" />
+                                    </children>
+                                </StackPane>
+                                <VBox spacing="1.0">
+                                    <children>
+                                        <Label fx:id="userNameLabel" styleClass="sidebar-user-name" text="Student" />
+                                        <Label styleClass="sidebar-user-role" text="UTSA student" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <Region styleClass="sidebar-divider" />
+
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Button fx:id="logoutButton" onAction="#onLogoutButtonClick" styleClass="sidebar-logout-btn" text="Logout">
+                                    <graphic>
+                                        <StackPane prefHeight="18.0" prefWidth="18.0">
+                                            <children>
+                                                <SVGPath content="M13.3333 5.83333L17.5 10L13.3333 14.1667M17.5 10H7.5M7.5 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V4.16667C2.5 3.72464 2.67559 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5H7.5" fill="TRANSPARENT" stroke="#C8DCFF" strokeLineCap="ROUND" strokeWidth="1.7" />
+                                            </children>
+                                        </StackPane>
+                                    </graphic>
+                                </Button>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../../../images/utsa-shield.png" />
+                                    </image>
+                                </ImageView>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
         </VBox>
     </left>
     <center>
