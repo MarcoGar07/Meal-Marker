@@ -189,7 +189,7 @@ public class HomeController {
                 HBox card = new HBox(12);
                 card.setAlignment(Pos.CENTER_LEFT);
 
-                Image thumb = mealImageCache.get(category);
+                Image thumb = mealImageCache.getOrDefault(category, mealImageCache.get("SNACK"));
                 if (thumb != null) {
                     ImageView iv = new ImageView(thumb);
                     iv.setFitWidth(72);
@@ -376,6 +376,7 @@ public class HomeController {
         loadMealImage("BREAKFAST", "/images/meal-breakfast.png");
         loadMealImage("LUNCH", "/images/meal-lunch.png");
         loadMealImage("DINNER", "/images/meal-dinner.png");
+        loadMealImage("SNACK", "/images/meal-snack.png");
     }
 
     private void loadMealImage(String category, String path) {

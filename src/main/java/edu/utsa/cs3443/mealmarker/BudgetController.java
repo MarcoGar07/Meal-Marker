@@ -377,7 +377,7 @@ public class BudgetController {
         if (selectableMealsListView != null) {
             Meal selected = selectableMealsListView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                addMealToPlan(selected, null);
+                addMealToPlan(selected);
             }
         }
     }
@@ -393,6 +393,13 @@ public class BudgetController {
                 removeMealFromPlanAt(idx);
             }
         }
+    }
+
+    /**
+     * Adds a meal to the weekly selected plan without assigning a Home meal time yet.
+     */
+    public void addMealToPlan(Meal meal) {
+        addMealToPlan(meal, (String) null);
     }
 
     /**
