@@ -58,7 +58,7 @@
                         <Insets bottom="15.0" top="-15.0" />
                      </VBox.margin>
                   </Label>
-                  <Button fx:id="gettingStartedButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" prefHeight="242.0" style="-fx-effect: null; -fx-background-color: #FEF3EF; -fx-background-radius: 8; -fx-border-color: #F15A22; -fx-border-radius: 8;" VBox.vgrow="ALWAYS">
+                  <Button fx:id="gettingStartedButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" prefHeight="242.0" styleClass="guide-getting-started-card" VBox.vgrow="ALWAYS">
                      <graphic>
                         <VBox spacing="10.0" style="-fx-effect: null;">
                            <padding>
@@ -96,7 +96,7 @@
                                           </Label>
                                        </children>
                                     </VBox>
-                                    <Label contentDisplay="RIGHT" prefHeight="61.0" prefWidth="196.0" style="-fx-background-color: #F15A22; -fx-background-radius: 8;" text="Read guide" textFill="#032044">
+                                    <Label contentDisplay="RIGHT" prefHeight="61.0" prefWidth="196.0" style="-fx-background-color: #032044; -fx-background-radius: 8;" text="Read guide" textFill="WHITE">
                                        <font>
                                           <Font name="Libre Franklin Thin SemiBold" size="18.0" />
                                        </font>
@@ -107,7 +107,7 @@
                                           <Insets />
                                        </HBox.margin>
                                        <graphic>
-                                          <Label alignment="CENTER_RIGHT" text="→" textAlignment="RIGHT" textFill="#032044" textOverrun="CLIP">
+                                          <Label alignment="CENTER_RIGHT" text="→" textAlignment="RIGHT" textFill="WHITE" textOverrun="CLIP">
                                              <padding>
                                                 <Insets left="20.0" />
                                              </padding>
@@ -134,7 +134,7 @@
                      <children>
                         <VBox maxWidth="1.7976931348623157E308" prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="editingPreferencesButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" prefHeight="134.0" prefWidth="728.0" style="-fx-effect: null; -fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #F15A22;" VBox.vgrow="ALWAYS">
+                              <Button fx:id="editingPreferencesButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="25.0">
                                        <children>
@@ -193,7 +193,7 @@
                         </VBox>
                         <VBox maxHeight="134.0" prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="understandingBudgetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" prefHeight="134.0" prefWidth="728.0" style="-fx-effect: null; -fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #F15A22;" VBox.vgrow="ALWAYS">
+                              <Button fx:id="understandingBudgetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" spacing="25.0">
                                        <children>
@@ -256,7 +256,7 @@
                      <children>
                         <VBox prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="locatingNutritionInfoButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" prefHeight="134.0" prefWidth="728.0" style="-fx-effect: null; -fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #F15A22;" VBox.vgrow="ALWAYS">
+                              <Button fx:id="locatingNutritionInfoButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" spacing="25.0">
                                        <children>
@@ -315,7 +315,7 @@
                         </VBox>
                         <VBox prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="featuresButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" prefHeight="134.0" prefWidth="728.0" style="-fx-effect: null; -fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #F15A22;" VBox.vgrow="ALWAYS">
+                              <Button fx:id="featuresButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" spacing="25.0">
                                        <children>
@@ -395,11 +395,11 @@
             <Region minHeight="22.0" prefHeight="22.0" styleClass="utsa-orange-banner" />
          </children>
       </VBox>
-      <VBox fx:id="windowVBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="949.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-style: solid; -fx-border-radius: 8; -fx-border-color: #F15A22; -fx-border-width: 2;" visible="false">
+      <VBox fx:id="windowVBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="949.0" styleClass="guide-popup-card" visible="false">
          <children>
             <VBox spacing="15.0" VBox.vgrow="ALWAYS">
                <children>
-                  <HBox>
+                  <HBox alignment="CENTER_LEFT">
                      <children>
                         <Label fx:id="titleLabel" text="Title" textFill="#032044">
                            <font>
@@ -407,16 +407,16 @@
                            </font>
                         </Label>
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button mnemonicParsing="false" onAction="#onCloseWindowButtonClicked" style="-fx-background-color: transparent;" text="X" textFill="#f15a22">
+                        <Button alignment="TOP_RIGHT" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#onCloseWindowButtonClicked" prefWidth="59.0" styleClass="guide-close-btn" text="✕" textAlignment="RIGHT" textFill="#032044" textOverrun="CLIP" HBox.hgrow="NEVER">
                            <font>
-                              <Font name="Comic Sans MS" size="19.0" />
+                              <Font name="System Bold" size="25.0" />
                            </font>
                         </Button>
                      </children>
                   </HBox>
-                  <TextFlow maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="847.0">
+                  <TextFlow lineSpacing="5.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="847.0">
                      <children>
-                        <Text fx:id="infoText" strokeType="OUTSIDE" strokeWidth="0.0" text="Info">
+                        <Text fx:id="infoText" fill="#032044" lineSpacing="5.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Info">
                            <font>
                               <Font name="Franklin Gothic Medium" size="16.0" />
                            </font>
