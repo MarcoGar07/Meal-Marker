@@ -12,34 +12,32 @@
 }
 
 @font-face {
-    font-family: "Libre Franklin";
+    font-family: "Libre Franklin Thin Regular";
     src: url("../../../../fonts/LibreFranklin-Regular.ttf");
 }
 
 @font-face {
-    font-family: "Libre Franklin";
-    font-weight: 500;
+    font-family: "Libre Franklin Thin Medium";
     src: url("../../../../fonts/LibreFranklin-Medium.ttf");
 }
 
 @font-face {
-    font-family: "Libre Franklin";
-    font-weight: 600;
+    font-family: "Libre Franklin Thin SemiBold";
     src: url("../../../../fonts/LibreFranklin-SemiBold.ttf");
 }
 
 @font-face {
-    font-family: "Libre Franklin";
-    font-weight: bold;
+    font-family: "Libre Franklin Thin Bold";
     src: url("../../../../fonts/LibreFranklin-Bold.ttf");
 }
 
+
 .root {
-    -fx-font-family: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+    -fx-font-family: "Libre Franklin Thin Regular", "Segoe UI", system-ui, sans-serif;
 }
 
 .utsa-heading {
-    -fx-font-family: "Arsenal", "Libre Franklin", sans-serif;
+    -fx-font-family: "Arsenal", "Libre Franklin Thin Regular", sans-serif;
     -fx-font-weight: bold;
 }
 
