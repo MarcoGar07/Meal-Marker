@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import model.WindowInfo;
 
 public class UserGuideController {
     private WindowInfo[] windows;
@@ -39,7 +40,7 @@ public class UserGuideController {
     private Button featuresButton;
 
     @FXML
-    private void initialize() {
+    private void initialize(){
         windows = new WindowInfo[5];
 
         String gettingStartedInfo = """

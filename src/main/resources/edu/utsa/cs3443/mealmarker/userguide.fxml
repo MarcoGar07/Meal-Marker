@@ -3,203 +3,435 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<StackPane styleClass="limestone-bg" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.UserGuideController">
-    <children>
-        <BorderPane>
-            <center>
-                <VBox spacing="28.0" BorderPane.alignment="CENTER">
-                    <padding>
-                        <Insets bottom="28.0" left="48.0" right="48.0" top="38.0" />
-                    </padding>
-                    <children>
-                        <!-- Guide Introduction Header -->
-                        <VBox spacing="8.0">
-                            <children>
-                                <Label style="-fx-text-fill: #586578; -fx-font-size: 12px; -fx-font-weight: bold;" text="MEAL MARKER / HELP CENTER" />
-                                <Label style="-fx-text-fill: #F15A22; -fx-font-size: 44px;" styleClass="utsa-heading" text="User Guide" />
-                                <Label style="-fx-text-fill: #586578; -fx-font-size: 16px;" text="A little guidance for better meal planning. Find your way around Meal Marker." wrapText="true" />
-                            </children>
+<StackPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.UserGuideController">
+   <children>
+      <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1080.0" prefWidth="1680.0">
+         <children>
+            <HBox maxHeight="114.0" prefHeight="114.0" spacing="31.0" style="-fx-background-color: #F15A22;">
+               <padding>
+                  <Insets bottom="5.5" left="34.0" right="34.0" top="5.5" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="103.0" fitWidth="67.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
+                     <image>
+                        <Image url="@../../../../images/white-utensils.png" />
+                     </image>
+                  </ImageView>
+                  <Label alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" text="User Guide" textAlignment="CENTER" textFill="WHITE" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font name="Arsenal Bold" size="70.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="103.0" fitWidth="67.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
+                     <image>
+                        <Image url="@../../../../images/white-utensils.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+            <VBox maxHeight="1.7976931348623157E308" prefHeight="944.0" spacing="30.0" style="-fx-background-color: #F8F4F1;" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="40.0" left="100.0" right="100.0" top="44.0" />
+               </padding>
+               <children>
+                  <Label text="MEAL MARKER / HELP CENTER" textFill="#586578">
+                     <font>
+                        <Font name="Libre Franklin Thin SemiBold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="A little guidance for better meal planning. Find your way around Meal Marker." textFill="#586578">
+                     <font>
+                        <Font name="Libre Franklin Thin Regular" size="20.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="15.0" top="-15.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button fx:id="gettingStartedButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" prefHeight="242.0" styleClass="guide-getting-started-card" VBox.vgrow="ALWAYS">
+                     <graphic>
+                        <VBox spacing="10.0" style="-fx-effect: null;">
+                           <padding>
+                              <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+                           </padding>
+                           <children>
+                              <HBox>
+                                 <children>
+                                    <Label text="START HERE" textFill="#032044" textOverrun="CLIP">
+                                       <graphic>
+                                          <Separator style="-fx-background-color: #F15A22;" />
+                                       </graphic>
+                                       <font>
+                                          <Font name="Libre Franklin Thin SemiBold" size="13.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <VBox HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="Getting Started" textFill="#032044" textOverrun="CLIP">
+                                             <font>
+                                                <Font name="Libre Franklin Thin SemiBold" size="32.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets />
+                                             </VBox.margin>
+                                          </Label>
+                                          <Label maxHeight="1.7976931348623157E308" prefHeight="84.0" prefWidth="627.0" text="New to Meal Marker? Start with the essentials, from setting up your profile to making the most of your budget and nutrition prefrences." textFill="#032044" wrapText="true">
+                                             <font>
+                                                <Font size="19.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <Label contentDisplay="RIGHT" prefHeight="61.0" prefWidth="196.0" style="-fx-background-color: #032044; -fx-background-radius: 8;" text="Read guide" textFill="WHITE">
+                                       <font>
+                                          <Font name="Libre Franklin Thin SemiBold" size="18.0" />
+                                       </font>
+                                       <padding>
+                                          <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                       <graphic>
+                                          <Label alignment="CENTER_RIGHT" text="→" textAlignment="RIGHT" textFill="WHITE" textOverrun="CLIP">
+                                             <padding>
+                                                <Insets left="20.0" />
+                                             </padding>
+                                             <font>
+                                                <Font size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </graphic>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                           </children>
                         </VBox>
-
-                        <!-- Featured Getting Started Card -->
-                        <HBox alignment="CENTER_LEFT" spacing="28.0" styleClass="guide-hero-card">
-                            <padding>
-                                <Insets bottom="26.0" left="30.0" right="30.0" top="26.0" />
-                            </padding>
-                            <children>
-                                <VBox minWidth="0.0" spacing="10.0" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                            <children>
-                                                <Region maxHeight="4.0" minHeight="4.0" prefHeight="4.0" prefWidth="32.0" style="-fx-background-color: #F15A22; -fx-background-radius: 2px;" />
-                                                <Label style="-fx-text-fill: #032044; -fx-font-size: 12px; -fx-font-weight: bold;" text="START HERE" />
-                                            </children>
-                                        </HBox>
-                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 26px; -fx-font-weight: bold;" text="Getting Started" />
-                                        <Label maxWidth="640.0" minHeight="-Infinity" style="-fx-text-fill: #586578; -fx-font-size: 15px;" text="New to Meal Marker? Start with the essentials, from setting up your profile to making the most of your budget and nutrition preferences." wrapText="true" />
-                                    </children>
-                                </VBox>
-                                <Button fx:id="gettingStartedButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" styleClass="guide-read-btn" text="Read guide   →" />
-                            </children>
-                        </HBox>
-
-                        <!-- Explore the Guide Section -->
-                        <VBox spacing="14.0" VBox.vgrow="ALWAYS">
-                            <children>
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 20px; -fx-font-weight: bold;" text="Explore the guide" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-font-weight: bold;" text="4 topics" />
-                                    </children>
-                                </HBox>
-
-                                <GridPane hgap="18.0" vgap="18.0" VBox.vgrow="ALWAYS">
-                                    <columnConstraints>
-                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
-                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
-                                    </columnConstraints>
-                                    <rowConstraints>
-                                        <RowConstraints minHeight="104.0" vgrow="SOMETIMES" />
-                                        <RowConstraints minHeight="104.0" vgrow="SOMETIMES" />
-                                    </rowConstraints>
-                                    <children>
-                                        <!-- 01 Editing Preferences -->
-                                        <Button fx:id="editingPreferencesButton" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" styleClass="guide-topic-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                                            <graphic>
-                                                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="18.0">
-                                                    <children>
-                                                        <VBox alignment="TOP_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
-                                                            <children>
-                                                                <HBox alignment="BASELINE_LEFT" spacing="14.0">
-                                                                    <children>
-                                                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-font-weight: bold;" text="01" />
-                                                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 18px; -fx-font-weight: bold;" text="Editing Preferences" />
-                                                                    </children>
-                                                                </HBox>
-                                                                <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-padding: 0 0 0 28;" text="Make Meal Marker work for your dietary needs." wrapText="true" />
-                                                            </children>
-                                                        </VBox>
-                                                        <Label minWidth="-Infinity" style="-fx-text-fill: #F15A22; -fx-font-size: 20px;" text="→" />
-                                                    </children>
-                                                </HBox>
-                                            </graphic>
-                                        </Button>
-
-                                        <!-- 02 Understanding Budget -->
-                                        <Button fx:id="understandingBudgetButton" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" styleClass="guide-topic-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                                            <graphic>
-                                                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="18.0">
-                                                    <children>
-                                                        <VBox alignment="TOP_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
-                                                            <children>
-                                                                <HBox alignment="BASELINE_LEFT" spacing="14.0">
-                                                                    <children>
-                                                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-font-weight: bold;" text="02" />
-                                                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 18px; -fx-font-weight: bold;" text="Understanding Budget" />
-                                                                    </children>
-                                                                </HBox>
-                                                                <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-padding: 0 0 0 28;" text="Plan meals with your spending goals in mind." wrapText="true" />
-                                                            </children>
-                                                        </VBox>
-                                                        <Label minWidth="-Infinity" style="-fx-text-fill: #F15A22; -fx-font-size: 20px;" text="→" />
-                                                    </children>
-                                                </HBox>
-                                            </graphic>
-                                        </Button>
-
-                                        <!-- 03 Locating Nutrition Info -->
-                                        <Button fx:id="locatingNutritionInfoButton" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" styleClass="guide-topic-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                                            <graphic>
-                                                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="18.0">
-                                                    <children>
-                                                        <VBox alignment="TOP_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
-                                                            <children>
-                                                                <HBox alignment="BASELINE_LEFT" spacing="14.0">
-                                                                    <children>
-                                                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-font-weight: bold;" text="03" />
-                                                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 18px; -fx-font-weight: bold;" text="Locating Nutrition Info" />
-                                                                    </children>
-                                                                </HBox>
-                                                                <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-padding: 0 0 0 28;" text="Know where to find the nutrition details you need." wrapText="true" />
-                                                            </children>
-                                                        </VBox>
-                                                        <Label minWidth="-Infinity" style="-fx-text-fill: #F15A22; -fx-font-size: 20px;" text="→" />
-                                                    </children>
-                                                </HBox>
-                                            </graphic>
-                                        </Button>
-
-                                        <!-- 04 Features -->
-                                        <Button fx:id="featuresButton" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" styleClass="guide-topic-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                            <graphic>
-                                                <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="18.0">
-                                                    <children>
-                                                        <VBox alignment="TOP_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
-                                                            <children>
-                                                                <HBox alignment="BASELINE_LEFT" spacing="14.0">
-                                                                    <children>
-                                                                        <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-font-weight: bold;" text="04" />
-                                                                        <Label style="-fx-text-fill: #032044; -fx-font-size: 18px; -fx-font-weight: bold;" text="Features" />
-                                                                    </children>
-                                                                </HBox>
-                                                                <Label style="-fx-text-fill: #586578; -fx-font-size: 13px; -fx-padding: 0 0 0 28;" text="Get familiar with the tools in Meal Marker." wrapText="true" />
-                                                            </children>
-                                                        </VBox>
-                                                        <Label minWidth="-Infinity" style="-fx-text-fill: #F15A22; -fx-font-size: 20px;" text="→" />
-                                                    </children>
-                                                </HBox>
-                                            </graphic>
-                                        </Button>
-                                    </children>
-                                </GridPane>
-                            </children>
+                     </graphic>
+                  </Button>
+                  <Label text="Explore the guide" textFill="#032044">
+                     <font>
+                        <Font name="Libre Franklin Thin SemiBold" size="25.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin></Label>
+                  <HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="134.0" spacing="24.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox maxWidth="1.7976931348623157E308" prefHeight="134.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="editingPreferencesButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                                 <graphic>
+                                    <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="25.0">
+                                       <children>
+                                          <VBox alignment="CENTER" HBox.hgrow="NEVER">
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                             <children>
+                                                <Label text="01" textFill="#586578" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Medium" size="14.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="35.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Editing Preferences" textFill="#032044">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin SemiBold" size="23.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Make Meal Marker work for your dietary needs." textFill="#586578">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Regular" size="17.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER">
+                                             <children>
+                                                <Label style="-fx-font-size: 25;" text="→" textFill="#f15a22" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font size="24.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="6.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </graphic>
+                                 <padding>
+                                    <Insets bottom="10.0" left="20.0" right="25.0" top="10.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Libre Franklin Thin Regular" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
                         </VBox>
-
-                        <Region VBox.vgrow="ALWAYS" />
-
-                        <!-- Guide Footer -->
-                        <HBox alignment="CENTER_LEFT">
-                            <children>
-                                <Label style="-fx-text-fill: #586578; -fx-font-size: 11px; -fx-font-weight: bold;" text="MEAL MARKER" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label style="-fx-text-fill: #586578; -fx-font-size: 12px;" text="Your guide to thoughtful meal planning." />
-                            </children>
-                        </HBox>
-                    </children>
-                </VBox>
-            </center>
-        </BorderPane>
-
-        <!-- Pop-up Modal Overlay -->
-        <StackPane fx:id="windowOverlay" style="-fx-background-color: rgba(3, 32, 68, 0.35);" visible="false">
-            <children>
-                <VBox fx:id="windowVBox" alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="640.0" prefWidth="640.0" spacing="20.0" styleClass="guide-popup-card">
-                    <padding>
-                        <Insets bottom="30.0" left="32.0" right="32.0" top="28.0" />
-                    </padding>
-                    <children>
-                        <Label fx:id="titleLabel" style="-fx-text-fill: #032044; -fx-font-size: 26px; -fx-font-weight: bold;" text="Title" wrapText="true" />
-                        <TextFlow maxWidth="576.0">
-                            <children>
-                                <Text fx:id="infoText" fill="#032044" style="-fx-font-size: 15px;" text="Info" />
-                            </children>
-                        </TextFlow>
-                        <Button mnemonicParsing="false" onAction="#onCloseWindowButtonClicked" styleClass="guide-close-btn" text="Close" />
-                    </children>
-                </VBox>
-            </children>
-        </StackPane>
-    </children>
+                        <VBox maxHeight="134.0" prefHeight="134.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="understandingBudgetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                                 <graphic>
+                                    <HBox alignment="CENTER_LEFT" spacing="25.0">
+                                       <children>
+                                          <VBox alignment="CENTER" HBox.hgrow="NEVER">
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                             <children>
+                                                <Label text="02" textFill="#586578" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Medium" size="14.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="35.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Understanding Budget" textFill="#032044">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin SemiBold" size="23.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Plan meals with your spending goals in mind." textFill="#586578">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Regular" size="17.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER">
+                                             <children>
+                                                <Label style="-fx-font-size: 25;" text="→" textFill="#f15a22" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font size="24.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="6.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </graphic>
+                                 <padding>
+                                    <Insets bottom="10.0" left="20.0" right="25.0" top="10.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Libre Franklin Thin Regular" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="134.0" spacing="24.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox prefHeight="134.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="locatingNutritionInfoButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                                 <graphic>
+                                    <HBox alignment="CENTER_LEFT" spacing="25.0">
+                                       <children>
+                                          <VBox alignment="CENTER" HBox.hgrow="NEVER">
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                             <children>
+                                                <Label text="03" textFill="#586578" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Medium" size="14.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="35.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Locating Nutrition Info" textFill="#032044">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin SemiBold" size="23.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Know where to find the nutrition details you need." textFill="#586578">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Regular" size="17.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER">
+                                             <children>
+                                                <Label style="-fx-font-size: 25;" text="→" textFill="#f15a22" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font size="24.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="6.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </graphic>
+                                 <padding>
+                                    <Insets bottom="10.0" left="20.0" right="25.0" top="10.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Libre Franklin Thin Regular" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="134.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="featuresButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                                 <graphic>
+                                    <HBox alignment="CENTER_LEFT" spacing="25.0">
+                                       <children>
+                                          <VBox alignment="CENTER" HBox.hgrow="NEVER">
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                             <children>
+                                                <Label text="04" textFill="#586578" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Medium" size="14.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="35.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Features" textFill="#032044">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin SemiBold" size="23.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Get familiar with the tools in Meal Marker." textFill="#586578">
+                                                   <font>
+                                                      <Font name="Libre Franklin Thin Regular" size="17.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER">
+                                             <children>
+                                                <Label style="-fx-font-size: 25;" text="→" textFill="#f15a22" textOverrun="CLIP">
+                                                   <font>
+                                                      <Font size="24.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets bottom="6.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </graphic>
+                                 <padding>
+                                    <Insets bottom="10.0" left="20.0" right="25.0" top="10.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Libre Franklin Thin Regular" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Region VBox.vgrow="ALWAYS" />
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="MEAL MARKER" textFill="#586578">
+                           <font>
+                              <Font name="Libre Franklin Thin SemiBold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Your guide to thoughtful meal planning." textFill="#586578">
+                           <font>
+                              <Font name="Libre Franklin Thin Regular" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Region minHeight="22.0" prefHeight="22.0" styleClass="utsa-orange-banner" />
+         </children>
+      </VBox>
+      <VBox fx:id="windowVBox" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="949.0" styleClass="guide-popup-card" visible="false">
+         <children>
+            <VBox spacing="15.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label fx:id="titleLabel" text="Title" textFill="#032044">
+                           <font>
+                              <Font name="Franklin Gothic Demi Italic" size="32.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button alignment="TOP_RIGHT" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#onCloseWindowButtonClicked" prefWidth="59.0" styleClass="guide-close-btn" text="✕" textAlignment="RIGHT" textFill="#032044" textOverrun="CLIP" HBox.hgrow="NEVER">
+                           <font>
+                              <Font name="System Bold" size="25.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <TextFlow lineSpacing="5.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="847.0">
+                     <children>
+                        <Text fx:id="infoText" fill="#032044" lineSpacing="5.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Info">
+                           <font>
+                              <Font name="Franklin Gothic Medium" size="16.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </TextFlow>
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="50.0" left="50.0" right="50.0" top="25.0" />
+         </padding>
+         <StackPane.margin>
+            <Insets />
+         </StackPane.margin>
+      </VBox>
+   </children>
 </StackPane>
