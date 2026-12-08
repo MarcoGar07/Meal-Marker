@@ -97,7 +97,9 @@ public class ProfileController {
         usernameTextField.setText(user.getUsername());
         studentIDTextField.setText(user.getStudentID());
         studentEmailTextField.setText(user.getStudentEmail());
-        studentPassword.setText(user.getPassword());
+        if (studentPassword != null) {
+            studentPassword.clear();
+        }
         loadAllUsers();
         selectedPrefernces = user.getPreferences() != null ? new ArrayList<>(user.getPreferences()) : new ArrayList<>();
         currentUsername = user.getUsername();
@@ -131,12 +133,20 @@ public class ProfileController {
 
         String newEmail = studentEmailTextField.getText();
         String newID = studentIDTextField.getText();
-        String newPassword = studentPassword.getText();
+        String newPasswordInput = studentPassword.getText();
         String newUsername = usernameTextField.getText();
 
         if (!isUsernameTaken(newUsername, currentUsername)) {
-            updateUser(currentUsername, newUsername, newPassword, newID, newEmail);
+            String existingPassword = (this.user != null) ? this.user.getPassword() : "";
+            String finalPassword = (newPasswordInput != null && !newPasswordInput.isEmpty())
+                    ? User.hashFunction(newPasswordInput)
+                    : existingPassword;
+
+            updateUser(currentUsername, newUsername, finalPassword, newID, newEmail);
             currentUsername = newUsername;
+            if (studentPassword != null) {
+                studentPassword.clear();
+            }
 
             if (sideBarController != null) {
                 sideBarController.refreshUserDisplay(this.user);
@@ -200,13 +210,11 @@ public class ProfileController {
     }
 
     public void saveAllUsers() {
-        try {
-            BufferedWriter bw = new BufferedWriter(new FileWriter("data/users.csv"));
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("data/users.csv"))) {
             bw.write("username,studentID,studentEmail,password,budget,preferences\n");
             for (User u : allUsers) {
                 bw.write(convertUserToLine(u) + "\n");
             }
-            bw.close();
         } catch (Exception e) {
             System.out.println("Error saving users: " + e.getMessage());
         }
@@ -305,8 +313,8 @@ public class ProfileController {
 
     private void clearAllCheckBoxes() {
         CheckBox[] boxes = {
-            glutenFreeCheck, vegetarianCheck, veganCheck, pescatarianCheck, highProteinCheck,
-            eggsCheck, peanutsCheck, soyCheck, wheatCheck, fishCheck, shellfishCheck
+                glutenFreeCheck, vegetarianCheck, veganCheck, pescatarianCheck, highProteinCheck,
+                eggsCheck, peanutsCheck, soyCheck, wheatCheck, fishCheck, shellfishCheck
         };
         for (CheckBox box : boxes) {
             if (box != null) {

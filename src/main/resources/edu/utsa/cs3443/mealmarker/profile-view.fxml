@@ -42,7 +42,7 @@
                         <VBox alignment="CENTER" spacing="6.0" styleClass="profile-field-box">
                             <children>
                                 <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 18px;" text="Username" />
-                                <TextField fx:id="usernameTextField" promptText="Create/Edit Username" styleClass="profile-rounded-input" />
+                                <TextField fx:id="usernameTextField" promptText="Edit Username" styleClass="profile-rounded-input" />
                                 <Label fx:id="usernameIsTaken" style="-fx-text-fill: #FF8A80; -fx-font-size: 11px;" />
                             </children>
                         </VBox>
@@ -66,7 +66,7 @@
                         <VBox alignment="CENTER" spacing="6.0" styleClass="profile-field-box">
                             <children>
                                 <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 18px;" text="Password" />
-                                <PasswordField fx:id="studentPassword" promptText="Create/Edit password" styleClass="profile-rounded-input" />
+                                <PasswordField fx:id="studentPassword" promptText="Enter new password (leave blank to keep current)" styleClass="profile-rounded-input" />
                             </children>
                         </VBox>
                     </children>

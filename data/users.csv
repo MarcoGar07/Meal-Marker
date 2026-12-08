@@ -1,3 +1,3 @@
 username,studentID,studentEmail,password,budget,preferences
-Test1,abc123,test@my.utsa.edu,1234,0.0,Vegetarian,Gluten-free,Vegan,Pescatarian
-Test2,abc456,test2@my.utsa.edu,1234,0.0,Gluten-free,Vegetarian,Vegan
+Test1,abc123,test@my.utsa.edu,ucK6Z/Mb3t3+rVjBJoQfqA==:RcDH3Pq4Q2yqtzfrNyUsaKd+mylytigHhtOXccLj0MI=,0.0,Vegetarian,Gluten-free,Vegan,Pescatarian
+Test2,abc456,test2@my.utsa.edu,ucK6Z/Mb3t3+rVjBJoQfqA==:RcDH3Pq4Q2yqtzfrNyUsaKd+mylytigHhtOXccLj0MI=,0.0,Gluten-free,Vegetarian,Vegan
