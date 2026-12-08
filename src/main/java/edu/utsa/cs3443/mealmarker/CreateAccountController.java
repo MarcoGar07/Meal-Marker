@@ -3,7 +3,7 @@ package edu.utsa.cs3443.mealmarker;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
+import javafx.scene.Parent;
 import javafx.stage.Stage;
 import model.User;
 
@@ -42,14 +42,15 @@ public class CreateAccountController {
     @FXML
     private PasswordField confirmPasswordTextField;
 
-
-    @FXML public void initialize() {
+    @FXML
+    public void initialize() {
         allUsers = new ArrayList<>();
         loadAllUsers();
         usernameTextField.textProperty().addListener((obs, oldVal, newVal) -> findUsername(newVal));
         studentIDTextField.textProperty().addListener((obs, oldVal, newVal) -> findStudentID(newVal));
         emailTextField.textProperty().addListener((obs, oldVal, newVal) -> findEmail(newVal));
     }
+
     @FXML
     private void createAccount() {
         String username = usernameTextField.getText().trim();
@@ -60,25 +61,21 @@ public class CreateAccountController {
 
         // Check for empty fields
         if (username.isEmpty() || studentID.isEmpty()
-        || email.isEmpty() || password.isEmpty()
-        || confirmPassword.isEmpty()) {
-
-            showAlert("Missing information",
-                    "Please complete all fields.");
+                || email.isEmpty() || password.isEmpty()
+                || confirmPassword.isEmpty()) {
+            showAlert("Missing information", "Please complete all fields.");
             return;
         }
 
         // Check email format
         if (!email.contains("@") || !email.contains(".")) {
-            showAlert("Invalid Email",
-                    "Please enter a valid email address.");
+            showAlert("Invalid Email", "Please enter a valid email address.");
             return;
         }
 
         // Check password confirmation
         if (!password.equals(confirmPassword)) {
-            showAlert("Password Mismatch",
-                    "Your passwords do not match.");
+            showAlert("Password Mismatch", "Your passwords do not match.");
             return;
         }
 
@@ -90,19 +87,20 @@ public class CreateAccountController {
             return;
         }
 
-        showAlert("Account Created",
-                "Welcome to Meal Marker, " + username + "!");
-        User user = new User(username, studentID, email, password, 0.0, new ArrayList<String>());
+        String hashedPassword = User.hashFunction(password);
+        User user = new User(username, studentID, email, hashedPassword, 0.0, new ArrayList<String>());
         allUsers.add(user);
         saveAllUsers();
 
+        showAlert("Account Created", "Welcome to Meal Marker, " + username + "!");
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/mealmarker/login-view.fxml"));
-            javafx.scene.Parent root = loader.load();
+            Parent root = loader.load();
 
             Stage stage = (Stage) createAccountButton.getScene().getWindow();
             stage.getScene().setRoot(root);
-        }catch(IOException e){
+        } catch (IOException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -120,8 +118,7 @@ public class CreateAccountController {
             stage.getScene().setRoot(loader.load());
         } catch (IOException e) {
             e.printStackTrace();
-            showAlert("Navigation Error",
-                    "Could not return to the Login Screen.");
+            showAlert("Navigation Error", "Could not return to the Login Screen.");
         }
     }
 
@@ -190,8 +187,11 @@ public class CreateAccountController {
 
     public String convertUserToLine(User user) {
         StringBuilder sb = new StringBuilder();
-        sb.append(user.getUsername()).append(",") .append(user.getStudentID()).append(",").append(user.getStudentEmail()).append(",")
-                .append(user.getPassword()).append(",").append(user.getBudget());
+        sb.append(user.getUsername()).append(",")
+                .append(user.getStudentID()).append(",")
+                .append(user.getStudentEmail()).append(",")
+                .append(user.getPassword()).append(",")
+                .append(user.getBudget());
         if (user.getPreferences() != null) {
             for (String pref : user.getPreferences()) {
                 sb.append(",").append(pref);
@@ -211,6 +211,7 @@ public class CreateAccountController {
         usernameLabel.setText("");
         return false;
     }
+
     public boolean findStudentID(String studentID) {
         studentID = studentID.trim();
         for (User user : allUsers) {
@@ -222,6 +223,7 @@ public class CreateAccountController {
         studentIDLabel.setText("");
         return false;
     }
+
     public boolean findEmail(String email) {
         email = email.trim();
         for (User user : allUsers) {
@@ -233,6 +235,4 @@ public class CreateAccountController {
         emailLabel.setText("");
         return false;
     }
-
-
 }
