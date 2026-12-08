@@ -7,18 +7,39 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.WindowInfo;
 
+/**
+ * The UserGuideController handles the functionality of the buttons of the User Guide screen.
+ * It manages displaying and closing pop-up windows for various topics.
+ * @author Mathew Kuttner
+ * @author Contributor Nathan Gibussa
+ */
 public class UserGuideController {
+    /**
+     * Array of {@link WindowInfo} objects holding the titles and information text for each topic.
+     */
     private WindowInfo[] windows;
 
+    /**
+     * The container VBox that holds the pop-up information window.
+     */
     @FXML
     private VBox windowVBox;
 
+    /**
+     * The Label displaying the currently open user guide topic.
+     */
     @FXML
     private Label titleLabel;
 
+    /**
+     * The Text node displaying the detailed information for the respective topic.
+     */
     @FXML
     private Text infoText;
 
+    /**
+     * Initializes the controller by populating the {@code windows} array with pre-defined titles and information.
+     */
     @FXML
     private void initialize(){
         windows = new WindowInfo[5];
@@ -64,37 +85,70 @@ public class UserGuideController {
         windows[4] = new WindowInfo("Features", featuresInfo);
     }
 
+    /**
+     * Handles the action event triggered when the "Getting Started" button is clicked.
+     * Displays the Getting Started information window.
+     * @param event the {@link ActionEvent} triggered by clicking the button.
+     */
     @FXML
     public void onGettingStartedButtonClicked(ActionEvent event) {
         displayWindow(windows[0]);
     }
 
+    /**
+     * Handles the action event triggered when the "Editing Preferences" button is clicked.
+     * Displays the Editing Preferences information window.
+     * @param event the {@link ActionEvent} triggered by clicking the button
+     */
     @FXML
     public void onEditingPreferencesButtonClicked(ActionEvent event) {
         displayWindow(windows[1]);
     }
 
+    /**
+     * Handles the action event triggered when the "Understanding Budget" button is clicked.
+     * Displays the Understanding Budget information window.
+     * @param event the {@link ActionEvent} triggered by clicking the button
+     */
     @FXML
     public void onUnderstandingBudgetButtonClicked(ActionEvent event) {
         displayWindow(windows[2]);
     }
 
+    /**
+     * Handles the action event triggered when the "Locating Nutrition Info" button is clicked.
+     * Displays the Locating Nutrition Info information window.
+     * @param event the {@link ActionEvent} triggered by clicking the button
+     */
     @FXML
     public void onLocatingNutritionInfoButtonClicked(ActionEvent event) {
         displayWindow(windows[3]);
     }
 
+    /**
+     * Handles the action event triggered when the "Features" button is clicked.
+     * Displays the Features information window.
+     * @param event the {@link ActionEvent} triggered by clicking the button
+     */
     @FXML
     public void onFeaturesButtonClicked(ActionEvent event) {
         displayWindow(windows[4]);
     }
 
+    /**
+     * Handles the action event triggered when the close button inside the pop-up window is clicked.
+     * Hides the information window and clears its text fields.
+     * @param event the {@link ActionEvent} triggered by clicking the close button
+     */
     @FXML
     public void onCloseWindowButtonClicked(ActionEvent event) {
         closeWindow();
     }
 
-    @FXML
+    /**
+     * Prepares the pop-up window with the specified title and information text, and sets the container {@code windowVBox} to be visible.
+     * @param windowInfo the {@link WindowInfo} object containing the title and body text to display
+     */
     public void displayWindow(WindowInfo windowInfo) {
         titleLabel.setText(windowInfo.getTitle());
         infoText.setText(windowInfo.getInfo());
@@ -103,12 +157,14 @@ public class UserGuideController {
         }
     }
 
-    @FXML
+    /**
+     * Hides the pop-up window container {@code windowVBox} and resets the title and body text to default strings.
+     */
     public void closeWindow() {
         if (windowVBox != null) {
             windowVBox.setVisible(false);
         }
-        titleLabel.setText("");
-        infoText.setText("");
+        titleLabel.setText("Title");
+        infoText.setText("Info");
     }
 }
