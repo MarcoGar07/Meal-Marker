@@ -274,7 +274,7 @@ public class Meal {
     }
 
     public void setRestaurantId(String restaurantId) {
-        this.restaurantId = this.restaurantId;
+        this.restaurantId = restaurantId;
     }
 
     public String getRestaurantName() {
