@@ -58,7 +58,7 @@
                         <Insets bottom="15.0" top="-15.0" />
                      </VBox.margin>
                   </Label>
-                  <Button fx:id="gettingStartedButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" prefHeight="242.0" styleClass="guide-getting-started-card" VBox.vgrow="ALWAYS">
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGettingStartedButtonClicked" prefHeight="242.0" styleClass="guide-getting-started-card" VBox.vgrow="ALWAYS">
                      <graphic>
                         <VBox spacing="10.0" style="-fx-effect: null;">
                            <padding>
@@ -134,7 +134,7 @@
                      <children>
                         <VBox maxWidth="1.7976931348623157E308" prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="editingPreferencesButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditingPreferencesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="25.0">
                                        <children>
@@ -193,7 +193,7 @@
                         </VBox>
                         <VBox maxHeight="134.0" prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="understandingBudgetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onUnderstandingBudgetButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" spacing="25.0">
                                        <children>
@@ -256,7 +256,7 @@
                      <children>
                         <VBox prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="locatingNutritionInfoButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocatingNutritionInfoButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" spacing="25.0">
                                        <children>
@@ -315,7 +315,7 @@
                         </VBox>
                         <VBox prefHeight="134.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="featuresButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
+                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onFeaturesButtonClicked" prefHeight="134.0" prefWidth="728.0" styleClass="guide-topic-card" VBox.vgrow="ALWAYS">
                                  <graphic>
                                     <HBox alignment="CENTER_LEFT" spacing="25.0">
                                        <children>

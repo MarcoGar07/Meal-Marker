@@ -2,7 +2,6 @@ package edu.utsa.cs3443.mealmarker;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -13,9 +12,6 @@ public class UserGuideController {
     private WindowInfo[] windows;
 
     @FXML
-    private StackPane windowOverlay;
-
-    @FXML
     private VBox windowVBox;
 
     @FXML
@@ -23,21 +19,6 @@ public class UserGuideController {
 
     @FXML
     private Text infoText;
-
-    @FXML
-    private Button gettingStartedButton;
-
-    @FXML
-    private Button editingPreferencesButton;
-
-    @FXML
-    private Button understandingBudgetButton;
-
-    @FXML
-    private Button locatingNutritionInfoButton;
-
-    @FXML
-    private Button featuresButton;
 
     @FXML
     private void initialize(){
@@ -118,9 +99,6 @@ public class UserGuideController {
     public void displayWindow(WindowInfo windowInfo) {
         titleLabel.setText(windowInfo.getTitle());
         infoText.setText(windowInfo.getInfo());
-        if (windowOverlay != null) {
-            windowOverlay.setVisible(true);
-        }
         if (windowVBox != null) {
             windowVBox.setVisible(true);
         }
@@ -128,9 +106,6 @@ public class UserGuideController {
 
     @FXML
     public void closeWindow() {
-        if (windowOverlay != null) {
-            windowOverlay.setVisible(false);
-        }
         if (windowVBox != null) {
             windowVBox.setVisible(false);
         }
