@@ -120,6 +120,12 @@ public class Budget {
         return weeklyLimit - spentAmount;
     }
 
+    /**
+     * Returns a formatted string representation of this budget, including weekly limit,
+     * spent amount, and remaining balance.
+     *
+     * @return a formatted summary of the budget state
+     */
     @Override
     public String toString() {
         return String.format("Budget [Weekly Limit: $%.2f, Spent: $%.2f, Remaining: $%.2f]",

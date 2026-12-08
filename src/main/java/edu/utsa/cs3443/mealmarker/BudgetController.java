@@ -69,6 +69,11 @@ public class BudgetController {
     private final Map<Meal, String> mealSlots = new IdentityHashMap<>();
     private HomeController homeController;
 
+    /**
+     * Associates the Home controller so plan removals sync with Today's Meals.
+     *
+     * @param homeController the active {@link HomeController} instance
+     */
     public void setHomeController(HomeController homeController) {
         this.homeController = homeController;
     }
@@ -227,6 +232,12 @@ public class BudgetController {
         initialize();
     }
 
+    /**
+     * Configures the cell factory for the available campus meals {@link ListView},
+     * rendering each meal's restaurant, name, price, calories, and protein.
+     *
+     * @param listView the selectable meals list view to configure
+     */
     private void setupSelectableMealCellFactory(ListView<Meal> listView) {
         if (listView == null)
             return;
@@ -290,6 +301,12 @@ public class BudgetController {
         });
     }
 
+    /**
+     * Configures the cell factory for the selected weekly plan {@link ListView},
+     * displaying an optional meal-slot badge alongside the meal name and price.
+     *
+     * @param listView the selected meals list view to configure
+     */
     private void setupSelectedMealCellFactory(ListView<Meal> listView) {
         if (listView == null)
             return;
@@ -347,6 +364,13 @@ public class BudgetController {
         });
     }
 
+    /**
+     * Resolves the effective price of a meal, falling back to its historical price
+     * or {@code 0.0} when no price is present.
+     *
+     * @param meal the meal whose price is queried
+     * @return the resolved meal price in USD
+     */
     private double getMealPrice(Meal meal) {
         if (meal.getPrice() != null) {
             return meal.getPrice();
@@ -357,6 +381,20 @@ public class BudgetController {
         return 0.0;
     }
 
+    /**
+     * Constructs a fallback sample {@link Meal} when the CSV dataset is unavailable.
+     *
+     * @param id         unique meal identifier
+     * @param name       meal display name
+     * @param restaurant campus restaurant name
+     * @param price      price in USD
+     * @param calories   calorie count in kcal
+     * @param protein    protein in grams
+     * @param carbs      carbohydrates in grams
+     * @param fat        fat in grams
+     * @param sugar      sugar in grams
+     * @return a populated {@link Meal} instance
+     */
     private Meal createSampleMeal(String id, String name, String restaurant, double price, int calories, double protein,
             double carbs, double fat, double sugar) {
         Meal meal = new Meal();
@@ -372,8 +410,14 @@ public class BudgetController {
         return meal;
     }
 
+    /**
+     * Handles the "Add to Weekly Plan (+)" button click by adding the currently
+     * highlighted meal from the available meals list to the user's weekly plan.
+     *
+     * @param event the JavaFX action event triggered by the button
+     */
     @FXML
-    public void onFoodListSelection(ActionEvent event) {
+    private void onFoodListSelection(ActionEvent event) {
         if (selectableMealsListView != null) {
             Meal selected = selectableMealsListView.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -382,8 +426,14 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Handles the "Remove Selected (-)" button click by removing the highlighted
+     * meal (or the first meal if none is selected) from the user's weekly plan.
+     *
+     * @param event the JavaFX action event triggered by the button
+     */
     @FXML
-    public void onFoodListDeselection(ActionEvent event) {
+    private void onFoodListDeselection(ActionEvent event) {
         if (selectedMealsListView != null) {
             int idx = selectedMealsListView.getSelectionModel().getSelectedIndex();
             if (idx < 0 && !selectedMeals.isEmpty()) {
@@ -440,6 +490,14 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Assigns a Home meal-time slot (e.g., BREAKFAST, LUNCH, DINNER, SNACK) to a
+     * meal in the weekly plan if it is not already assigned to a slot.
+     *
+     * @param meal the selected meal entry
+     * @param slot the meal-time slot label to assign
+     * @return {@code true} if the slot was assigned; {@code false} otherwise
+     */
     public boolean assignMealSlot(Meal meal, String slot) {
         if (meal == null || slot == null || slot.isBlank() || mealSlots.containsKey(meal)) {
             return false;
@@ -451,6 +509,13 @@ public class BudgetController {
         return true;
     }
 
+    /**
+     * Clears the assigned Home meal-time slot from a planned meal when it matches
+     * the specified slot (or unconditionally if {@code slot} is {@code null}).
+     *
+     * @param meal the planned meal entry to unassign
+     * @param slot the expected slot label, or {@code null} to clear any slot
+     */
     public void unassignMealSlot(Meal meal, String slot) {
         if (meal == null) {
             return;
@@ -464,10 +529,22 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Checks whether a planned meal currently has an assigned Home meal-time slot.
+     *
+     * @param meal the planned meal entry to check
+     * @return {@code true} if the meal is assigned to a slot; {@code false} otherwise
+     */
     public boolean isMealAssigned(Meal meal) {
         return meal != null && mealSlots.containsKey(meal);
     }
 
+    /**
+     * Returns all selected meals in the weekly plan that have not yet been assigned
+     * to a Home meal-time slot.
+     *
+     * @return list of unassigned {@link Meal} entries
+     */
     public List<Meal> getUnassignedSelectedMeals() {
         List<Meal> unassigned = new ArrayList<>();
         for (Meal m : selectedMeals) {
@@ -478,6 +555,13 @@ public class BudgetController {
         return unassigned;
     }
 
+    /**
+     * Returns the assigned meal-time slot label for a planned meal, or an empty
+     * string if unassigned.
+     *
+     * @param meal the planned meal entry
+     * @return the uppercase slot label, or {@code ""} if none is assigned
+     */
     public String getMealSlot(Meal meal) {
         if (meal == null) {
             return "";
@@ -485,10 +569,23 @@ public class BudgetController {
         return mealSlots.getOrDefault(meal, "");
     }
 
+    /**
+     * Public accessor for resolving a meal's effective price in USD.
+     *
+     * @param meal the meal whose price is queried
+     * @return the resolved meal price in USD
+     */
     public double resolveMealPrice(Meal meal) {
         return getMealPrice(meal);
     }
 
+    /**
+     * Creates a shallow copy of a catalog {@link Meal} so individual plan entries
+     * maintain distinct identity for slot tracking.
+     *
+     * @param src the source catalog meal
+     * @return a copied {@link Meal} instance with matching attributes
+     */
     private Meal copyMealForPlan(Meal src) {
         Meal copy = new Meal();
         copy.setMealId(src.getMealId());
@@ -509,6 +606,13 @@ public class BudgetController {
         return copy;
     }
 
+    /**
+     * Filters all loaded campus meals according to the user's dietary preferences
+     * and allergen restrictions.
+     *
+     * @param preferences list of dietary preferences and allergens from {@link User}
+     * @return filtered list of meals permitted for selection
+     */
     public ArrayList<Meal> filterSelectableMeals(ArrayList<String> preferences) {
         if (preferences == null || preferences.isEmpty()) {
             return new ArrayList<>(this.allMeals);
@@ -608,6 +712,10 @@ public class BudgetController {
         return filtered;
     }
 
+    /**
+     * Totals calories, protein, carbohydrates, fat, and sugar across all selected
+     * meals and updates the nutrition labels and progress bars against weekly limits.
+     */
     public void calculateDailyNutrition() {
         totalCalories = 0;
         totalProtein = 0.0;
@@ -649,6 +757,16 @@ public class BudgetController {
                 totalSugar / WEEKLY_SUGAR_LIMIT, totalSugar > WEEKLY_SUGAR_LIMIT);
     }
 
+    /**
+     * Updates a single nutrition metric's text label and progress bar, applying
+     * over-limit styling when the weekly ceiling is exceeded.
+     *
+     * @param label     the label displaying the metric total and limit
+     * @param bar       the progress bar representing weekly limit usage
+     * @param text      formatted metric text to display
+     * @param ratio     current-to-limit ratio used to clamp bar progress between 0 and 1
+     * @param overLimit {@code true} if the weekly limit has been exceeded
+     */
     private void updateNutrientMetric(Label label, ProgressBar bar, String text, double ratio, boolean overLimit) {
         if (label != null) {
             label.setText(text);
@@ -668,6 +786,10 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Refreshes the weekly budget labels, progress bar, and status indicator,
+     * switching to red warning styling when spending exceeds the weekly limit.
+     */
     public void updateBudgetDisplay() {
         if (budget == null) {
             return;
@@ -717,6 +839,9 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Synchronizes both meal {@link ListView} controls with the underlying lists.
+     */
     private void refreshListViews() {
         if (selectableMealsListView != null) {
             selectableMealsListView.setItems(FXCollections.observableArrayList(selectableMeals));
@@ -726,14 +851,30 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Initializes controller state with the logged-in user when switching views.
+     *
+     * @param user the currently logged-in {@link User}
+     */
     public void initData(User user) {
         setUser(user);
     }
 
+    /**
+     * Returns the current {@link Budget} model managed by this controller.
+     *
+     * @return the active weekly budget
+     */
     public Budget getBudget() {
         return budget;
     }
 
+    /**
+     * Replaces the active {@link Budget} model, syncs the user's budget limit if
+     * present, and refreshes the budget UI.
+     *
+     * @param budget the {@link Budget} instance to set
+     */
     public void setBudget(Budget budget) {
         this.budget = budget;
         if (user != null && budget != null) {
@@ -742,18 +883,39 @@ public class BudgetController {
         updateBudgetDisplay();
     }
 
+    /**
+     * Returns the list of meals currently selected in the user's weekly plan.
+     *
+     * @return list of selected {@link Meal} entries
+     */
     public ArrayList<Meal> getSelectedMeals() {
         return selectedMeals;
     }
 
+    /**
+     * Returns the filtered list of campus meals available for selection.
+     *
+     * @return list of selectable {@link Meal} entries
+     */
     public ArrayList<Meal> getSelectableMeals() {
         return selectableMeals;
     }
 
+    /**
+     * Returns the currently active {@link User}.
+     *
+     * @return the active user
+     */
     public User getUser() {
         return user;
     }
 
+    /**
+     * Sets the active {@link User}, preserves any accumulated spent amount under
+     * the user's weekly budget limit, re-filters available meals, and refreshes the UI.
+     *
+     * @param user the {@link User} to apply
+     */
     public void setUser(User user) {
         this.user = user;
         if (user != null) {
@@ -766,22 +928,47 @@ public class BudgetController {
         }
     }
 
+    /**
+     * Returns the total calories across all currently selected meals.
+     *
+     * @return total calories in kcal
+     */
     public int getTotalCalories() {
         return totalCalories;
     }
 
+    /**
+     * Returns the total protein across all currently selected meals.
+     *
+     * @return total protein in grams
+     */
     public double getTotalProtein() {
         return totalProtein;
     }
 
+    /**
+     * Returns the total carbohydrates across all currently selected meals.
+     *
+     * @return total carbohydrates in grams
+     */
     public double getTotalCarbs() {
         return totalCarbs;
     }
 
+    /**
+     * Returns the total fat across all currently selected meals.
+     *
+     * @return total fat in grams
+     */
     public double getTotalFat() {
         return totalFat;
     }
 
+    /**
+     * Returns the total sugar across all currently selected meals.
+     *
+     * @return total sugar in grams
+     */
     public double getTotalSugar() {
         return totalSugar;
     }
