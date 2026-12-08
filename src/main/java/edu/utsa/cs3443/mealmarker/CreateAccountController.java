@@ -67,6 +67,14 @@ public class CreateAccountController {
             return;
         }
 
+        // Disallow commas in any input field to protect CSV column alignment
+        if (username.contains(",") || studentID.contains(",")
+                || email.contains(",") || password.contains(",")
+                || confirmPassword.contains(",")) {
+            showAlert("Invalid Character", "Commas (,) are not allowed in any field.");
+            return;
+        }
+
         // Check email format
         if (!email.contains("@") || !email.contains(".")) {
             showAlert("Invalid Email", "Please enter a valid email address.");

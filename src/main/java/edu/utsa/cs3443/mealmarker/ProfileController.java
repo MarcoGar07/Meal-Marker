@@ -23,13 +23,29 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Controller for the user profile screen in Meal Marker.
+ * Manages viewing and updating user account details, optional password changes,
+ * dietary preference checkboxes, and CSV persistence in data/users.csv.
+ */
 public class ProfileController {
 
+    /** Active user currently being edited in the profile view. */
     private User user;
+
+    /** Username of the active user prior to saving changes. */
     private String currentUsername;
+
+    /** In-memory list of all user accounts loaded from data/users.csv. */
     private ArrayList<User> allUsers = new ArrayList<>();
+
+    /** Working list of dietary preferences selected for the active user. */
     private ArrayList<String> selectedPrefernces = new ArrayList<>();
+
+    /** Reference to the navigation sidebar controller for refreshing displayed user info. */
     private SideBarController sideBarController;
+
+    /** Tracks whether the dietary preferences dropdown section is expanded. */
     private boolean dietDropdownExpanded = false;
 
     @FXML
@@ -85,10 +101,22 @@ public class ProfileController {
     @FXML
     private TextField usernameTextField;
 
+    /**
+     * Associates a SideBarController with this profile controller so
+     * profile updates can refresh the sidebar display.
+     *
+     * @param sideBarController the sidebar controller managing navigation UI
+     */
     public void setSideBarController(SideBarController sideBarController) {
         this.sideBarController = sideBarController;
     }
 
+    /**
+     * Populates the form fields and dietary preference checkboxes with the given
+     * user's data and loads existing users from data/users.csv.
+     *
+     * @param user the User whose profile should be displayed, or null
+     */
     public void initData(User user) {
         this.user = user;
         if (user == null) {
@@ -106,6 +134,10 @@ public class ProfileController {
         setPreferencesDropdown();
     }
 
+    /**
+     * Initializes the controller after FXML injection completes.
+     * Falls back to initData(null) if fields are not yet bound.
+     */
     @FXML
     private void initialize() {
         if (usernameTextField == null) {
@@ -113,6 +145,10 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Toggles visibility and layout management of the dietary preferences dropdown
+     * and updates the chevron icon direction.
+     */
     @FXML
     private void onToggleDietDropdown() {
         dietDropdownExpanded = !dietDropdownExpanded;
@@ -125,6 +161,12 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Validates profile inputs, rejects commas in fields, hashes a new password if provided,
+     * updates the user record and CSV file, and refreshes the sidebar or navigates to the user guide.
+     *
+     * @param event the action event triggered by clicking the confirm button
+     */
     @FXML
     void onConfirmChangesButtonClick(ActionEvent event) {
         usernameIsTaken.setText("");
@@ -135,6 +177,18 @@ public class ProfileController {
         String newID = studentIDTextField.getText();
         String newPasswordInput = studentPassword.getText();
         String newUsername = usernameTextField.getText();
+
+        if ((newUsername != null && newUsername.contains(","))
+                || (newPasswordInput != null && newPasswordInput.contains(","))
+                || (newID != null && newID.contains(","))
+                || (newEmail != null && newEmail.contains(","))) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Invalid Character");
+            alert.setHeaderText(null);
+            alert.setContentText("Commas (,) are not allowed in any field.");
+            alert.showAndWait();
+            return;
+        }
 
         if (!isUsernameTaken(newUsername, currentUsername)) {
             String existingPassword = (this.user != null) ? this.user.getPassword() : "";
@@ -170,6 +224,16 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Updates the active User object and any matching entry in allUsers,
+     * then persists all users to data/users.csv.
+     *
+     * @param currentUsername the user's previous username used to locate the existing record
+     * @param newUsername     the updated username
+     * @param newPassword     the updated password (already hashed if changed)
+     * @param newID           the updated student ID
+     * @param newEmail        the updated student email address
+     */
     public void updateUser(String currentUsername, String newUsername, String newPassword, String newID, String newEmail) {
         ArrayList<String> updatedPrefs = new ArrayList<>(selectedPrefernces);
         if (this.user != null) {
@@ -190,6 +254,10 @@ public class ProfileController {
         saveAllUsers();
     }
 
+    /**
+     * Loads all user records from data/users.csv into allUsers,
+     * skipping the header row and blank lines.
+     */
     public void loadAllUsers() {
         allUsers.clear();
         File file = new File("data/users.csv");
@@ -209,6 +277,9 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Writes the header and all users in allUsers to data/users.csv.
+     */
     public void saveAllUsers() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("data/users.csv"))) {
             bw.write("username,studentID,studentEmail,password,budget,preferences\n");
@@ -220,6 +291,12 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Searches allUsers for a user with the specified username.
+     *
+     * @param username the username to look up
+     * @return the matching User, or null if no match is found
+     */
     public User findUser(String username) {
         for (User u : allUsers) {
             if (u.getUsername() != null && u.getUsername().equals(username)) {
@@ -229,6 +306,13 @@ public class ProfileController {
         return null;
     }
 
+    /**
+     * Checks whether newUsername is blank or already used by another account.
+     *
+     * @param newUsername     the candidate username entered by the user
+     * @param currentUsername the user's current username, which remains allowed
+     * @return true if the username is blank or taken by another user; false otherwise
+     */
     public boolean isUsernameTaken(String newUsername, String currentUsername) {
         if (newUsername == null || newUsername.isBlank()) {
             return true;
@@ -239,6 +323,12 @@ public class ProfileController {
         return false;
     }
 
+    /**
+     * Serializes a User into a comma-separated CSV line.
+     *
+     * @param u the User to serialize
+     * @return a CSV-formatted string representing the user
+     */
     public String convertUserToLine(User u) {
         StringBuilder sb = new StringBuilder();
         sb.append(u.getUsername()).append(",").append(u.getStudentID()).append(",").append(u.getStudentEmail()).append(",")
@@ -251,6 +341,12 @@ public class ProfileController {
         return sb.toString();
     }
 
+    /**
+     * Parses a CSV line into a User instance.
+     *
+     * @param line a comma-separated line from data/users.csv
+     * @return a populated User object
+     */
     public User convertLineToUser(String line) {
         String[] content = line.split(",");
         String username = content.length > 0 ? content[0] : "";
@@ -274,6 +370,10 @@ public class ProfileController {
         return parsed;
     }
 
+    /**
+     * Resets all dietary preference checkboxes and selects those matching the
+     * active user's saved preferences.
+     */
     public void setPreferencesDropdown() {
         clearAllCheckBoxes();
         if (user == null || user.getPreferences() == null) {
@@ -293,6 +393,12 @@ public class ProfileController {
         if (shellfishCheck != null) shellfishCheck.setSelected(prefs.contains("Shellfish"));
     }
 
+    /**
+     * Handles toggling a dietary preference CheckBox, updates
+     * selectedPrefernces and the active User, and refreshes the sidebar.
+     *
+     * @param event the action event fired when a dietary preference checkbox is clicked
+     */
     public void onCheckBoxButtonClicked(ActionEvent event) {
         CheckBox clicked = (CheckBox) event.getSource();
         String pref = clicked.getText();
@@ -311,6 +417,9 @@ public class ProfileController {
         }
     }
 
+    /**
+     * Unchecks all non-null dietary preference checkboxes.
+     */
     private void clearAllCheckBoxes() {
         CheckBox[] boxes = {
                 glutenFreeCheck, vegetarianCheck, veganCheck, pescatarianCheck, highProteinCheck,
