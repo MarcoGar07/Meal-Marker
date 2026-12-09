@@ -12,20 +12,35 @@ import model.User;
 
 import java.io.IOException;
 
+/**
+ * Controls the login screen and manages navigation to other screens.
+ * Handles user authentication, account creation navigation, and
+ * forgot password navigation.
+ */
 public class LoginController {
 
+    /** Button used to submit the user's login credentials. */
     @FXML
     private Button loginButton;
 
+    /** Button used to navigate to the account creation screen. */
     @FXML
     private Button createAccountButton;
 
+    /**  Text field where the user enters their username. */
     @FXML
     private TextField usernameTextField;
 
+    /** Password field where the user enters their password. */
     @FXML
     private PasswordField passwordTextField;
 
+    /**
+     * Authenticates the user using the entered username and password.
+     * Displays an alert if either field is empty or the credentials
+     * are incorrect. If authentication succeeds, loads the sidebar
+     * screen and passes the authenticated user to its controller.
+     */
     @FXML
     private void login() {
         String username = usernameTextField.getText();
@@ -61,6 +76,11 @@ public class LoginController {
         }
     }
 
+    /**
+     * Loads the account creation screen when the user selects
+     * the Create Account button.
+     * Displays an alert if the screen can't be loaded.
+     */
     @FXML
     private void createAccount() {
         try {
@@ -76,6 +96,11 @@ public class LoginController {
         }
     }
 
+    /**
+     * Loads the forgot password screen when the user selects
+     * the Forgot Password option.
+     * Displays an alert if the screen cannot be loaded.
+     */
     @FXML
     private void forgotPassword() {
         try {
@@ -91,6 +116,12 @@ public class LoginController {
         }
     }
 
+    /**
+     * Displays an informational alert with the specified title and message.
+     *
+     * @param title the title displayed on the alert window
+     * @param message the message displayed inside the alert
+     */
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);
