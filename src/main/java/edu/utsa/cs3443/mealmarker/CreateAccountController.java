@@ -11,37 +11,57 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Controller for the Create Account screen.
+ * Handles account registration, input validation, duplicate checking,
+ * and saving new user information to the users CSV file.
+ */
 public class CreateAccountController {
 
+    /** Stores the list of registered users. */
     private ArrayList<User> allUsers;
 
+    /** Button used to submit the account creation form. */
     @FXML
     private Button createAccountButton;
 
+    /** Text field for entering a username. */
     @FXML
     private TextField usernameTextField;
 
+    /** Text field for entering a student ID. */
     @FXML
     private TextField studentIDTextField;
 
+    /** Label that displays username availability messages. */
     @FXML
     private Label usernameLabel;
 
+    /** Label that displays student ID availability messages. */
     @FXML
     private Label studentIDLabel;
 
+    /** Label that displays email availability messages. */
     @FXML
     private Label emailLabel;
 
+    /** Text field for entering a student email address. */
     @FXML
     private TextField emailTextField;
 
+    /** Password field for entering a new password. */
     @FXML
     private PasswordField passwordTextField;
 
+    /** Password field for confirming the new password. */
     @FXML
     private PasswordField confirmPasswordTextField;
 
+    /**
+     * Initalizes the Create Account screen.
+     * Loads existing users and adds listeners to check whether
+     * the entered username, student ID, and email are already taken.
+     */
     @FXML
     public void initialize() {
         allUsers = new ArrayList<>();
@@ -51,6 +71,10 @@ public class CreateAccountController {
         emailTextField.textProperty().addListener((obs, oldVal, newVal) -> findEmail(newVal));
     }
 
+    /**
+     * Validates the registration information and creates a new account.
+     * Hashes the password, saves the new user, and returns to the login screen.
+     */
     @FXML
     private void createAccount() {
         String username = usernameTextField.getText().trim();
@@ -113,6 +137,10 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Returns the user to the Login screen.
+     * Loads the login FXML file and replaces the current scene root.
+     */
     @FXML
     private void backToLogin() {
         try {
@@ -130,6 +158,12 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Displays an informational alert dialog.
+     *
+     * @param title the title displayed on the alert window
+     * @param message the message displayed inside the alert.
+     */
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);
@@ -138,6 +172,12 @@ public class CreateAccountController {
         alert.showAndWait();
     }
 
+    /**
+     * Converts a CSV line into a User object.
+     *
+     * @param line the CSV line containing user information
+     * @return a User object created from the CSV data
+     */
     public User convertLineToUser(String line) {
         String[] content = line.split(",");
         String username = content.length > 0 ? content[0] : "";
@@ -161,6 +201,10 @@ public class CreateAccountController {
         return user;
     }
 
+    /**
+     * Loads all registered users from the users CSV file.
+     * Skips the header row and converts each remaining line into a User object.
+     */
     public void loadAllUsers() {
         allUsers.clear();
         File file = new File("data/users.csv");
@@ -180,6 +224,10 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Saves all registered users to the users CSV file.
+     * Writes a header row followed by each user's information.
+     */
     public void saveAllUsers() {
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter("data/users.csv"));
@@ -193,6 +241,12 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Converts a User object into a CSV-formatted string.
+     *
+     * @param user the User object to convert
+     * @return a comma-separated string containing the user's information
+     */
     public String convertUserToLine(User user) {
         StringBuilder sb = new StringBuilder();
         sb.append(user.getUsername()).append(",")
@@ -208,6 +262,12 @@ public class CreateAccountController {
         return sb.toString();
     }
 
+    /**
+     * Checks whether a username is already registered
+     *
+     * @param username the username to check
+     * @return true if the username is taken; false otherwise
+     */
     public boolean findUsername(String username) {
         username = username.trim();
         for (User user : allUsers) {
@@ -220,6 +280,12 @@ public class CreateAccountController {
         return false;
     }
 
+    /**
+     * Chekcs whether a student ID is already registered
+     *
+     * @param studentID the student ID to check
+     * @return true if the student ID is taken; false otherwise
+     */
     public boolean findStudentID(String studentID) {
         studentID = studentID.trim();
         for (User user : allUsers) {
@@ -232,6 +298,12 @@ public class CreateAccountController {
         return false;
     }
 
+    /**
+     * Checks whether an email address is already registered.
+     *
+     * @param email the email address to check
+     * @return true if email is taken; false otherwise
+     */
     public boolean findEmail(String email) {
         email = email.trim();
         for (User user : allUsers) {

@@ -14,20 +14,35 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
+/**
+ * Controller for the Forgot Password screen.
+ * Handles email validation, checks whether an account exists,
+ * and displays password reset instructions to the user.
+ */
 public class ForgotPasswordController {
 
+    /** Text field where the user enters their student email address. */
     @FXML
     private TextField emailTextField;
 
+    /** Label used to display validation and status messages. */
     @FXML
     private Label statusLabel;
 
+    /** Button used to submit the password reset request. */
     @FXML
     private Button resetPasswordButton;
 
+    /** Button used to return to the Login screen. */
     @FXML
     private Button goBackButton;
 
+    /**
+     * Handles the password reset request.
+     * Validates the entered email address and checks the users CSV file
+     * to determine whether an account is associated with that email.
+     * Displays the appropriate status message to the user.
+     */
     @FXML
     private void onResetPasswordClick() {
         String email = emailTextField.getText() != null ? emailTextField.getText().trim() : "";
@@ -79,6 +94,10 @@ public class ForgotPasswordController {
         }
     }
 
+    /**
+     * Returns the user to the Login screen.
+     * Loads the login FXML file and replaces the current scene root.
+     */
     @FXML
     private void onGoBackClick() {
         try {
