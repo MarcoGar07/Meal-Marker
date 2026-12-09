@@ -15,6 +15,7 @@ import java.util.Scanner;
  * Controller for the Create Account screen.
  * Handles account registration, input validation, duplicate checking,
  * and saving new user information to the users CSV file.
+ * @author Michael Garcia
  */
 public class CreateAccountController {
 

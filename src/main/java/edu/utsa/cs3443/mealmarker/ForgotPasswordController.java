@@ -18,6 +18,7 @@ import java.util.Scanner;
  * Controller for the Forgot Password screen.
  * Handles email validation, checks whether an account exists,
  * and displays password reset instructions to the user.
+ * @author Michael Garcia
  */
 public class ForgotPasswordController {
 

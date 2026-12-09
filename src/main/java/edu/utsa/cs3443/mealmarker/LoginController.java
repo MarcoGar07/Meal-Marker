@@ -16,6 +16,7 @@ import java.io.IOException;
  * Controls the login screen and manages navigation to other screens.
  * Handles user authentication, account creation navigation, and
  * forgot password navigation.
+ * @author Michael Garcia
  */
 public class LoginController {
 
