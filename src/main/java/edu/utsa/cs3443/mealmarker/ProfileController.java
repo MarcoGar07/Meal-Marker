@@ -27,6 +27,7 @@ import java.util.Scanner;
  * Controller for the user profile screen in Meal Marker.
  * Manages viewing and updating user account details, optional password changes,
  * dietary preference checkboxes, and CSV persistence in data/users.csv.
+ * @author, Marco Garcia
  */
 public class ProfileController {
 

@@ -12,6 +12,7 @@ import java.util.Scanner;
 /**
  * Represents a Meal Marker user account, including credentials, budget,
  * dietary preferences, CSV lookup, and salted SHA-256 password hashing.
+ * @author, Marco Garcia
  */
 public class User {
 
