@@ -36,6 +36,7 @@ import java.util.Map;
  * Shows the date, remaining weekly budget, and daily nutrition totals.
  * Also lets users log and remove meals that they selected in their
  * weekly plan and provides shortcuts to other pages.
+ * @author Kaden Zinnell
  */
 public class HomeController {
 
