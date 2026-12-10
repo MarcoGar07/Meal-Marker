@@ -14,7 +14,7 @@ import java.util.Map;
  * source links, and dietary details. Also provides a utility method to load meal
  * records from a CSV file.
  * @author Michael Garcia
- * @author Contributor: Nate Gibbs
+ * @author Contributor: Nathan Gibussa
  */
 public class Meal {
 
