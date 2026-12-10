@@ -11,7 +11,7 @@ import model.WindowInfo;
  * The UserGuideController handles the functionality of the buttons of the User Guide screen.
  * It manages displaying and closing pop-up windows for various topics.
  * @author Mathew Kuttner
- * @author Contributor Nate Gibbs
+ * @author Contributor Nathan Gibussa
  */
 public class UserGuideController {
     /**

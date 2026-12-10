@@ -29,7 +29,7 @@ import model.User;
 /**
  * BudgetController coordinates weekly expense tracking, meal selection, dietary
  * filtering, and macronutrient summaries.
- * @author Nate Gibbs
+ * @author Nathan Gibussa
  */
 public class BudgetController {
     // Human recommended weekly upper limits (7 x FDA Daily Values & National Academies AMDR ceilings)

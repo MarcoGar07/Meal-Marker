@@ -24,7 +24,7 @@ Meal Marker is a basic food planner for campus dining, which helps students plan
 ## Names of All Contributors
 
 - Marco Garcia
-- Nate Gibbs
+- Nathan Gibussa
 - Michael Garcia
 - Mathew Kuttner
 - Kaden Zinnell
