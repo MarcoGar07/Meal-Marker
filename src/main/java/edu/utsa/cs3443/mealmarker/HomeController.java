@@ -30,83 +30,132 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Controller for the Meal Marker Home page.
+ *
+ * Shows the date, remaining weekly budget, and daily nutrition totals.
+ * Also lets users log and remove meals that they selected in their
+ * weekly plan and provides shortcuts to other pages.
+ */
 public class HomeController {
 
+    /** Shows the full current date in the page header. */
     @FXML
     private Label dateLabel;
 
+    /** Shows an abbreviated date above the daily meals. */
     @FXML
     private Label shortDateLabel;
 
+    /** Displays the total calories logged for today. */
     @FXML
     private Label caloriesLabel;
 
+    /** Displays the total protein logged for today. */
     @FXML
     private Label proteinLabel;
 
+    /** Displays the remaining amount of the weekly budget. */
     @FXML
     private Label weeklyBudgetLabel;
 
+    /** Shows how much of the weekly budget has been used. */
     @FXML
     private Label weeklyBudgetSubLabel;
 
+    /** Lists the meals the user has logged for today. */
     @FXML
     private ListView<String> todaysMealsListView;
 
+    /** Contains the popup for logging a meal. */
     @FXML
     private StackPane addMealOverlay;
 
+    /** Explains what the user can choose in the Add Meal popup. */
     @FXML
     private Label addMealSubtitleLabel;
 
+    /** Holds the Add Meal form when meals are available. */
     @FXML
     private VBox addMealFormBox;
 
+    /** Holds the message shown when no meals are available. */
     @FXML
     private VBox addMealEmptyBox;
 
+    /** Displays the title of the empty-state message. */
     @FXML
     private Label addMealEmptyTitleLabel;
 
+    /** Explains how to add or find available weekly meals. */
     @FXML
     private Label addMealEmptyBodyLabel;
 
+    /** Lets the user choose breakfast, lunch, dinner, or snack. */
     @FXML
     private ComboBox<String> addMealSlotCombo;
 
+    /** Lets the user pick a meal from the weekly plan. */
     @FXML
     private ComboBox<Meal> addMealPickerCombo;
 
+    /** Displays the selected meal name in the popup. */
     @FXML
     private Label addMealPreviewTitle;
 
+    /** Displays the selected meal price and nutrition. */
     @FXML
     private Label addMealPreviewDetails;
 
+    /** Confirms the meal selected in the popup. */
     @FXML
     private Button addMealConfirmButton;
 
+    /** Takes the user to Budget and Nutrition if needed. */
     @FXML
     private Button addMealGoToBudgetButton;
 
+    /** Provides navigation to other pages. */
     private SideBarController sideBarController;
+    /** Provides the weekly meal plan and budget values. */
     private BudgetController budgetController;
+    /** Running total of calories logged for today. */
     private int totalCalories = 0;
+    /** Running total of protein logged for today. */
     private double totalProtein = 0;
+    /** Calorie values kept in the same order as the daily meal list. */
     private final List<Integer> loggedCalories = new ArrayList<>();
+    /** Protein values kept in the same order as the daily meal list. */
     private final List<Double> loggedProtein = new ArrayList<>();
+    /** Meal objects kept in the same order as the daily meal list. */
     private final List<Meal> loggedMeals = new ArrayList<>();
+    /** Meal categories kept in the same order as the daily meal list. */
     private final List<String> loggedSlots = new ArrayList<>();
+    /** Images associated with each meal category. */
     private final Map<String, Image> mealImageCache = new HashMap<>();
 
+    /**
+     * Connects this page to the sidebar for navigation.
+     *
+     * @param sideBarController the controller managing page navigation
+     */
     public void setSideBarController(SideBarController sideBarController) {
         this.sideBarController = sideBarController;
     }
 
+    /**
+     * Connects this page to the current weekly budget and meal plan.
+     *
+     * @param budgetController the controller managing the budget and selected meals
+     */
     public void setBudgetController(BudgetController budgetController) {
         this.budgetController = budgetController;
     }
 
+    /**
+     * Sets up the homepage after its FXML file is loaded.
+     * Initializes the date, default totals, meal images, and daily meal list.
+     */
     @FXML
     private void initialize() {
         LocalDate today = LocalDate.now();
@@ -129,6 +178,7 @@ public class HomeController {
                 selectedProperty().addListener((obs, oldValue, newValue) -> updateSelectionStyle());
             }
 
+            /** Changes a meal card's appearance when it is selected. */
             private void updateSelectionStyle() {
                 if (isEmpty() || getItem() == null) {
                     setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 4;");
@@ -137,24 +187,30 @@ public class HomeController {
                 if (isSelected()) {
                     setStyle(
                             "-fx-background-color: #FFF4EE;" +
-                            "-fx-background-radius: 10;" +
-                            "-fx-border-color: #F15A22;" +
-                            "-fx-border-radius: 10;" +
-                            "-fx-border-width: 1.5;" +
-                            "-fx-padding: 8;"
+                                    "-fx-background-radius: 10;" +
+                                    "-fx-border-color: #F15A22;" +
+                                    "-fx-border-radius: 10;" +
+                                    "-fx-border-width: 1.5;" +
+                                    "-fx-padding: 8;"
                     );
                 } else {
                     setStyle(
                             "-fx-background-color: #FFFFFF;" +
-                            "-fx-background-radius: 10;" +
-                            "-fx-border-color: #D5CFC8;" +
-                            "-fx-border-radius: 10;" +
-                            "-fx-border-width: 1;" +
-                            "-fx-padding: 8;"
+                                    "-fx-background-radius: 10;" +
+                                    "-fx-border-color: #D5CFC8;" +
+                                    "-fx-border-radius: 10;" +
+                                    "-fx-border-width: 1;" +
+                                    "-fx-padding: 8;"
                     );
                 }
             }
 
+            /**
+             * Builds the text and thumbnail shown in each daily meal row.
+             *
+             * @param meal the formatted meal description for this row
+             * @param empty whether this list cell has an item
+             */
             @Override
             protected void updateItem(String meal, boolean empty) {
                 super.updateItem(meal, empty);
@@ -223,6 +279,9 @@ public class HomeController {
         });
     }
 
+    /**
+     * Sets up the meal category and weekly meal dropdowns in Add Meal.
+     */
     private void setupAddMealModalControls() {
         if (addMealSlotCombo != null) {
             addMealSlotCombo.getItems().setAll("BREAKFAST", "LUNCH", "DINNER", "SNACK");
@@ -231,6 +290,12 @@ public class HomeController {
 
         if (addMealPickerCombo != null) {
             addMealPickerCombo.setCellFactory(lv -> new ListCell<>() {
+                /**
+                 * Displays a meal's restaurant, price, and nutrition in the dropdown.
+                 *
+                 * @param item the meal shown in this cell
+                 * @param empty whether this cell is empty
+                 */
                 @Override
                 protected void updateItem(Meal item, boolean empty) {
                     super.updateItem(item, empty);
@@ -248,6 +313,12 @@ public class HomeController {
                 }
             });
             addMealPickerCombo.setButtonCell(new ListCell<>() {
+                /**
+                 * Displays the selected meal name in the closed dropdown.
+                 *
+                 * @param item the selected meal
+                 * @param empty whether the button cell is empty
+                 */
                 @Override
                 protected void updateItem(Meal item, boolean empty) {
                     super.updateItem(item, empty);
@@ -264,6 +335,11 @@ public class HomeController {
         }
     }
 
+    /**
+     * Updates the preview when a different weekly meal is selected.
+     *
+     * @param m the selected meal, or null if nothing is selected
+     */
     private void updateAddMealPreview(Meal m) {
         if (addMealPreviewTitle == null || addMealPreviewDetails == null) {
             return;
@@ -284,7 +360,10 @@ public class HomeController {
     }
 
     /**
-     * Returns the next unfilled meal slot in order: BREAKFAST -> LUNCH -> DINNER -> SNACK.
+     * Finds the next available meal category, checking breakfast, lunch,
+     * and dinner before choosing snack.
+     *
+     * @return the next default meal category
      */
     public String getNextDefaultMealSlot() {
         if (!loggedSlots.contains("BREAKFAST")) {
@@ -300,7 +379,8 @@ public class HomeController {
     }
 
     /**
-     * Updates the Home Remaining Food Budget card from BudgetController's weekly budget.
+     * Reads the current weekly spending from BudgetController and updates
+     * the homepage budget card.
      */
     public void syncFromBudgetController() {
         if (budgetController == null) {
@@ -313,8 +393,11 @@ public class HomeController {
     }
 
     /**
-     * Logs a meal from the user's weekly selected plan into Today's Meals and
-     * updates today's calorie and protein KPI cards.
+     * Logs a selected weekly meal under Today's Meals and updates the daily
+     * calorie and protein totals.
+     *
+     * @param mealSlot breakfast, lunch, dinner, or snack
+     * @param meal the meal being logged from the weekly plan
      */
     public void addDailyMeal(String mealSlot, Meal meal) {
         if (meal == null) {
@@ -347,7 +430,10 @@ public class HomeController {
     }
 
     /**
-     * Removes any Today's Meals entries backed by the deleted weekly meal reference.
+     * Removes any daily entries linked to a meal removed from the weekly plan.
+     * Recalculates the displayed daily nutrition totals afterward.
+     *
+     * @param meal the weekly meal that was removed
      */
     public void removeMealFromToday(Meal meal) {
         if (meal == null) {
@@ -367,11 +453,13 @@ public class HomeController {
         updateDailyTotalsLabels();
     }
 
+    /** Refreshes the calorie and protein cards using the current totals. */
     private void updateDailyTotalsLabels() {
         caloriesLabel.setText(totalCalories == 0 ? "0 kcal" : String.format("%,d kcal", totalCalories));
         proteinLabel.setText(new DecimalFormat("0.##").format(totalProtein) + " g");
     }
 
+    /** Loads the images used for breakfast, lunch, dinner, and snack cards. */
     private void preloadMealImages() {
         loadMealImage("BREAKFAST", "/images/meal-breakfast.png");
         loadMealImage("LUNCH", "/images/meal-lunch.png");
@@ -379,6 +467,13 @@ public class HomeController {
         loadMealImage("SNACK", "/images/meal-snack.png");
     }
 
+    /**
+     * Attempts to load an image resource for a meal category.
+     * If the file is unavailable, the meal card uses its icon instead.
+     *
+     * @param category the meal category the image belongs to
+     * @param path the image path within the application resources
+     */
     private void loadMealImage(String category, String path) {
         try (InputStream is = getClass().getResourceAsStream(path)) {
             if (is != null) {
@@ -388,6 +483,7 @@ public class HomeController {
         }
     }
 
+    /** Opens the User Guide from the homepage shortcut. */
     @FXML
     private void onBrowseGuideAction() {
         if (sideBarController != null) {
@@ -395,6 +491,7 @@ public class HomeController {
         }
     }
 
+    /** Opens the Budget and Nutrition page from the homepage shortcut. */
     @FXML
     private void onViewBudgetAction() {
         if (sideBarController != null) {
@@ -402,6 +499,7 @@ public class HomeController {
         }
     }
 
+    /** Opens the Profile and Preferences page from the homepage shortcut. */
     @FXML
     private void onEditPreferencesAction() {
         if (sideBarController != null) {
@@ -409,6 +507,10 @@ public class HomeController {
         }
     }
 
+    /**
+     * Opens the Add Meal popup and lists meals that have not been logged today.
+     * Displays instructions instead if no weekly meals are available.
+     */
     @FXML
     private void handleAddMeal() {
         List<Meal> allSelectedWeekly = budgetController != null ? budgetController.getSelectedMeals() : List.of();
@@ -462,6 +564,7 @@ public class HomeController {
         }
     }
 
+    /** Logs the chosen meal and closes the Add Meal popup. */
     @FXML
     private void onConfirmAddMealModal() {
         Meal picked = addMealPickerCombo != null ? addMealPickerCombo.getValue() : null;
@@ -474,6 +577,7 @@ public class HomeController {
         }
     }
 
+    /** Closes the Add Meal popup without logging a meal. */
     @FXML
     private void onCancelAddMealModal() {
         if (addMealOverlay != null) {
@@ -481,6 +585,7 @@ public class HomeController {
         }
     }
 
+    /** Closes the popup and opens the Budget and Nutrition page. */
     @FXML
     private void onGoToBudgetFromModal() {
         if (addMealOverlay != null) {
@@ -489,6 +594,10 @@ public class HomeController {
         onViewBudgetAction();
     }
 
+    /**
+     * Confirms removal of a daily meal, updates daily nutrition totals,
+     * and unassigns its meal category from the weekly plan.
+     */
     @FXML
     private void handleRemoveMeal() {
         if (todaysMealsListView.getItems().isEmpty()) {
@@ -530,10 +639,22 @@ public class HomeController {
         updateDailyTotalsLabels();
     }
 
+    /**
+     * Updates the remaining budget figure shown on the homepage.
+     *
+     * @param amount the remaining weekly budget in dollars
+     */
     public void setRemainingBudget(double amount) {
         weeklyBudgetLabel.setText(String.format("$%.2f", amount));
     }
 
+    /**
+     * Updates both the remaining budget and weekly spending summary.
+     *
+     * @param remaining budget amount left in dollars
+     * @param spent amount spent this week in dollars
+     * @param limit total weekly budget in dollars
+     */
     public void setBudgetSummary(double remaining, double spent, double limit) {
         weeklyBudgetLabel.setText(String.format("$%.2f", remaining));
         if (weeklyBudgetSubLabel != null) {
