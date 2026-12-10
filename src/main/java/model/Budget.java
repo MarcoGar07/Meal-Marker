@@ -3,7 +3,7 @@ package model;
 /**
  * Budget handles financial balance calculations and expense management over a weekly cycle.
  * Represents the budget model in the Meal Marker application.
- * @author Nathan Gibussa
+ * @author Nate Gibbs
  */
 public class Budget {
     private double weeklyLimit;
